@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 Room Diskusi & Tanya Jawab (GitHub Discussions)"
+    url: "https://github.com/Hansalrl2/clipforge-studio/discussions"
+    about: "Gabung ruang diskusi komunitas, tanya cara instalasi, sharing preset, dan cari tim relawan."
+  - name: "🤝 Gabung Relawan Pengembang (100% Free & Zero Data Collection)"
+    url: "https://github.com/Hansalrl2/clipforge-studio#-volunteers--relawan-open-source"
+    about: "Bantu kembangkan ClipForge Studio secara sukarela (100% Gratis & Tanpa Menyimpan Data)."

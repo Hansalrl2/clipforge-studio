@@ -1,1 +1,17 @@
-
+name: "✨ Feature Request / Usul Fitur Baru"
+description: "Usulkan fitur atau plugin baru untuk ClipForge Studio"
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Ide Fitur atau Plugin Baru"
+      placeholder: "Jelaskan fitur yang ingin kamu tambahkan..."
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: "Manfaat untuk Pengguna"
+      placeholder: "Bagaimana fitur ini membantu kreator / clipper?"

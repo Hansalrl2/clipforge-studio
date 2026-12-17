@@ -1,0 +1,43 @@
+name: "🐛 Bug Report / Lapor Error"
+description: "Laporkan error atau bug dengan salinan log otomatis dari ClipForge Studio"
+title: "[BUG] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih sudah membantu meningkatkan **ClipForge Studio** (100% Gratis & Zero Data Collection)!
+        Klik tombol **Salin Log & Lapor Bug** di Web App (atau salin isi file `logs/last-error-report.txt`) lalu tempel di bawah ini.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Perangkat / OS yang Digunakan"
+      options:
+        - "Android Phone (Termux)"
+        - "Android Tablet (Termux)"
+        - "Windows 10/11 PC"
+        - "Windows RDP"
+        - "Linux VPS (Ubuntu/Debian)"
+        - "Kali Linux / Parrot OS"
+        - "Linux Desktop / Arch / Fedora / Chromebook / WSL2"
+        - "macOS (Apple Silicon / Intel)"
+        - "Docker Container"
+    validations:
+      required: true
+  - type: textarea
+    id: error_log
+    attributes:
+      label: "Salinan Log Error (logs/last-error-report.txt)"
+      description: "Log otomatis sudah menyensor API Key & data pribadi kamu."
+      placeholder: "Tempel hasil salinan log error di sini..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Langkah Kejadian (Steps to Reproduce)"
+      placeholder: "1. Buka Web App...
+2. Masukkan link...
+3. Klik tombol..."
+    validations:
+      required: true
