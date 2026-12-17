@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -e
-echo "=== ClipForge Studio v6.3.0 — 1-Click Universal Auto-Detect Installer ==="
+echo "=== ClipForge Studio v7.0.0 — 1-Click Universal Auto-Detect Installer ==="
 if [ -n "$TERMUX_VERSION" ] || [ -d "/data/data/com.termux" ]; then
   echo "[AUTO] Terdeteksi Android Termux (HP / Tablet)"
   exec bash setup-termux.sh

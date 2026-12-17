@@ -11,7 +11,7 @@
 </a>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VERSION-v6.3.0-00f0ff?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/VERSION-v7.0.0-00f0ff?style=for-the-badge" />
   <img src="https://img.shields.io/badge/PRICE-100%25_FREE-22c55e?style=for-the-badge" />
   <img src="https://img.shields.io/badge/LICENSE-GNU_AGPLv3-dc2626?style=for-the-badge" />
   <img src="https://img.shields.io/badge/PRIVACY-ZERO_DATA_COLLECTION-10b981?style=for-the-badge" />
@@ -30,6 +30,9 @@
   </a>
   <a href="https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml">
     <img src="https://img.shields.io/badge/🐛_REPORT_BUG-ef4444?style=for-the-badge" height="36" />
+  </a>
+  <a href="#-voluntary-support">
+    <img src="https://img.shields.io/badge/☕_DONATE_QRIS-ec4899?style=for-the-badge" height="36" />
   </a>
 </p>
 
@@ -51,7 +54,7 @@
 <details>
 <summary><h3 id="-versi-bahasa-indonesia">🇮🇩 Klik untuk Ringkasan Bahasa Indonesia</h3></summary>
 
-**ClipForge Studio v6.3.0** adalah studio kreator **100% GRATIS, Open-Source (GNU AGPLv3), dan Zero Data Collection** yang jalan mulus di **HP & Tablet Android (Termux), Kali Linux, Ubuntu, Arch, Fedora, WSL2, Chromebook, macOS, Windows PC/RDP, Linux VPS 24 jam, dan Docker**. Semua beban proses & AI berjalan di RAM/CPU perangkat pengguna sendiri, dengan panduan lengkap di **[Wiki Dokumentasi](https://github.com/Hansalrl2/clipforge-studio/wiki)** dan fitur musik autoplay di **[Web Hub](https://hansalrl2.github.io/clipforge-studio/)** serta Web App lokal (`http://localhost:3000`).
+**ClipForge Studio v7.0.0** adalah studio kreator **100% GRATIS, Open-Source (GNU AGPLv3), dan Zero Data Collection** yang jalan mulus di **HP & Tablet Android (Termux), Kali Linux, Ubuntu, Arch, Fedora, WSL2, Chromebook, macOS, Windows PC/RDP, Linux VPS 24 jam, dan Docker**. Semua beban proses & AI berjalan di RAM/CPU perangkat pengguna sendiri, dengan panduan lengkap di **[Wiki Dokumentasi](https://github.com/Hansalrl2/clipforge-studio/wiki)** dan fitur musik autoplay di **[Web Hub](https://hansalrl2.github.io/clipforge-studio/)** serta Web App lokal (`http://localhost:3000`).
 
 </details>
 
@@ -67,6 +70,22 @@
 | **Linux VPS (24/7 PM2) / Docker** | `bash setup-vps.sh` or `docker compose up -d` | `http://<IP>:3000` |
 
 > Need detailed tutorials, API endpoints, Cookies/AI configuration, or troubleshooting? Open the **[ClipForge Studio Documentation Wiki](https://github.com/Hansalrl2/clipforge-studio/wiki)**.
+
+
+## 📜 Automatic Changelog (Auto-Updated on Every Push)
+
+<details open>
+<summary><b>✨ Klik untuk Lihat Daftar Pembaruan Terbaru (v7.0.0 Final Complete Edition)</b></summary>
+
+<!-- AUTO-CHANGELOG:START -->
+### 🚀 Latest Automatic Updates (v7.0.0 — Final Complete Edition)
+
+- **v7.0.0 (Final Complete Edition):** Auto-Changelog engine (`scripts/generate-changelog.mjs` + `.github/workflows/auto-changelog.yml`), multi-layer official Copyright Watermarks across Web App, CLI, ZIP Exports, README & Wiki, expanded QRIS Voluntary Support cards (`CV HANSALRL DIGITAL CLOUD`), and complete 10-page Wiki Knowledge Base.
+- **v6.3.0:** Fixed `.gitignore` whitelist (`!public/music/*.mp3`, `!assets/**`, `!docs/**`) & `push-github.sh` verification so all GIFs, QRIS, Web Hub, and 10 NCS Phonk tracks always push cleanly.
+- **v6.2.0:** Universal OS & Linux Distro support (**Kali Linux**, Parrot, Ubuntu, Arch, Fedora, WSL2, Chromebook, Android Termux, macOS, Windows PC/RDP, VPS, Docker), GNU AGPLv3 lock, SEO GitHub Pages Web Hub, and on-device RAM/CPU adaptive engine.
+<!-- AUTO-CHANGELOG:END -->
+
+</details>
 
 ## 💬 Community, 🐛 Bug Reports & 🤝 Volunteers
 
@@ -85,6 +104,12 @@ Free to use; any modification, redistribution, or server/VPS hosting must preser
   <img src="assets/qris-donate.png" alt="QRIS CV HANSALRL DIGITAL CLOUD" width="240" />
   <br />
   <sub><b>CV HANSALRL DIGITAL CLOUD</b> — GoPay / DANA / OVO / ShopeePay / BCA / Mandiri / BNI / BRI</sub>
+</div>
+
+<div align="center">
+  <blockquote>
+    🛡️ <b>OFFICIAL COPYRIGHT WATERMARK:</b> <b>ClipForge Studio v7.0.0</b> • Copyright © 2026 <b>Hansalrl2</b> (<code>@xihanzalidclip</code>) • Licensed under <b>GNU AGPLv3</b> • 100% Free &amp; Zero Data Collection • Protected by SHA-256 Anti-Recode Guard.
+  </blockquote>
 </div>
 
 ## Author & Official Socials

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO (v6.3.0)
+ *  CLIPFORGE STUDIO (v7.0.0)
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -411,7 +411,7 @@ const server = http.createServer(async (req, res) => {
   // Live On-Device RAM/CPU Stats, Universal Plugins, Gallery Permissions & Sanitized Error Log API
   if (req.method === 'GET' && pathname === '/api/system-stats') {
     return sendJson(res, 200, {
-      version: '6.3.0',
+      version: '7.0.0',
       privacy: 'Zero Data Collection — 100% Local On-Device Execution',
       device: getDeviceProfile(),
       permissions: checkGalleryPermissions(),
