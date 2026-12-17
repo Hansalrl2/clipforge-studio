@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClipForge Studio v7.0.0 — 100% Free Cross-Platform Creator Studio</title>
+  <title>ClipForge Studio v8.1.0 — 100% Free Cross-Platform Creator Studio</title>
   <meta name="description" content="100% Free & Zero-Data-Collection Cross-Platform 4K Downloader, 9:16 Auto-Clipper, On-Device AI Kit & 10-Track Endless NCS Phonk Radio by Hansalrl2." />
-  <meta property="og:title" content="ClipForge Studio v7.0.0 — Official Web Hub" />
+  <meta property="og:title" content="ClipForge Studio v8.1.0 — Official Web Hub" />
   <meta property="og:description" content="100% Free 4K Downloader, Auto-Clipper, On-Device RAM/CPU AI & Endless 10-Track NCS Phonk Radio for Android Termux, Kali Linux, Windows PC/RDP, macOS, VPS & Docker." />
   <meta property="og:image" content="https://hansalrl2.github.io/clipforge-studio/assets/social-preview.png" />
   <meta property="og:url" content="https://hansalrl2.github.io/clipforge-studio/" />
@@ -66,7 +66,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "ClipForge Studio",
-    "softwareVersion": "7.0.0",
+    "softwareVersion": "8.1.0",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Android, Windows, Linux, Kali Linux, macOS, Docker",
     "url": "https://hansalrl2.github.io/clipforge-studio/",
@@ -79,7 +79,7 @@
 </head>
 <body>
   <nav class="nav">
-    <div class="brand">⚡ CLIPFORGE STUDIO v7.0.0</div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><div class="brand">⚡ CLIPFORGE STUDIO v8.1.0</div><span id="hubLiveClock" style="font-family:monospace;font-size:12px;color:#00f0ff;background:#0f172a;border:1px solid rgba(0,240,255,0.35);padding:4px 10px;border-radius:8px;font-weight:700;">🕒 Live...</span></div>
     <div class="nav-links">
       <a href="https://github.com/Hansalrl2/clipforge-studio" target="_blank">⭐ GitHub</a>
       <a href="https://github.com/Hansalrl2/clipforge-studio/discussions" target="_blank">💬 Diskusi</a>
@@ -170,12 +170,12 @@
 
   <script>
     const INSTALL_CMDS = {
-      auto: `git clone https://github.com/Hansalrl2/clipforge-studio.git\ncd clipforge-studio\nbash setup-universal.sh && ./start.sh`,
-      termux: `pkg update -y && pkg install -y git\ngit clone https://github.com/Hansalrl2/clipforge-studio.git\ncd clipforge-studio\nbash setup-termux.sh && ./start.sh`,
-      kali: `git clone https://github.com/Hansalrl2/clipforge-studio.git\ncd clipforge-studio\nbash setup-linux.sh && ./start.sh`,
-      win: `git clone https://github.com/Hansalrl2/clipforge-studio.git\ncd clipforge-studio\nsetup-windows.bat\nstart-windows.bat`,
-      mac: `git clone https://github.com/Hansalrl2/clipforge-studio.git\ncd clipforge-studio\nbash setup-macos.sh && ./start.sh`,
-      vps: `# Linux VPS (24/7 via PM2):\ngit clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-vps.sh\n\n# Atau Docker:\ndocker compose up -d`
+      auto: `git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-universal.sh && ./start.sh`,
+      termux: `pkg update -y && pkg upgrade -y && pkg install -y git && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-termux.sh && ./start.sh`,
+      kali: `sudo apt-get update -y && sudo apt-get install -y git && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-linux.sh && ./start.sh`,
+      win: `winget install -e --id Git.Git --accept-source-agreements --accept-package-agreements; git clone https://github.com/Hansalrl2/clipforge-studio.git; cd clipforge-studio; .\\setup-windows.bat; .\\start-windows.bat`,
+      mac: `git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-macos.sh && ./start.sh`,
+      vps: `sudo apt-get update -y && sudo apt-get install -y git && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-vps.sh && sudo ufw allow 3000/tcp`
     };
     function showTab(key, btn){
       document.getElementById('installCode').textContent = INSTALL_CMDS[key];
@@ -216,7 +216,7 @@
 
     // Endless 10-Track NCS Phonk Autoplay Engine
     const tracks = [{"id": 1, "file": "01_ANGELPLAYA_DANGEROUS.mp3", "title": "ANGELPLAYA - DANGEROUS [NCS Phonk]", "url": "/music/01_ANGELPLAYA_DANGEROUS.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/01_ANGELPLAYA_DANGEROUS.mp3", "sizeMB": 2.53, "license": "NCS Copyright Free Music"}, {"id": 2, "file": "02_Rameses_B_Keep_You.mp3", "title": "Rameses B - Keep You [NCS Phonk]", "url": "/music/02_Rameses_B_Keep_You.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/02_Rameses_B_Keep_You.mp3", "sizeMB": 2.47, "license": "NCS Copyright Free Music"}, {"id": 3, "file": "03_VOLT_VISION_Dangerous.mp3", "title": "VOLT VISION & Beneath My Shade - Dangerous [NCS Phonk]", "url": "/music/03_VOLT_VISION_Dangerous.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/03_VOLT_VISION_Dangerous.mp3", "sizeMB": 1.86, "license": "NCS Copyright Free Music"}, {"id": 4, "file": "04_VOLT_VISION_Hide_Your_Heart.mp3", "title": "VOLT VISION & BRIGHTDVWN - Hide Your Heart [NCS Phonk]", "url": "/music/04_VOLT_VISION_Hide_Your_Heart.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/04_VOLT_VISION_Hide_Your_Heart.mp3", "sizeMB": 2.5, "license": "NCS Copyright Free Music"}, {"id": 5, "file": "05_ATSMXN_XTOM_Enemies.mp3", "title": "ATSMXN & XTOM - Enemies [NCS Phonk]", "url": "/music/05_ATSMXN_XTOM_Enemies.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/05_ATSMXN_XTOM_Enemies.mp3", "sizeMB": 1.74, "license": "NCS Copyright Free Music"}, {"id": 6, "file": "06_Rxm_LOOK_AT_ME.mp3", "title": "Rxm \u30ea\u30e0 - LOOK AT ME! [NCS Phonk]", "url": "/music/06_Rxm_LOOK_AT_ME.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/06_Rxm_LOOK_AT_ME.mp3", "sizeMB": 2.78, "license": "NCS Copyright Free Music"}, {"id": 7, "file": "07_ATSMXN_XTOM_The_Raven.mp3", "title": "ATSMXN & XTOM - The Raven [NCS Phonk]", "url": "/music/07_ATSMXN_XTOM_The_Raven.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/07_ATSMXN_XTOM_The_Raven.mp3", "sizeMB": 1.77, "license": "NCS Copyright Free Music"}, {"id": 8, "file": "08_ANGELPLAYA_PULL_UP.mp3", "title": "ANGELPLAYA - PULL UP [NCS Phonk]", "url": "/music/08_ANGELPLAYA_PULL_UP.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/08_ANGELPLAYA_PULL_UP.mp3", "sizeMB": 1.88, "license": "NCS Copyright Free Music"}, {"id": 9, "file": "09_VOJ_ATSMXN_Blade_Fury.mp3", "title": "V\u00d8J & ATSMXN - Blade Fury [NCS Phonk]", "url": "/music/09_VOJ_ATSMXN_Blade_Fury.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/09_VOJ_ATSMXN_Blade_Fury.mp3", "sizeMB": 1.83, "license": "NCS Copyright Free Music"}, {"id": 10, "file": "10_RAIZHELL_Faster.mp3", "title": "RAIZHELL - Faster [NCS Phonk]", "url": "/music/10_RAIZHELL_Faster.mp3", "rawUrl": "https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/10_RAIZHELL_Faster.mp3", "sizeMB": 1.94, "license": "NCS Copyright Free Music"}];
-    const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '128.1.0.1';
     let idx = 0, shuffle = false;
     const audio = document.getElementById('audio');
     const nowPlaying = document.getElementById('nowPlaying');
@@ -252,13 +252,28 @@
   <div id="hubQrisModal" style="display:none;position:fixed;inset:0;z-index:10001;background:rgba(2,6,23,0.86);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
     <div style="background:#0f172a;border:1px solid #00f0ff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center;color:#f1f5f9;">
       <h3 style="margin:0 0 6px;color:#00f0ff;">☕ Donasi Sukarela (QRIS)</h3>
-      <p style="font-size:12px;color:#94a3b8;margin:0 0 12px;">ClipForge Studio v7.0.0 100% Gratis &amp; Zero Data Collection. Scan QRIS <b>CV HANSALRL DIGITAL CLOUD</b>:</p>
+      <p style="font-size:12px;color:#94a3b8;margin:0 0 12px;">ClipForge Studio v8.1.0 100% Gratis &amp; Zero Data Collection. Scan QRIS <b>CV HANSALRL DIGITAL CLOUD</b>:</p>
       <img src="./assets/qris-donate.png" onerror="this.src='https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/assets/qris-donate.png'" alt="QRIS CV HANSALRL DIGITAL CLOUD" style="width:250px;max-width:100%;border-radius:12px;border:2px solid #00f0ff;" />
       <div style="margin-top:12px;"><button class="ctrl" onclick="document.getElementById('hubQrisModal').style.display='none'">Tutup</button></div>
     </div>
   </div>
   <footer style="text-align:center;color:#64748b;font-size:12px;padding:18px 12px 6px;">
-    🛡️ <b>ClipForge Studio v7.0.0</b> — Official Watermark • Copyright © 2026 <b>Hansalrl2</b> (<code>@xihanzalidclip</code> • <code>@xihanzalid</code> • <code>@yoyocnkg</code>) • Licensed under <b>GNU AGPLv3</b>
+    🛡️ <b>ClipForge Studio v8.1.0</b> — Official Watermark • Copyright © 2026 <b>Hansalrl2</b> (<code>@xihanzalidclip</code> • <code>@xihanzalid</code> • <code>@yoyocnkg</code>) • Licensed under <b>GNU AGPLv3</b>
   </footer>
+
+  <script>
+  (function(){
+    const el = document.getElementById('hubLiveClock');
+    if(!el) return;
+    function tick(){
+      const now = new Date();
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const str = now.toLocaleString('id-ID', { weekday:'short', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false });
+      el.textContent = `🕒 ${str} (${tz})`;
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+  </script>
 </body>
 </html>
