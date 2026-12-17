@@ -142,6 +142,8 @@ tail -f logs/clipforge-24h.log   # Watch live 24/7 background logs
 - **v6.2.0:** Universal OS & Linux Distro support (**Kali Linux**, Parrot, Ubuntu, Arch, Fedora, WSL2, Chromebook, Android Termux, macOS, Windows PC/RDP, VPS, Docker), GNU AGPLv3 lock, SEO GitHub Pages Web Hub, and on-device RAM/CPU adaptive engine.
 
 **Recent Git Commits (Auto-Synced):**
+- **2026-12-17** () — Update FUNDING.yml
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
 - **2026-12-17** () — perbaikan
 - **2026-12-17** () — chore: auto-update changelog [skip ci]
 - **2026-12-17** () — liat apa wok?
@@ -154,8 +156,6 @@ tail -f logs/clipforge-24h.log   # Watch live 24/7 background logs
 - **2026-12-17** () — chore: auto-update changelog [skip ci]
 - **2026-12-17** () — Create tempik
 - **2026-12-17** () — Enhance README with better image alt attributes
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Add files via upload
 - **2026-12-17** () — chore: auto-update changelog [skip ci]
 <!-- AUTO-CHANGELOG:END -->
 
