@@ -15,7 +15,7 @@
 | Metadata Key | Official Value |
 | :--- | :--- |
 | **Software Name** | ClipForge Studio |
-| **Current Release** | `v6.2.0` (Actively Maintained) |
+| **Current Release** | `v6.3.0` (Actively Maintained) |
 | **Category** | Open-Source Cross-Platform 4K Media Downloader, 9:16 Auto-Clipper & On-Device AI Studio |
 | **Canonical Repository** | `https://github.com/Hansalrl2/clipforge-studio` |
 | **Official Web Hub** | `https://hansalrl2.github.io/clipforge-studio/` *(includes endless 10-track NCS Phonk autoplay player)* |
