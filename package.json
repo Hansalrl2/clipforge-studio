@@ -1,6 +1,6 @@
 {
   "name": "clipforge-studio",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "description": "ClipForge Studio \u2014 100% Free Cross-Platform 4K Downloader, Auto-Clipper, AI Content Kit & 10-Track Endless NCS Phonk Studio (Termux, Windows PC/RDP, Linux VPS, Docker)",
   "type": "module",
   "main": "server.js",
@@ -11,7 +11,8 @@
     "verify": "node -e \"import('./src/integrity.js').then(m => { m.verifyIntegrity(); console.log('INTEGRITY OK'); })\"",
     "start:24h": "bash start-24h.sh",
     "stop:24h": "bash stop-24h.sh",
-    "update": "bash update.sh"
+    "update": "bash update.sh",
+    "check": "node --check index.js && node --check server.js && node --check src/attribution.js && node --check src/integrity.js && node --check src/utils.js && node --check src/deviceEngine.js && node --check src/plugins.js && node --check src/errorReporter.js && node --check src/downloader.js && node --check src/clipper.js && node --check src/aiGenerator.js && node --check src/musicGenerator.js && node --check src/zipper.js && npm run verify"
   },
   "keywords": [
     "clipforge-studio",
@@ -38,8 +39,12 @@
     "archiver": "^7.0.1",
     "chalk": "^5.3.0",
     "dotenv": "^16.4.5",
+    "fluent-ffmpeg": "^2.1.3",
     "inquirer": "^9.2.23",
-    "ora": "latest",
-    "sanitize-filename": "^1.6.3"
+    "node-id3": "^0.2.8",
+    "ora": "^8.1.0",
+    "qrcode": "^1.5.4",
+    "sanitize-filename": "^1.6.3",
+    "srt-parser-2": "^1.2.3"
   }
 }

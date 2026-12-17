@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO (v7.0.0)
+ *  CLIPFORGE STUDIO (v8.0.0)
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -19,6 +19,8 @@ import { detectPlatformLabel } from './src/utils.js';
 import { getDeviceProfile, checkGalleryPermissions } from './src/deviceEngine.js';
 import { inspectPlugins } from './src/plugins.js';
 import { buildErrorReport, BUG_REPORT_URL, DISCUSSIONS_URL } from './src/errorReporter.js';
+import { generateFreeAiMusic, listMusicPresets } from './src/musicGenerator.js';
+import QRCode from 'qrcode';
 import {
   printBanner,
   resolveOutputRoot,
@@ -415,7 +417,7 @@ const server = http.createServer(async (req, res) => {
   // Live On-Device RAM/CPU Stats, Universal Plugins, Gallery Permissions & Sanitized Error Log API
   if (req.method === 'GET' && pathname === '/api/system-stats') {
     return sendJson(res, 200, {
-      version: '7.0.0',
+      version: '8.0.0',
       privacy: 'Zero Data Collection — 100% Local On-Device Execution',
       device: getDeviceProfile(),
       permissions: checkGalleryPermissions(),
@@ -440,6 +442,38 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { report, bugReportUrl: BUG_REPORT_URL, discussionsUrl: DISCUSSIONS_URL });
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+
+  // Free AI Music Generator API (HuggingFace MusicGen Free API + 100% Offline FFmpeg Synth)
+  if (req.method === 'GET' && pathname === '/api/music-presets') {
+    return sendJson(res, 200, { presets: listMusicPresets() });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/generate-music') {
+    try {
+      const body = await readBody(req);
+      const result = await generateFreeAiMusic({
+        prompt: body.prompt || 'dark phonk beat',
+        preset: body.preset || 'phonk',
+        durationSec: body.durationSec || 12
+      });
+      return sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      buildErrorReport('AI Music Generator', err);
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // LAN/VPS Quick-Share QR Code API (npm qrcode plugin)
+  if (req.method === 'GET' && pathname === '/api/qr') {
+    try {
+      const targetUrl = `http://localhost:${PORT}`;
+      const dataUrl = await QRCode.toDataURL(targetUrl, { width: 220, margin: 1 });
+      return sendJson(res, 200, { url: targetUrl, qrDataUrl: dataUrl });
+    } catch (err) {
+      return sendJson(res, 500, { error: err.message });
     }
   }
 
