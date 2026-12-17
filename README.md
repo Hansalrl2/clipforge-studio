@@ -144,6 +144,9 @@ tail -f logs/clipforge-24h.log   # Watch live 24/7 background logs
 **Recent Git Commits (Auto-Synced):**
 - **2026-12-17** () — y
 - **2026-12-17** () — y
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — y
+- **2026-12-17** () — y
 - **2026-12-17** () — y
 - **2026-12-17** () — y
 - **2026-12-17** () — y
@@ -154,9 +157,6 @@ tail -f logs/clipforge-24h.log   # Watch live 24/7 background logs
 - **2026-12-17** () — chore: auto-update changelog [skip ci]
 - **2026-12-17** () — Create SECURITY.md
 - **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Update FUNDING.yml
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — perbaikan
 <!-- AUTO-CHANGELOG:END -->
 
 </details>
