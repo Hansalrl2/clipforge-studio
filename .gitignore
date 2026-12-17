@@ -1,0 +1,30 @@
+# Secret & user credential files inside config/ (NEVER commit!)
+config/api-keys.env
+config/cookies.txt
+.env
+cookies.txt
+*.cookies.txt
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# Runtime media outputs
+output/
+downloads/
+*.mp4
+*.mp3
+*.mkv
+*.webm
+*.srt
+*.vtt
+*.zip
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+
+local-data/
+logs/

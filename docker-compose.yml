@@ -1,0 +1,13 @@
+services:
+  clipforge-studio:
+    build: .
+    container_name: clipforge-studio
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+    volumes:
+      - ./config:/app/config
+      - ./output:/app/output

@@ -1,0 +1,40 @@
+{
+  "name": "clipforge-studio",
+  "version": "6.2.0",
+  "description": "ClipForge Studio \u2014 100% Free Cross-Platform 4K Downloader, Auto-Clipper, AI Content Kit & 10-Track Endless NCS Phonk Studio (Termux, Windows PC/RDP, Linux VPS, Docker)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "app": "node server.js",
+    "cli": "node index.js",
+    "verify": "node -e \"import('./src/integrity.js').then(m => { m.verifyIntegrity(); console.log('INTEGRITY OK'); })\""
+  },
+  "keywords": [
+    "clipforge-studio",
+    "auto-clipper",
+    "4k-downloader",
+    "termux",
+    "windows-rdp",
+    "linux-vps",
+    "docker",
+    "yt-dlp",
+    "ffmpeg",
+    "gemini-ai",
+    "ncs-phonk",
+    "open-source"
+  ],
+  "author": "Hansalrl2 (@xihanzalidclip)",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hansalrl2/clipforge-studio.git"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "chalk": "^5.3.0",
+    "dotenv": "^16.4.5",
+    "inquirer": "^9.2.23",
+    "sanitize-filename": "^1.6.3"
+  }
+}
