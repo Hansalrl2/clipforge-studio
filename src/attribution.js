@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v6.2.0 — 100% FREE & OPEN-SOURCE
+ *  CLIPFORGE STUDIO v6.3.0 — 100% FREE & OPEN-SOURCE
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -27,7 +27,7 @@ export function getAttributionMeta() {
     author: Buffer.from(_ENCODED_WATERMARK.a, 'base64').toString('utf8'),
     github: Buffer.from(_ENCODED_WATERMARK.g, 'base64').toString('utf8'),
     socials: Buffer.from(_ENCODED_WATERMARK.s, 'base64').toString('utf8'),
-    version: '6.2.0'
+    version: '6.3.0'
   });
 }
 

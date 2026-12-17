@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v6.2.0 — Universal Cross-Device Plugin Manager
+ *  CLIPFORGE STUDIO v6.3.0 — Universal Cross-Device Plugin Manager
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  License : AGPL-3.0-only | Copyright (C) 2026 Hansalrl2
