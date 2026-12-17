@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO (v8.0.0)
+ *  CLIPFORGE STUDIO (v8.1.0)
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -16,7 +16,7 @@ import chalk from 'chalk';
 import { verifyAttribution, getAttributionMeta } from './src/attribution.js';
 import { verifyIntegrity } from './src/integrity.js';
 import { detectPlatformLabel } from './src/utils.js';
-import { getDeviceProfile, checkGalleryPermissions } from './src/deviceEngine.js';
+import { getDeviceProfile, checkGalleryPermissions, getRealtimeClock } from './src/deviceEngine.js';
 import { inspectPlugins } from './src/plugins.js';
 import { buildErrorReport, BUG_REPORT_URL, DISCUSSIONS_URL } from './src/errorReporter.js';
 import { generateFreeAiMusic, listMusicPresets } from './src/musicGenerator.js';
@@ -414,11 +414,17 @@ const server = http.createServer(async (req, res) => {
 
 
 
+  // Real-Time Server Clock API
+  if (req.method === 'GET' && pathname === '/api/time') {
+    return sendJson(res, 200, getRealtimeClock());
+  }
+
   // Live On-Device RAM/CPU Stats, Universal Plugins, Gallery Permissions & Sanitized Error Log API
   if (req.method === 'GET' && pathname === '/api/system-stats') {
     return sendJson(res, 200, {
-      version: '8.0.0',
+      version: '8.1.0',
       privacy: 'Zero Data Collection — 100% Local On-Device Execution',
+      realtime: getRealtimeClock(),
       device: getDeviceProfile(),
       permissions: checkGalleryPermissions(),
       plugins: inspectPlugins(),

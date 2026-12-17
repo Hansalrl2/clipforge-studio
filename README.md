@@ -7,11 +7,11 @@
 </p>
 
 <a href="https://github.com/Hansalrl2/clipforge-studio">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=00F0FF&center=true&vCenter=true&width=820&lines=100%25+FREE+%26+Zero+Data+Collection+Creator+Studio+(v8.0.0);Android+Termux+%E2%80%A2+Kali+Linux+%E2%80%A2+Windows+PC%2FRDP+%E2%80%A2+macOS+%E2%80%A2+VPS+%E2%80%A2+Docker;4K+Downloader+%E2%80%A2+9%3A16+Auto-Clipper+%E2%80%A2+Free+AI+Music+%E2%80%A2+24%2F7+Runner;Protected+by+GNU+AGPLv3+%26+SHA-256+Anti-Recode+Guard" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=00F0FF&center=true&vCenter=true&width=820&lines=100%25+FREE+%26+Zero+Data+Collection+Creator+Studio+(v8.1.0);Android+Termux+%E2%80%A2+Kali+Linux+%E2%80%A2+Windows+PC%2FRDP+%E2%80%A2+macOS+%E2%80%A2+VPS+%E2%80%A2+Docker;4K+Downloader+%E2%80%A2+9%3A16+Auto-Clipper+%E2%80%A2+Free+AI+Music+%E2%80%A2+24%2F7+Runner;Protected+by+GNU+AGPLv3+%26+SHA-256+Anti-Recode+Guard" alt="Typing SVG" />
 </a>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VERSION-v8.0.0-00f0ff?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/VERSION-v8.1.0-00f0ff?style=for-the-badge" />
   <img src="https://img.shields.io/badge/PRICE-100%25_FREE-22c55e?style=for-the-badge" />
   <img src="https://img.shields.io/badge/LICENSE-GNU_AGPLv3-dc2626?style=for-the-badge" />
   <img src="https://img.shields.io/badge/PRIVACY-ZERO_DATA_COLLECTION-10b981?style=for-the-badge" />
@@ -47,7 +47,7 @@
 
 ## Overview
 
-**ClipForge Studio v8.0.0** is a **100% Free, Open-Source (GNU AGPLv3), Zero-Data-Collection** all-in-one creator workstation built to run smoothly on every device — **Android Phones & Tablets (including low-RAM devices via Termux), Kali Linux, Parrot OS, Ubuntu, Debian, Arch, Fedora, WSL2, Chromebook, macOS, Windows 10/11 PC & RDP, Linux VPS (24/7 via PM2), and Docker**.
+**ClipForge Studio v8.1.0** is a **100% Free, Open-Source (GNU AGPLv3), Zero-Data-Collection** all-in-one creator workstation built to run smoothly on every device — **Android Phones & Tablets (including low-RAM devices via Termux), Kali Linux, Parrot OS, Ubuntu, Debian, Arch, Fedora, WSL2, Chromebook, macOS, Windows 10/11 PC & RDP, Linux VPS (24/7 via PM2), and Docker**.
 
 - **Pro NPM & CLI Clipper Plugins:** Powered by `yt-dlp`, `ffmpeg`, `ffprobe`, `aria2c`, `fluent-ffmpeg`, `node-id3`, `srt-parser-2`, `qrcode`, and `@google/genai`.
 - **Free AI Music Generator (`src/musicGenerator.js`):** Generate copyright-free 320kbps MP3 beats via **HuggingFace MusicGen Free API** (`HF_API_KEY`) or the built-in **100% Offline FFmpeg Procedural Synth** (Phonk, Lo-Fi, 808 Trap, Cinematic Drone — zero API key required!).
@@ -61,7 +61,7 @@
 <details>
 <summary><h3 id="-bahasa-indonesia-guide">🇮🇩 Bahasa Indonesia — Klik di Sini untuk Membaca Panduan Lengkap Bahasa Indonesia</h3></summary>
 
-**ClipForge Studio v8.0.0** adalah studio kreator **100% GRATIS, Open-Source (GNU AGPLv3), dan Zero Data Collection** yang jalan mulus di **HP & Tablet Android (Termux), Kali Linux, Ubuntu, Arch, Fedora, WSL2, Chromebook, macOS, Windows PC/RDP, Linux VPS 24 jam, dan Docker**.
+**ClipForge Studio v8.1.0** adalah studio kreator **100% GRATIS, Open-Source (GNU AGPLv3), dan Zero Data Collection** yang jalan mulus di **HP & Tablet Android (Termux), Kali Linux, Ubuntu, Arch, Fedora, WSL2, Chromebook, macOS, Windows PC/RDP, Linux VPS 24 jam, dan Docker**.
 
 - **Plugin Clipper NPM Lengkap:** dilengkapi `fluent-ffmpeg`, `node-id3` (tagger MP3 otomatis), `srt-parser-2` (parser subtitle), `qrcode` (QR akses cepat LAN/VPS), `yt-dlp`, `ffmpeg`, `aria2`, dan `@google/genai`.
 - **Generator Musik AI Gratis (`src/musicGenerator.js`):** bisa bikin musik bebas hak cipta 320kbps MP3 gratis lewat **HuggingFace MusicGen Free API** maupun **Offline FFmpeg Procedural Synth** (Phonk 140 BPM, Lo-Fi, Trap 808, Cinematic — jalan 100% offline tanpa API key!).
@@ -132,31 +132,14 @@ tail -f logs/clipforge-24h.log   # Watch live 24/7 background logs
 ## 📜 Automatic Changelog (Auto-Updated on Every Push)
 
 <details open>
-<summary><b>✨ Click to View Latest Updates (v8.0.0 Ultimate Plugin & AI Music Edition)</b></summary>
+<summary><b>✨ Click to View Latest Updates (v8.1.0 Ultimate Plugin & AI Music Edition)</b></summary>
 
 <!-- AUTO-CHANGELOG:START -->
-### 🚀 Latest Automatic Updates (Updated: 2026-12-17 — v7.0.0)
+### 🚀 Latest Automatic Updates (v8.1.0 — Ultimate Plugin & AI Music Edition)
 
-- **v7.0.0 (Final Complete Edition):** Auto-Changelog generator (`scripts/generate-changelog.mjs` + GitHub Actions), multi-layer official Copyright/Attribution Watermarks across Web App, CLI, Exports & Wiki, expanded QRIS Voluntary Support cards (`CV HANSALRL DIGITAL CLOUD`), and 10-page Wiki Knowledge Base.
-- **v6.3.0:** Fixed `.gitignore` whitelist (`!public/music/*.mp3`, `!assets/**`, `!docs/**`) & `push-github.sh` verification so all GIFs, QRIS, Web Hub, and 10 NCS Phonk tracks always push cleanly.
-- **v6.2.0:** Universal OS & Linux Distro support (**Kali Linux**, Parrot, Ubuntu, Arch, Fedora, WSL2, Chromebook, Android Termux, macOS, Windows PC/RDP, VPS, Docker), GNU AGPLv3 lock, SEO GitHub Pages Web Hub, and on-device RAM/CPU adaptive engine.
-
-**Recent Git Commits (Auto-Synced):**
-- **2026-12-17** () — Create SECURITY.md
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Update FUNDING.yml
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — perbaikan
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — liat apa wok?
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Add files via upload
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Create links.txt
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Add files via upload
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Create tempik
+- **v8.1.0 (2026-12-17):** Added **Real-Time Live Clock & Timezone Engine** (`GET /api/time`, live 1-second clock in Web App & GitHub Pages Web Hub, server uptime telemetry) + **Free AI Music & Beat Generator** (`src/musicGenerator.js` — HuggingFace MusicGen Free API + 100% Offline FFmpeg Procedural Synth + `node-id3`), expanded pure-JS NPM clipper plugins (`fluent-ffmpeg`, `node-id3`, `srt-parser-2`, `qrcode`, `@google/genai`), 24/7 background runner (`start-24h.sh`, `stop-24h.sh`, `start-24h-windows.bat`), 1-command auto-updater (`bash update.sh`), and English-default README with Bahasa Indonesia switch + beginner copy-paste command center.
+- **v8.1.0:** Auto-Changelog GitHub Actions workflow, multi-layer Copyright Watermarks, expanded QRIS cards, and 10-page Wiki Knowledge Base.
+- **v6.3.0:** Fixed `.gitignore` whitelist (`!public/music/*.mp3`, `!assets/**`, `!docs/**`) and live-verified `server.js` startup.
 <!-- AUTO-CHANGELOG:END -->
 
 </details>
@@ -182,7 +165,7 @@ Free to use; any modification, redistribution, or server/VPS hosting must preser
 
 <div align="center">
   <blockquote>
-    🛡️ <b>OFFICIAL COPYRIGHT WATERMARK:</b> <b>ClipForge Studio v8.0.0</b> • Copyright © 2026 <b>Hansalrl2</b> (<code>@xihanzalidclip</code>) • Licensed under <b>GNU AGPLv3</b> • 100% Free &amp; Zero Data Collection • Protected by SHA-256 Anti-Recode Guard.
+    🛡️ <b>OFFICIAL COPYRIGHT WATERMARK:</b> <b>ClipForge Studio v8.1.0</b> • Copyright © 2026 <b>Hansalrl2</b> (<code>@xihanzalidclip</code>) • Licensed under <b>GNU AGPLv3</b> • 100% Free &amp; Zero Data Collection • Protected by SHA-256 Anti-Recode Guard.
   </blockquote>
 </div>
 

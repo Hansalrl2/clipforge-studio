@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -e
-echo "=== ClipForge Studio v8.0.0 — Universal Linux Installer (Kali / Ubuntu / Debian / Arch / Fedora / WSL2 / Chromebook) ==="
+echo "=== ClipForge Studio v8.1.0 — Universal Linux Installer (Kali / Ubuntu / Debian / Arch / Fedora / WSL2 / Chromebook) ==="
 
 SUDO=""
 if [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1; then
@@ -42,5 +42,5 @@ echo "[3/3] Installing ClipForge Studio Node dependencies..."
 npm install --omit=dev
 chmod +x start.sh update.sh setup-universal.sh push-github.sh push-wiki.sh achieve-helper.sh 2>/dev/null || true
 echo ""
-echo "[DONE] ClipForge Studio v8.0.0 siap dipakai di $(grep '^PRETTY_NAME=' /etc/os-release 2>/dev/null | cut -d= -f2 | tr -d '"' || echo 'Linux')!"
+echo "[DONE] ClipForge Studio v8.1.0 siap dipakai di $(grep '^PRETTY_NAME=' /etc/os-release 2>/dev/null | cut -d= -f2 | tr -d '"' || echo 'Linux')!"
 echo "Jalankan studio: ./start.sh  ->  buka http://localhost:3000"
