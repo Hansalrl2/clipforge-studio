@@ -106,7 +106,22 @@ Tutorials, API endpoints, cookies/AI configuration, and troubleshooting are in t
 - **v6.3.0:** Fixed `.gitignore` whitelist (`!public/music/*.mp3`, `!assets/**`, `!docs/**`) & `push-github.sh` verification so all GIFs, QRIS, Web Hub, and 10 NCS Phonk tracks always push cleanly.
 - **v6.2.0:** Universal OS & Linux Distro support (**Kali Linux**, Parrot, Ubuntu, Arch, Fedora, WSL2, Chromebook, Android Termux, macOS, Windows PC/RDP, VPS, Docker), GNU AGPLv3 lock, SEO GitHub Pages Web Hub, and on-device RAM/CPU adaptive engine.
 
-[View the full commit history](https://github.com/Hansalrl2/clipforge-studio/commits/main)
+**Recent Git Commits (Auto-Synced):**
+- **2026-12-17** () — Create tempik
+- **2026-12-17** () — Enhance README with better image alt attributes
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — Add files via upload
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — Create tempik
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — update
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — Create .nojekyll
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — update
+- **2026-12-17** () — Create generate-changelog.mjs
+- **2026-12-17** () — Add files via upload
+- **2026-12-17** () — Create ci.yml
 <!-- AUTO-CHANGELOG:END -->
 
 </details>
