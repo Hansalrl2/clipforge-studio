@@ -1,0 +1,9 @@
+{
+  "name": "ClipForge Studio",
+  "short_name": "ClipForge",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#00f0ff",
+  "description": "100% Free Cross-Platform 4K Downloader, Auto-Clipper & AI Content Studio by Hansalrl2"
+}
