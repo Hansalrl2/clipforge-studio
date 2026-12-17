@@ -102,7 +102,22 @@
 </head>
 <body>
 
-<!-- ⚡ CLIPFORGE v6.3.0: ON-DEVICE RAM/PLUGIN MONITOR + GALLERY/NOTIF PERMISSION + BUG REPORTER -->
+<!-- 🛡️ CLIPFORGE OFFICIAL WATERMARK + QRIS SUPPORT MODAL -->
+<div id="cfWatermarkBar" style="max-width:960px;margin:8px auto 4px;padding:7px 14px;background:linear-gradient(90deg,rgba(0,240,255,0.12),rgba(124,58,237,0.16));border:1px solid rgba(0,240,255,0.35);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <span>🛡️ <b>CLIPFORGE STUDIO v7.0.0</b> • Copyright © 2026 <b>Hansalrl2</b> (<code>@xihanzalidclip</code>) • GNU AGPLv3 • 100% Free</span>
+  <button onclick="document.getElementById('cfQrisModal').style.display='flex'" style="background:linear-gradient(135deg,#00f0ff,#7c3aed);color:#04101c;border:none;border-radius:7px;padding:4px 10px;font-weight:800;cursor:pointer;font-size:11px;">☕ Donasi QRIS</button>
+</div>
+<div id="cfQrisModal" style="display:none;position:fixed;inset:0;z-index:10001;background:rgba(2,6,23,0.85);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#0f172a;border:1px solid #00f0ff;border-radius:16px;padding:18px;max-width:340px;width:100%;text-align:center;color:#f1f5f9;">
+    <h3 style="margin:0 0 6px;color:#00f0ff;">☕ Support ClipForge Studio</h3>
+    <p style="font-size:12px;color:#94a3b8;margin:0 0 10px;">100% Gratis Selamanya! Scan QRIS <b>CV HANSALRL DIGITAL CLOUD</b> untuk donasi sukarela.</p>
+    <img src="/qris-donate.png" alt="QRIS CV HANSALRL DIGITAL CLOUD" style="width:240px;max-width:100%;border-radius:12px;border:2px solid #00f0ff;" />
+    <div style="margin-top:12px;"><button onclick="document.getElementById('cfQrisModal').style.display='none'" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:6px 14px;cursor:pointer;">Tutup</button></div>
+  </div>
+</div>
+
+
+<!-- ⚡ CLIPFORGE v7.0.0: ON-DEVICE RAM/PLUGIN MONITOR + GALLERY/NOTIF PERMISSION + BUG REPORTER -->
 <div id="cfSysBar" style="max-width:960px;margin:10px auto;padding:12px 16px;background:rgba(15,23,42,0.92);border:1px solid rgba(0,240,255,0.32);border-radius:14px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
   <div id="cfDeviceStats">⚙️ Memuat status RAM/CPU lokal &amp; plugin perangkat...</div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;">
@@ -180,7 +195,7 @@
   <header>
     <div class="brand">
       <h1>⚡ UltraDL <span>4K Studio</span></h1>
-      <span class="badge">v6.3.0 • 100% FREE</span>
+      <span class="badge">v7.0.0 • 100% FREE</span>
     </div>
     <div class="subbrand" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
       <span>Script Buatan Hansalrl2 • YT/TT @xihanzalidclip</span>
