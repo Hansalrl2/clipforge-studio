@@ -5,12 +5,14 @@ config/cookies.txt
 cookies.txt
 *.cookies.txt
 
-# Dependencies & logs
+# Local-only AI history, logs & dependencies (Zero Data Collection)
 node_modules/
 npm-debug.log*
 yarn-debug.log*
+local-data/
+logs/
 
-# Runtime media outputs
+# Runtime media outputs (exclude user downloads, but ALWAYS keep bundled studio assets & NCS Phonk playlist!)
 output/
 downloads/
 *.mp4
@@ -21,10 +23,16 @@ downloads/
 *.vtt
 *.zip
 
+# Whitelist official bundled studio assets, GitHub Pages hub, and 10 NCS Phonk tracks
+!public/music/
+!public/music/*.mp3
+!public/music/playlist.json
+!assets/
+!assets/**
+!docs/
+!docs/**
+
 # OS & editor artifacts
 .DS_Store
 Thumbs.db
 .vscode/
-
-local-data/
-logs/

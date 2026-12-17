@@ -11,7 +11,7 @@
 </a>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VERSION-v6.2.0-00f0ff?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/VERSION-v6.3.0-00f0ff?style=for-the-badge" />
   <img src="https://img.shields.io/badge/PRICE-100%25_FREE-22c55e?style=for-the-badge" />
   <img src="https://img.shields.io/badge/LICENSE-GNU_AGPLv3-dc2626?style=for-the-badge" />
   <img src="https://img.shields.io/badge/PRIVACY-ZERO_DATA_COLLECTION-10b981?style=for-the-badge" />
@@ -51,7 +51,7 @@
 <details>
 <summary><h3 id="-versi-bahasa-indonesia">🇮🇩 Klik untuk Ringkasan Bahasa Indonesia</h3></summary>
 
-**ClipForge Studio v6.2.0** adalah studio kreator **100% GRATIS, Open-Source (GNU AGPLv3), dan Zero Data Collection** yang jalan mulus di **HP & Tablet Android (Termux), Kali Linux, Ubuntu, Arch, Fedora, WSL2, Chromebook, macOS, Windows PC/RDP, Linux VPS 24 jam, dan Docker**. Semua beban proses & AI berjalan di RAM/CPU perangkat pengguna sendiri, dengan panduan lengkap di **[Wiki Dokumentasi](https://github.com/Hansalrl2/clipforge-studio/wiki)** dan fitur musik autoplay di **[Web Hub](https://hansalrl2.github.io/clipforge-studio/)** serta Web App lokal (`http://localhost:3000`).
+**ClipForge Studio v6.3.0** adalah studio kreator **100% GRATIS, Open-Source (GNU AGPLv3), dan Zero Data Collection** yang jalan mulus di **HP & Tablet Android (Termux), Kali Linux, Ubuntu, Arch, Fedora, WSL2, Chromebook, macOS, Windows PC/RDP, Linux VPS 24 jam, dan Docker**. Semua beban proses & AI berjalan di RAM/CPU perangkat pengguna sendiri, dengan panduan lengkap di **[Wiki Dokumentasi](https://github.com/Hansalrl2/clipforge-studio/wiki)** dan fitur musik autoplay di **[Web Hub](https://hansalrl2.github.io/clipforge-studio/)** serta Web App lokal (`http://localhost:3000`).
 
 </details>
 

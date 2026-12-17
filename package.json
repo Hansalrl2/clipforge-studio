@@ -1,6 +1,6 @@
 {
   "name": "clipforge-studio",
-  "version": "6.2.0",
+  "version": "6.3.0",
   "description": "ClipForge Studio \u2014 100% Free Cross-Platform 4K Downloader, Auto-Clipper, AI Content Kit & 10-Track Endless NCS Phonk Studio (Termux, Windows PC/RDP, Linux VPS, Docker)",
   "type": "module",
   "main": "server.js",
