@@ -15,6 +15,10 @@ import dotenv from 'dotenv';
 import chalk from 'chalk';
 import { verifyAttribution, getAttributionMeta } from './src/attribution.js';
 import { verifyIntegrity } from './src/integrity.js';
+import { detectPlatformLabel } from './src/utils.js';
+import { getDeviceProfile, checkGalleryPermissions } from './src/deviceEngine.js';
+import { inspectPlugins } from './src/plugins.js';
+import { buildErrorReport, BUG_REPORT_URL, DISCUSSIONS_URL } from './src/errorReporter.js';
 import {
   printBanner,
   resolveOutputRoot,

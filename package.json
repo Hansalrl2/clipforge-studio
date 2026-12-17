@@ -8,7 +8,10 @@
     "start": "node server.js",
     "app": "node server.js",
     "cli": "node index.js",
-    "verify": "node -e \"import('./src/integrity.js').then(m => { m.verifyIntegrity(); console.log('INTEGRITY OK'); })\""
+    "verify": "node -e \"import('./src/integrity.js').then(m => { m.verifyIntegrity(); console.log('INTEGRITY OK'); })\"",
+    "start:24h": "bash start-24h.sh",
+    "stop:24h": "bash stop-24h.sh",
+    "update": "bash update.sh"
   },
   "keywords": [
     "clipforge-studio",
@@ -31,10 +34,12 @@
     "url": "git+https://github.com/Hansalrl2/clipforge-studio.git"
   },
   "dependencies": {
+    "@google/genai": "^1.0.0",
     "archiver": "^7.0.1",
     "chalk": "^5.3.0",
     "dotenv": "^16.4.5",
     "inquirer": "^9.2.23",
+    "ora": "latest",
     "sanitize-filename": "^1.6.3"
   }
 }
