@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v7.0.0 — On-Device Resource, Permission & Local AI Engine
+ *  CLIPFORGE STUDIO v8.1.0 — On-Device Resource, Permission & Local AI Engine
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Privacy : 100% Zero Data Collection — All Processing & AI History Stay Local
@@ -120,4 +120,26 @@ export function saveLocalAiHistory(entry) {
   } catch {
     return null;
   }
+}
+
+export function getRealtimeClock() {
+  const now = new Date();
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+  const formatted = new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'short',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  }).format(now);
+  return {
+    iso: now.toISOString(),
+    unixMs: now.getTime(),
+    timezone: tz,
+    formatted,
+    uptimeSec: Math.floor(process.uptime())
+  };
 }

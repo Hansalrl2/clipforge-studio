@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v7.0.0 — 100% FREE & OPEN-SOURCE
+ *  CLIPFORGE STUDIO v8.1.0 — 100% FREE & OPEN-SOURCE
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -27,7 +27,7 @@ export function getAttributionMeta() {
     author: Buffer.from(_ENCODED_WATERMARK.a, 'base64').toString('utf8'),
     github: Buffer.from(_ENCODED_WATERMARK.g, 'base64').toString('utf8'),
     socials: Buffer.from(_ENCODED_WATERMARK.s, 'base64').toString('utf8'),
-    version: '7.0.0'
+    version: '8.1.0'
   });
 }
 
@@ -55,4 +55,8 @@ export function buildWatermarkFooter() {
     `License : GNU AGPLv3 (Copyright © 2026 Hansalrl2 — Anti-Recode Protected)`,
     '------------------------------------------------------------'
   ].join('\n');
+}
+
+export function getLockedWatermark() {
+  return buildWatermarkFooter();
 }

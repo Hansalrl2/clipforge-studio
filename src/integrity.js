@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v7.0.0 — 100% FREE & OPEN-SOURCE
+ *  CLIPFORGE STUDIO v8.1.0 — 100% FREE & OPEN-SOURCE
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -18,17 +18,18 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 const PROTECTED_MANIFEST = Object.freeze({
   "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
-  "src/attribution.js": "3b36ebaae0b7719438f51ef6628ad0df04cf28316b4b0dd54690b9a74e1a285a",
-  "src/utils.js": "2016cfe8fb3ecf4a7af23ad7037bda652012028a600182374c9b16c3fae967c6",
-  "src/deviceEngine.js": "0406bc671799acde24ada59ac3e89b81c8240080abdc28331f4275abd4d5199b",
-  "src/plugins.js": "7585129276fc829f212c05b4d7e4bf249ea0b60dd5aa4cdf22efcc4091cde7cf",
-  "src/errorReporter.js": "1d18565c9e96d8c3cfa2123ef3bfe20d066f302ca656e1c9b85a59c8abda78d8",
-  "src/downloader.js": "f20e7ff1a8e577277a047a00fe9120d5d686f26e2ba7ce90edbd6b297715eea9",
-  "src/clipper.js": "d32d507e34797706083b4449bfb78e81995e6b48c5fc04db5f8eccd3379f968b",
-  "src/aiGenerator.js": "375a1eefc65d90be1a017aeb8752d0da901e830db7401edfd98de1c85727b42b",
-  "src/zipper.js": "1f224abe0a36fc751e1190d9b89621f174b5a417f4132b73229c42a37e69b12c",
-  "index.js": "116d55a994eab7a80a4eb8a30974988300770b3e5482fa95de55211a2fa19cd4",
-  "server.js": "176173f4e5bf03afe6410fb807963afa128f33c9cefcf6b847eabfc001d0a910"
+  "src/attribution.js": "31e0739e44dbe4e491e237bd74d9209d5241e48b2f19c2c149df1a9df90d70cb",
+  "src/utils.js": "8ab5f4086e8889fc846178697eabff1bdfbbf1d3bbe699d220918f8db30c3ca7",
+  "src/deviceEngine.js": "3df190a9e2034c12c797500b758a8c610e9076cebcd604a2a62e78ac48e85598",
+  "src/plugins.js": "ab42f005e05b672f6e296c211f75e0c98caafa09385e11347d3de8dd09e990b4",
+  "src/errorReporter.js": "bc5cb44b8aa1d122e19761150b656011692a2e1aead2dcf539effed18a56956d",
+  "src/downloader.js": "5a8c80868a8865686df09c8cf78a71fe7dcb625aa21eb7465e3c0df543cf111f",
+  "src/clipper.js": "37c8c11241749cf8007ec2d9e9ed98008e86f6b2e40785edbe1536eff3b478b4",
+  "src/aiGenerator.js": "a9b9ec9d0cd77bfbf15ef9a10b57947d1392a80dc5ea81f005faa26dca7bc73e",
+  "src/musicGenerator.js": "f024e648c4089eebb30f9d52e475c91a0951b3998c4eacac6a68bc8779125d11",
+  "src/zipper.js": "a62af6cbdbddc3264fd8a04d56489597a305397cec5e3a906d5ef2630bcaf5fa",
+  "index.js": "d3306b5ba9010da96bb315f2bcbebdcca770f7043d88e06d894e3cb7f3f75a87",
+  "server.js": "026c2e15678120d2618973dbc6bf4adc62aced37b7e59f9e4bfe4088c0d730aa"
 });
 
 export function verifyIntegrity() {

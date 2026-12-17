@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v7.0.0 — Cross-Platform Creator Studio
+ *  CLIPFORGE STUDIO v8.1.0 — Cross-Platform Creator Studio
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -104,4 +104,40 @@ export function formatBytes(bytes) {
   const units = ['B', 'KB', 'MB', 'GB'];
   const idx = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
   return `${(bytes / Math.pow(1024, idx)).toFixed(2)} ${units[idx]}`;
+}
+
+export function makeSafeSlug(title, maxLength = 46) {
+  const cleaned = sanitize(title || 'video_download')
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '_')
+    .slice(0, maxLength);
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  return `${cleaned || 'video'}_${stamp}`;
+}
+
+export function cleanSubtitleToPlainText(srtContent) {
+  if (!srtContent) return '';
+  const lines = srtContent.split(/\r?\n/);
+  const result = [];
+  let prev = '';
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^\d+$/.test(line)) continue;
+    if (/^WEBVTT/i.test(line) || /^Kind:/i.test(line) || /^Language:/i.test(line)) continue;
+    if (/-->/.test(line)) continue;
+    const stripped = line
+      .replace(/<[^>]+>/g, '')
+      .replace(/\{\\[^}]+\}/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (stripped && stripped !== prev) {
+      result.push(stripped);
+      prev = stripped;
+    }
+  }
+  return result.join(' ');
 }
