@@ -1,162 +1,142 @@
 <div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:070b14,50:1e1b4b,100:083344&height=115&text=CLIPFORGE%20STUDIO%20DOCS&fontSize=40&fontColor=00f0ff&fontAlignY=45&desc=Official%20Knowledge%20Base%20%E2%80%A2%20Architecture%20%E2%80%A2%20Multi-OS%20Playbook%20%E2%80%A2%20API%20%26%20FAQ&descAlignY=76" width="100%" />
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070b14,50:00f0ff,100:7c3aed&height=140&section=header&text=CLIPFORGE%20STUDIO&fontSize=54&fontColor=ffffff&animation=fadeIn&fontAlignY=40&desc=100%25%20FREE%20Universal%204K%20Downloader%20%E2%80%A2%20Auto-Clipper%20%E2%80%A2%20AI%20Studio&descAlignY=68" width="100%" />
-
-<p align="center">
-  <img src="assets/hero-animated.gif" alt="ClipForge Studio Animated Hero" width="100%" />
-</p>
-
-<a href="https://github.com/Hansalrl2/clipforge-studio">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=00F0FF&center=true&vCenter=true&width=780&lines=100%25+FREE+%26+Zero+Data+Collection+Creator+Studio;Android+Termux+%E2%80%A2+Kali+Linux+%E2%80%A2+Windows+PC%2FRDP+%E2%80%A2+macOS+%E2%80%A2+VPS+%E2%80%A2+Docker;4K+Stream-Copy+%E2%80%A2+9%3A16+Auto-Clipper+%E2%80%A2+On-Device+RAM%2FCPU+AI;Built-In+10-Track+Endless+Auto-Cycling+NCS+Phonk+Radio!" alt="Typing SVG" />
-</a>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/VERSION-v6.2.0-00f0ff?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/PRICE-100%25_FREE-22c55e?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/LICENSE-GNU_AGPLv3-dc2626?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/PRIVACY-ZERO_DATA_COLLECTION-10b981?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/SECURITY-SHA256_ANTI_RECODE-ef4444?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/UPDATES-ACTIVELY_UPDATED-f59e0b?style=for-the-badge" />
-</p>
-
-<p align="center">
-  <a href="https://hansalrl2.github.io/clipforge-studio/">
-    <img src="https://img.shields.io/badge/🎧_ENDLESS_10--TRACK_PHONK_RADIO_HUB-00f0ff?style=for-the-badge" height="36" />
-  </a>
-  <a href="https://github.com/Hansalrl2/clipforge-studio/discussions">
-    <img src="https://img.shields.io/badge/💬_ROOM_DISKUSI-10b981?style=for-the-badge" height="36" />
-  </a>
-  <a href="https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml">
-    <img src="https://img.shields.io/badge/🐛_REPORT_BUG-ef4444?style=for-the-badge" height="36" />
-  </a>
-  <a href="https://github.com/Hansalrl2/clipforge-studio/wiki">
-    <img src="https://img.shields.io/badge/📚_WIKI-7c3aed?style=for-the-badge" height="36" />
-  </a>
-</p>
-
-<sub>🌐 Instant Translate: [🇮🇩 Indonesia](#-versi-bahasa-indonesia) • [🇪🇸 Español](https://translate.google.com/translate?sl=en&tl=es&u=https://github.com/Hansalrl2/clipforge-studio) • [🇧🇷 Português](https://translate.google.com/translate?sl=en&tl=pt&u=https://github.com/Hansalrl2/clipforge-studio) • [🇯🇵 日本語](https://translate.google.com/translate?sl=en&tl=ja&u=https://github.com/Hansalrl2/clipforge-studio) • [🇰🇷 한국어](https://translate.google.com/translate?sl=en&tl=ko&u=https://github.com/Hansalrl2/clipforge-studio) • [🇨🇳 中文](https://translate.google.com/translate?sl=en&tl=zh-CN&u=https://github.com/Hansalrl2/clipforge-studio) • [🇮🇳 हिन्दी](https://translate.google.com/translate?sl=en&tl=hi&u=https://github.com/Hansalrl2/clipforge-studio) • [🇸🇦 العربية](https://translate.google.com/translate?sl=en&tl=ar&u=https://github.com/Hansalrl2/clipforge-studio) • [🇷🇺 Русский](https://translate.google.com/translate?sl=en&tl=ru&u=https://github.com/Hansalrl2/clipforge-studio) • [🇫🇷 Français](https://translate.google.com/translate?sl=en&tl=fr&u=https://github.com/Hansalrl2/clipforge-studio) • [🇩🇪 Deutsch](https://translate.google.com/translate?sl=en&tl=de&u=https://github.com/Hansalrl2/clipforge-studio) • [🇻🇳 Tiếng Việt](https://translate.google.com/translate?sl=en&tl=vi&u=https://github.com/Hansalrl2/clipforge-studio)</sub>
-
-<br /><br />
-<img src="assets/skills-marquee.gif" alt="ClipForge Studio Stack Marquee" width="100%" />
-
+[![Web Hub](https://img.shields.io/badge/🌐_Live_Web_Hub-hansalrl2.github.io-00f0ff?style=flat-square)](https://hansalrl2.github.io/clipforge-studio/)
+[![Repo](https://img.shields.io/badge/⭐_Repository-Hansalrl2/clipforge--studio-7c3aed?style=flat-square)](https://github.com/Hansalrl2/clipforge-studio)
+[![Discussions](https://img.shields.io/badge/💬_Discussions-Community_Room-10b981?style=flat-square)](https://github.com/Hansalrl2/clipforge-studio/discussions)
+[![Bug Report](https://img.shields.io/badge/🐛_Report_Bug-Paste_Error_Log-ef4444?style=flat-square)](https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml)
+[![License](https://img.shields.io/badge/⚖️_License-GNU_AGPLv3-dc2626?style=flat-square)](https://github.com/Hansalrl2/clipforge-studio/blob/main/LICENSE)
 </div>
 
-## Overview
+---
 
-**ClipForge Studio** is a **100% Free, Open-Source, Zero-Data-Collection** creator studio built to run smoothly on every device — **Android Phones & Tablets (including low-RAM phones via Termux), Kali Linux, Ubuntu, Debian, Arch, Fedora, WSL2, Chromebook, macOS, Windows 10/11 PC & RDP, Linux VPS (24/7 via PM2), and Docker**. All processing and AI workloads run directly on the user's own local RAM/CPU, with all history staying strictly on-device.
+## 📋 Project Metadata & Technical Specification
 
-<p align="center">
-  <img src="assets/terminal-demo.gif" alt="ClipForge Studio Terminal Demo" width="90%" />
-</p>
-
-<details>
-<summary><h3 id="-versi-bahasa-indonesia">🇮🇩 Klik untuk Baca Ringkasan Lengkap dalam Bahasa Indonesia</h3></summary>
-
-**ClipForge Studio v6.2.0** adalah studio kreator **100% GRATIS, Open-Source, dan Zero Data Collection (tanpa menyimpan data pengguna apa pun)** yang jalan mulus di **semua HP & Tablet Android (termasuk HP kentang/RAM kecil via Termux), Kali Linux, Ubuntu, Arch, Fedora, WSL2, Chromebook, macOS, Windows PC & RDP, Linux VPS 24 jam, dan Docker**.
-
-- **Semua Beban Proses di RAM/CPU Perangkat Pengguna:** otomatis membaca sisa RAM dan core CPU lokal untuk mengatur thread FFmpeg secara adaptif, mendukung AI lokal on-device (`Ollama`) maupun multi-key API milik pengguna, dan menyimpan seluruh riwayat AI 100% lokal di `local-data/ai-history/`.
-- **Notifikasi & Izin Galeri Otomatis:** dilengkapi tombol **Izin Notif & Galeri** di Web App plus otomatis `termux-setup-storage` & `termux-media-scan` agar video 4K langsung masuk Galeri HP/Tablet.
-- **10 Lagu Phonk NCS Autoplay Tanpa Batas:** berputar bergantian non-stop di Web App (`http://localhost:3000`) dan [Live Hub GitHub Pages](https://hansalrl2.github.io/clipforge-studio/).
-- **Anti-Recode SHA-256:** seluruh 11 modul inti terkunci checksum SHA-256 (folder `config/` tetap bebas diedit pengguna).
-
-</details>
-
-## Core Features
-
-| Module | Capability |
+| Metadata Key | Official Value |
 | :--- | :--- |
-| **4K Ultra HD Pipeline** | Stream-copy MP4 (up to 2160p where non-DRM 4K is available), max-res thumbnail, 320kbps EBU R128 MP3, Indonesian subtitles, and Auto-ZIP to `Downloads/ClipForge`. |
-| **Auto-Clipper Studio** | Exact timestamp cutting, `9:16` vertical center-crop, multi-part auto-split, HD animated GIF maker, and FFmpeg BGM audio mixer. |
-| **On-Device RAM/CPU & AI Kit** | Adaptive FFmpeg threads (`src/deviceEngine.js`), live RAM/CPU/Plugin dashboard (`/api/system-stats`), optional **Local Ollama AI**, plus official multi-key Gemini/Groq/OpenRouter rotation & offline fallback. |
-| **Gallery & Notif Permissions** | Web App notification prompt + Android `termux-setup-storage` & `termux-media-scan` auto-sync to device Gallery. |
-| **10-Track Endless NCS Phonk** | 10 bundled Copyright-Free NCS Phonk MP3s with HTTP Range streaming & infinite auto-cycling loop in Web App & GitHub Pages Hub. |
-| **Auto-Sanitized Bug Logger** | 1-click **Copy Error Log & Report Bug** (`logs/last-error-report.txt`) with automatic API key redaction, linked directly to GitHub Issues. |
+| **Software Name** | ClipForge Studio |
+| **Current Release** | `v6.2.0` (Actively Maintained) |
+| **Category** | Open-Source Cross-Platform 4K Media Downloader, 9:16 Auto-Clipper & On-Device AI Studio |
+| **Canonical Repository** | `https://github.com/Hansalrl2/clipforge-studio` |
+| **Official Web Hub** | `https://hansalrl2.github.io/clipforge-studio/` *(includes endless 10-track NCS Phonk autoplay player)* |
+| **License & Copyright** | GNU Affero General Public License v3.0 (`AGPL-3.0-only`) — Copyright © 2026 **Hansalrl2** |
+| **Privacy Architecture** | 100% Zero Data Collection (Local On-Device RAM/CPU Processing & Local AI History) |
+| **Supported Operating Systems** | Android Phone/Tablet (Termux), Kali Linux, Parrot OS, Ubuntu, Debian, Arch, Fedora, openSUSE, Alpine, WSL2, Chromebook, Windows 10/11 PC & RDP, macOS, Linux VPS, Docker |
+| **Runtime & Plugins** | Node.js 18+/20+, `yt-dlp`, `ffmpeg`, `ffprobe`, optional `aria2c`, `ollama`, `pm2`, `termux-api` |
+| **Maintainer & Socials** | `Hansalrl2` • YT/TikTok `@xihanzalidclip` • SnackVideo `@xihanzalid` • IG `@yoyocnkg` |
 
-## Super-Complete Installation Guide (All Devices & OS)
+## 🧭 Table of Contents
 
-| Device / OS | 1-Command Install | Start Studio |
+1. [System Architecture & On-Device RAM/CPU Engine](#1-system-architecture--on-device-ramcpu-engine)
+2. [Step-by-Step Multi-OS Installation Playbook (EN & ID)](#2-step-by-step-multi-os-installation-playbook)
+3. [Unified `config/` Folder, Cookies & Multi-Key / Local Ollama AI](#3-unified-config-folder-cookies--multi-key--local-ollama-ai)
+4. [REST API Reference, Endpoints & Output Structure](#4-rest-api-reference-endpoints--output-structure)
+5. [Troubleshooting, Error Log Export & FAQ](#5-troubleshooting-error-log-export--faq)
+6. [Volunteers, Pull Requests & GNU AGPLv3 Integrity Guard](#6-volunteers-pull-requests--gnu-agplv3-integrity-guard)
+
+---
+
+## 1. System Architecture & On-Device RAM/CPU Engine
+
+ClipForge Studio is engineered as a **zero-compile, local-first workstation** so zero server load is placed on the developer and zero user data ever leaves the user's device:
+
+```text
+[User Browser / PWA / Mobile / Desktop]  <-->  http://localhost:3000 (server.js)
+        │
+        ├── src/deviceEngine.js   --> Reads local RAM, CPU cores, /etc/os-release & Gallery permissions
+        ├── src/plugins.js        --> Auto-detects yt-dlp, ffmpeg, ffprobe, aria2c, ollama, pm2
+        ├── src/downloader.js     --> 4K stream-copy MP4, 4K thumbnail, 320kbps EBU R128 MP3, subtitles
+        ├── src/clipper.js        --> Timestamp cut, 9:16 vertical crop, multi-part split, HD GIF, BGM mix
+        ├── src/aiGenerator.js    --> Local Ollama AI + official multi-key Gemini/Groq/OpenRouter + offline fallback
+        ├── src/errorReporter.js  --> Auto-sanitized crash logs (logs/last-error-report.txt)
+        └── src/integrity.js      --> SHA-256 Anti-Recode Guard (locks LICENSE + 11 core JS modules)
+```
+
+- **Adaptive Memory & Thread Scaling:** `getDeviceProfile()` classifies the host into `low-ram` (`<=3 GB`), `mid-ram` (`<=6 GB`), or `high-ram` (`>6 GB`) and scales FFmpeg `-threads` (`1–8`) automatically so entry-level Android phones never crash from OOM while PCs/VPS servers render at full speed.
+- **Built-In Autoplay Audio Engine:** The 10 Copyright-Free NCS Phonk MP3 tracks live in `public/music/` and stream with HTTP 206 Range support inside the local Web App (`http://localhost:3000`) and the [Official Web Hub](https://hansalrl2.github.io/clipforge-studio/).
+
+---
+
+## 2. Step-by-Step Multi-OS Installation Playbook
+
+### 📱 Android Phone & Tablet (Termux + Gallery Permission)
+1. Install **Termux** from official F-Droid / GitHub Releases (avoid outdated Play Store builds).
+2. Run:
+   ```bash
+   pkg update -y && pkg install -y git
+   git clone https://github.com/Hansalrl2/clipforge-studio.git
+   cd clipforge-studio
+   bash setup-termux.sh
+   ```
+3. Tap **Allow (Izinkan)** when Android prompts for Storage/Gallery access (`termux-setup-storage`).
+4. Start with `./start.sh`, open `http://localhost:3000` in Chrome, tap **🔔 Izin Notif & Galeri**, and add to Home Screen. Saved 4K videos are indexed via `termux-media-scan` into `/storage/emulated/0/Download/ClipForge`.
+
+### 🐉 Kali Linux / Parrot OS / Ubuntu / Debian / Arch / Fedora / WSL2 / Chromebook
+```bash
+git clone https://github.com/Hansalrl2/clipforge-studio.git
+cd clipforge-studio
+bash setup-linux.sh
+./start.sh
+```
+`setup-linux.sh` automatically detects `apt-get`, `pacman`, `dnf`, `zypper`, or `apk`, handles root vs. `sudo`, and installs `yt-dlp` safely with `--break-system-packages` on Kali/Debian PEP 668 environments.
+
+### 💻 Windows 10/11 PC & Windows RDP
+1. Install Git for Windows if not present.
+2. Run `git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio`.
+3. Double-click `setup-windows.bat` (installs Node.js LTS, FFmpeg, yt-dlp via `winget`), then launch `start-windows.bat`. Output saves to `%USERPROFILE%\Downloads\ClipForge`.
+
+### 🍎 macOS (Apple Silicon & Intel)
+```bash
+git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio
+bash setup-macos.sh && ./start.sh
+```
+
+### 🖥️ Linux VPS (24/7 PM2) & Docker
+- **VPS (Ubuntu/Debian):** `bash setup-vps.sh` then open firewall `sudo ufw allow 3000/tcp` and browse `http://<VPS-IP>:3000`.
+- **Docker:** `docker compose up -d` (persists `./config` and `./output` volumes).
+
+---
+
+## 3. Unified `config/` Folder, Cookies & Multi-Key / Local Ollama AI
+
+All user-owned files stay in `./config/` (strictly `.gitignore`-protected and excluded from SHA-256 locking):
+
+| File | Purpose |
+| :--- | :--- |
+| `config/api-keys.env` | Comma-separated official keys (`GEMINI_API_KEYS=key1,key2`), optional `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `PORT`, `HOST`, `OUTPUT_DIR`. |
+| `config/cookies.txt` | Optional Netscape-format cookies exported via browser extension for age-restricted or login-gated media. |
+| `config/links.txt` | Batch download queue (one URL per line, `#` for comments). |
+
+- **100% Local AI History:** Generated hooks, captions, and descriptions are saved only on your device under `local-data/ai-history/history.jsonl` (`.gitignore`-protected).
+
+---
+
+## 4. REST API Reference, Endpoints & Output Structure
+
+| Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| **1-Click Auto-Detect (Termux / Kali / Linux / macOS)** | `bash setup-universal.sh` | `./start.sh` |
-| **Android Phone & Tablet (Termux)** | `bash setup-termux.sh` *(auto-requests Gallery permission + installs `yt-dlp`, `ffmpeg`, `aria2`, `termux-api`)* | `./start.sh` |
-| **Kali Linux / Ubuntu / Debian / Arch / Fedora / WSL2 / Chromebook** | `bash setup-linux.sh` *(auto-detects `apt`, `pacman`, `dnf`, `zypper`, `apk` + root/sudo)* | `./start.sh` |
-| **Windows 10/11 PC & Windows RDP** | Double-click `setup-windows.bat` | `start-windows.bat` |
-| **macOS (Apple Silicon & Intel)** | `bash setup-macos.sh` | `./start.sh` |
-| **Linux VPS (Ubuntu / Debian 24/7)** | `bash setup-vps.sh` *(PM2 + `0.0.0.0:3000`)* | Auto-runs 24/7 |
-| **Docker / Cloud** | `docker compose up -d` | `http://localhost:3000` |
+| `GET` | `/api/system-stats` | Live device OS distro, total/free RAM, CPU cores, FFmpeg threads, active plugins, and gallery permission status. |
+| `GET` | `/api/playlist` | Metadata & streaming URLs for the 10 bundled NCS Phonk tracks. |
+| `GET` | `/music/<file>.mp3` | HTTP 206 Byte-Range audio streaming for instant scrubbing & endless looping. |
+| `GET` | `/api/last-error` | Returns the latest auto-sanitized error log (`logs/last-error-report.txt`). |
+| `POST` | `/api/report-client-error` | Captures UI errors, redacts sensitive tokens/paths, and formats a copyable GitHub Bug Report. |
 
-<details>
-<summary><b>📖 Step-by-Step Setup: Cookies, Multi-Key AI (`config/`) & Local Ollama AI</b></summary>
+---
 
-1. All personal keys and cookies live in one `.gitignore`-protected folder: `config/` (`config/api-keys.env`, `config/cookies.txt`, `config/links.txt`).
-2. Add one or more official free Gemini API keys separated by commas in `GEMINI_API_KEYS=key1,key2` (optional `GROQ_API_KEY` / `OPENROUTER_API_KEY`), or install **Ollama** to run AI 100% locally on your own device's RAM/CPU.
-3. For Android Termux, tap **Allow** when `termux-setup-storage` asks for Gallery/Storage access, then open `http://localhost:3000` in Chrome and choose **Add to Home Screen**.
+## 5. Troubleshooting, Error Log Export & FAQ
 
-</details>
+| Issue | Fix |
+| :--- | :--- |
+| **Video doesn't appear in Android Gallery** | Run `termux-setup-storage`, tap Allow, and verify `termux-api` is installed (`pkg install termux-api`). |
+| **`pip3: externally-managed-environment` on Kali/Ubuntu** | Run `bash setup-linux.sh` (automatically applies `--break-system-packages` or `apt-get install yt-dlp`). |
+| **Port 3000 unreachable on VPS/RDP** | Ensure `HOST=0.0.0.0` and allow TCP port `3000` in UFW / Windows Defender Firewall / Cloud Security Group. |
+| **`[ANTI-RECODE ERROR]` on startup** | A protected core JS file or `LICENSE` was modified. Restore clean files via `git checkout -- .` or re-clone from `https://github.com/Hansalrl2/clipforge-studio`. |
+| **Found another bug?** | Click **🐛 Salin Log & Lapor Bug** in the Web App (or copy `logs/last-error-report.txt`) and post it in the **[Bug Report Room](https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml)**. |
 
-## Official 10-Track NCS Copyright-Free Phonk Radio (Endless Loop)
+---
 
-> **Note:** GitHub Markdown strips `<audio>` tags and blocks JavaScript autoplay. To listen to all 10 tracks with **endless auto-cycling autoplay**, open **[ClipForge Live Interactive Hub (GitHub Pages)](https://hansalrl2.github.io/clipforge-studio/)** or run the local **Web App Studio (`http://localhost:3000`)**.
+## 6. Volunteers, Pull Requests & GNU AGPLv3 Integrity Guard
 
-| # | Track Title (NCS Copyright-Free Phonk) | Size | Direct Stream |
-| :---: | :--- | :---: | :---: |
-| 01 | **ANGELPLAYA - DANGEROUS [NCS Phonk]** | 2.53 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/01_ANGELPLAYA_DANGEROUS.mp3) |
-| 02 | **Rameses B - Keep You [NCS Phonk]** | 2.47 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/02_Rameses_B_Keep_You.mp3) |
-| 03 | **VOLT VISION & Beneath My Shade - Dangerous [NCS Phonk]** | 1.86 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/03_VOLT_VISION_Dangerous.mp3) |
-| 04 | **VOLT VISION & BRIGHTDVWN - Hide Your Heart [NCS Phonk]** | 2.5 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/04_VOLT_VISION_Hide_Your_Heart.mp3) |
-| 05 | **ATSMXN & XTOM - Enemies [NCS Phonk]** | 1.74 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/05_ATSMXN_XTOM_Enemies.mp3) |
-| 06 | **Rxm リム - LOOK AT ME! [NCS Phonk]** | 2.78 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/06_Rxm_LOOK_AT_ME.mp3) |
-| 07 | **ATSMXN & XTOM - The Raven [NCS Phonk]** | 1.77 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/07_ATSMXN_XTOM_The_Raven.mp3) |
-| 08 | **ANGELPLAYA - PULL UP [NCS Phonk]** | 1.88 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/08_ANGELPLAYA_PULL_UP.mp3) |
-| 09 | **VØJ & ATSMXN - Blade Fury [NCS Phonk]** | 1.83 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/09_VOJ_ATSMXN_Blade_Fury.mp3) |
-| 10 | **RAIZHELL - Faster [NCS Phonk]** | 1.94 MB | [▶ Play MP3](https://raw.githubusercontent.com/Hansalrl2/clipforge-studio/main/public/music/10_RAIZHELL_Faster.mp3) |
-
-## 💬 Discussions, 🐛 Bug Reports & 🤝 Volunteers / Relawan Open-Source
-
-- **💬 Room Diskusi Komunitas:** [https://github.com/Hansalrl2/clipforge-studio/discussions](https://github.com/Hansalrl2/clipforge-studio/discussions)
-- **🐛 Room Report Bug (Lapor Error):** [https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml](https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml) — Jika terjadi error, klik tombol **Salin Log & Lapor Bug** di Web App (atau salin file `logs/last-error-report.txt` yang otomatis menyensor API key) lalu posting di halaman Bug Report!
-
-<details>
-<summary><b>🤝 Gabung Relawan Pengembang (Volunteers Wanted — 100% Free & Zero Data Collection)</b></summary>
-
-**ClipForge Studio** 100% gratis dan tidak menyimpan atau mengirim data pribadi/chat pengguna ke server mana pun. Kami membuka kesempatan bagi relawan:
-- **Developer (Node.js / FFmpeg / Python / Docker):** optimasi RAM perangkat, plugin OS, dan fitur Auto-Clipper.
-- **UI/UX Designer & Translator:** peningkatan tampilan PWA dan terjemahan bahasa asing.
-- **Beta Tester:** uji coba di berbagai perangkat & laporkan bug via [Bug Report Room](https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml).
-
-Fork `Hansalrl2/clipforge-studio`, buat branch baru, lalu ajukan Pull Request atau kenalan di [Room Diskusi](https://github.com/Hansalrl2/clipforge-studio/discussions)!
-
-</details>
-
-<details>
-<summary><b>🚀 Release, Wiki Push & GitHub Achievements Helper</b></summary>
-
-- Push main repository: `bash push-github.sh`
-- Publish GitHub Wiki (`wiki/Home.md`): `bash push-wiki.sh`
-- Enable GitHub Pages (Endless Phonk Radio): *Repo Settings → Pages → Source: `main` branch, folder `/docs`*.
-- Enable Community Discussions: *Repo Settings → Features → check `Discussions`*.
-- Legitimate GitHub Achievements workflow helper: `bash achieve-helper.sh`
-
-</details>
-
-## ☕ Voluntary Support (100% Free Forever)
-
-ClipForge Studio is **100% free** and actively updated. Voluntary support via QRIS is always appreciated:
-
-<div align="center">
-  <img src="assets/qris-donate.png" alt="QRIS CV HANSALRL DIGITAL CLOUD" width="250" />
-  <br />
-  <sub><b>CV HANSALRL DIGITAL CLOUD</b> — GoPay / DANA / OVO / ShopeePay / BCA / Mandiri / BNI / BRI</sub>
-</div>
-
-
-## ⚖️ License & Copyright Lock (GNU AGPLv3)
-
-**Copyright © 2026 Hansalrl2 (`@xihanzalidclip`) — Licensed under [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE).**
-- **100% Free to Use:** Anyone may use and study ClipForge Studio for free.
-- **Strict Anti-Theft Copyleft:** Anyone who modifies, redistributes, or hosts this software on a server/VPS **must** preserve the original copyright notice (`Hansalrl2`), keep the same **GNU AGPLv3** license, and disclose their full source code. Removing attribution or modifying `LICENSE` triggers the built-in SHA-256 Integrity Guard.
-
-## Author & Official Socials
-
-- **Developer:** [Hansalrl2](https://github.com/Hansalrl2) • **YouTube & TikTok:** `@xihanzalidclip` • **SnackVideo:** `@xihanzalid` • **Instagram:** `@yoyocnkg`
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:00f0ff,100:070b14&height=90&section=footer" width="100%" />
+- **Zero Data Collection:** ClipForge Studio never collects telemetry, cookies, API keys, or AI chat history.
+- **Volunteers Wanted:** Developers, UI designers, translators, and testers are welcome to coordinate in **[GitHub Discussions](https://github.com/Hansalrl2/clipforge-studio/discussions)** and submit Pull Requests.
+- **Copyright & License:** Protected under **GNU AGPLv3 (`AGPL-3.0-only`)**, Copyright © 2026 **Hansalrl2**.
