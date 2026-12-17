@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#06b6d4" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>UltraDL 4K &amp; Clipper Studio — Hansalrl2</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1f2937;
+      --accent: #06b6d4;
+      --accent2: #8b5cf6;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --ok: #10b981;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 86px; }
+    header {
+      background: linear-gradient(135deg, #0f172a, #111827);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; justify-content: space-between; align-items: center; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px; color: #fff; }
+    .brand h1 span { color: var(--accent); }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 999px;
+      background: rgba(6,182,212,0.15); color: var(--accent); border: 1px solid rgba(6,182,212,0.35);
+    }
+    .subbrand { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+    main { max-width: 640px; margin: 0 auto; padding: 14px; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px; margin-bottom: 14px;
+    }
+    .card h2 { font-size: 0.92rem; margin-bottom: 10px; color: #fff; display: flex; align-items: center; gap: 6px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%; background: #0b1120; color: #fff; border: 1px solid #334155;
+      border-radius: 10px; padding: 11px 12px; font-size: 0.88rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 12px;
+      font-weight: 700; font-size: 0.92rem; color: #fff; cursor: pointer;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: #fff; font-size: 0.76rem; cursor: pointer; text-decoration: none;
+    }
+    .progress-wrap { background: #0b1120; border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width 0.3s; }
+    .console {
+      background: #05080f; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 10px; font-family: ui-monospace, monospace; font-size: 0.73rem;
+      color: #a5f3fc; max-height: 170px; overflow-y: auto; white-space: pre-wrap;
+    }
+    .file-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px;
+    }
+    .file-item:last-child { border-bottom: none; }
+    .file-name { font-size: 0.8rem; word-break: break-all; }
+    .file-meta { font-size: 0.7rem; color: var(--muted); }
+    .kit-box {
+      background: #0b1120; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 10px; font-size: 0.8rem; white-space: pre-wrap; margin-top: 8px; color: #e2e8f0;
+    }
+    .pill-status { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pill { font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; color: #cbd5e1; }
+    .pill.ok { background: rgba(16,185,129,0.18); color: #34d399; }
+    .pill.warn { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px; z-index: 30;
+    }
+    nav.bottom button {
+      background: none; border: none; color: var(--muted); font-size: 0.72rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px; cursor: pointer;
+    }
+    nav.bottom button.active { color: var(--accent); font-weight: 700; }
+    .watermark-footer {
+      text-align: center; font-size: 0.7rem; color: var(--muted); margin-top: 12px; padding: 8px;
+    }
+    @keyframes glowPulse { 0%,100% { box-shadow: 0 0 10px rgba(6,182,212,0.25); } 50% { box-shadow: 0 0 22px rgba(139,92,246,0.45); } }
+    .btn { animation: glowPulse 3s infinite; }
+    .live-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; margin-right:6px; animation: glowPulse 1.5s infinite; }
+    .qris-img { width: 100%; max-width: 280px; border-radius: 12px; display: block; margin: 10px auto; border: 2px solid #06b6d4; }
+  </style>
+</head>
+<body>
+
+<!-- ⚡ CLIPFORGE v6.2.0: ON-DEVICE RAM/PLUGIN MONITOR + GALLERY/NOTIF PERMISSION + BUG REPORTER -->
+<div id="cfSysBar" style="max-width:960px;margin:10px auto;padding:12px 16px;background:rgba(15,23,42,0.92);border:1px solid rgba(0,240,255,0.32);border-radius:14px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+  <div id="cfDeviceStats">⚙️ Memuat status RAM/CPU lokal &amp; plugin perangkat...</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+    <button onclick="cfAskNotif()" style="background:#0f172a;color:#00f0ff;border:1px solid #00f0ff;border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700;">🔔 Izin Notif &amp; Galeri</button>
+    <button onclick="cfOpenBugModal()" style="background:#3b0764;color:#f5d0fe;border:1px solid #a855f7;border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700;">🐛 Salin Log &amp; Lapor Bug</button>
+    <a href="https://github.com/Hansalrl2/clipforge-studio/discussions" target="_blank" style="background:#064e3b;color:#6ee7b7;border:1px solid #10b981;border-radius:8px;padding:5px 10px;text-decoration:none;font-weight:700;">💬 Room Diskusi</a>
+  </div>
+</div>
+<div id="cfPermBanner" style="display:none;max-width:960px;margin:0 auto 10px;padding:10px 14px;background:rgba(245,158,11,0.16);border:1px solid #f59e0b;border-radius:12px;color:#fde68a;font-size:12px;"></div>
+<div id="cfBugModal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(2,6,23,0.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#0f172a;border:1px solid #00f0ff;border-radius:16px;max-width:620px;width:100%;padding:18px;color:#f1f5f9;">
+    <h3 style="margin:0 0 8px;color:#00f0ff;">🐛 Salinan Log Error (Aman — Tanpa API Key/Data Pribadi)</h3>
+    <p style="font-size:12px;color:#94a3b8;margin:0 0 10px;">Jika terjadi error, klik <b>Salin Log</b> lalu tempel di halaman Report Bug GitHub resmi ClipForge Studio.</p>
+    <textarea id="cfErrorBox" readonly style="width:100%;height:170px;background:#020617;color:#38bdf8;border:1px solid #334155;border-radius:10px;padding:10px;font-family:monospace;font-size:11px;"></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:flex-end;">
+      <button onclick="cfCopyErrorLog()" style="background:#00f0ff;color:#04101c;border:none;border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:800;">📋 Salin Log Error</button>
+      <a href="https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml" target="_blank" style="background:#7c3aed;color:#fff;border-radius:8px;padding:7px 14px;text-decoration:none;font-weight:700;">🚀 Post ke GitHub Bug Report</a>
+      <button onclick="document.getElementById('cfBugModal').style.display='none'" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:7px 12px;cursor:pointer;">Tutup</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function refreshStats(){
+    fetch('/api/system-stats').then(r=>r.json()).then(d=>{
+      const dev = d.device || {};
+      const p = d.plugins || {};
+      const okPlugins = Object.entries(p).filter(([k,v])=>v.installed).map(([k])=>k).join(', ');
+      document.getElementById('cfDeviceStats').innerHTML =
+        `🖥️ <b>${dev.platform||'Device'}</b> • RAM Lokal: <b>${dev.usedRamMB||0}/${dev.totalRamMB||0} MB</b> (${dev.ramUsagePercent||0}%) • CPU: <b>${dev.cpuCores||2} core</b> (FFmpeg ${dev.ffmpegThreads||2}t) • Plugin Aktif: <span style="color:#22c55e;">${okPlugins}</span> • 🔒 100% Lokal`;
+      const perm = d.permissions || {};
+      const b = document.getElementById('cfPermBanner');
+      if(perm.needsPermissionAction){
+        b.style.display = 'block';
+        b.innerHTML = `⚠️ <b>Izin Galeri/Penyimpanan Diperlukan:</b> ${perm.message} — Jalankan <code>${perm.fixCommand}</code> di Termux.`;
+      }
+    }).catch(()=>{});
+  }
+  window.cfAskNotif = () => {
+    if('Notification' in window){
+      Notification.requestPermission().then(res => {
+        alert(res === 'granted'
+          ? 'Notifikasi aktif! Kamu akan dapat pemberitahuan otomatis saat download 4K/clip selesai. Pastikan izin Galeri/Penyimpanan perangkat juga aktif (di Termux: jalankan termux-setup-storage).'
+          : 'Izin notifikasi ditolak browser. Kamu tetap bisa menggunakan penyimpanan lokal & Termux termux-setup-storage untuk akses Galeri.');
+      });
+    } else {
+      alert('Gunakan perintah termux-setup-storage di Termux agar hasil video 4K otomatis masuk ke Galeri HP/Tablet kamu.');
+    }
+  };
+  window.cfOpenBugModal = () => {
+    fetch('/api/last-error').then(r=>r.json()).then(d=>{
+      document.getElementById('cfErrorBox').value = d.hasError
+        ? d.report
+        : 'Belum ada error tercatat di sesi ini. Jika ada kendala, jelaskan langkah kejadiannya di GitHub Bug Report.';
+      document.getElementById('cfBugModal').style.display = 'flex';
+    });
+  };
+  window.cfCopyErrorLog = () => {
+    const el = document.getElementById('cfErrorBox');
+    el.select();
+    navigator.clipboard?.writeText(el.value).catch(()=>document.execCommand('copy'));
+    alert('Log error berhasil disalin! Silakan tempel di halaman GitHub Bug Report.');
+  };
+  window.addEventListener('error', (e) => {
+    fetch('/api/report-client-error', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ context:'Browser UI', message: e.message || 'UI Error' })
+    }).catch(()=>{});
+  });
+  refreshStats();
+  setInterval(refreshStats, 15000);
+})();
+</script>
+
+  <header>
+    <div class="brand">
+      <h1>⚡ UltraDL <span>4K Studio</span></h1>
+      <span class="badge">v6.2.0 • 100% FREE</span>
+    </div>
+    <div class="subbrand" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+      <span>Script Buatan Hansalrl2 • YT/TT @xihanzalidclip</span>
+      <div style="display:flex;gap:6px;"><button class="btn-sm" id="langBtn" onclick="toggleLang()">🌐 EN / ID</button><button class="btn-sm" id="bgmBtn" onclick="toggleBgm()">🎵 BGM</button></div>
+    </div>
+    <audio id="bgmPlayer" loop preload="none" src="/api/bgm.mp3"></audio>
+  </header>
+
+  <main>
+    <!-- TAB 1: DOWNLOADER 4K & AI KIT -->
+    <section id="tab-home" class="tab active">
+      <div class="card">
+        <h2>🎬 Downloader 4K + AI Content Kit</h2>
+        <div class="pill-status" id="statusPills"></div>
+        <label>Tempel Link Video (YouTube / TikTok / IG / FB / X)</label>
+        <input id="dlUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+
+        <label>Mode Output</label>
+        <select id="dlMode">
+          <option value="full">Paket Lengkap (MP4 4K + MP3 320K + Sub ID + AI Kit + ZIP)</option>
+          <option value="mp4">Video MP4 4K Ultra HD Saja</option>
+          <option value="mp3">Audio MP3 320kbps Saja</option>
+        </select>
+
+        <button class="btn" id="btnStartDl" onclick="startJob('home')">🚀 Mulai Download &amp; Proses</button>
+      </div>
+
+      <div class="card">
+        <h2>📡 Progress &amp; Log Live</h2>
+        <div style="font-size:0.8rem;color:#cbd5e1;" id="stepLabel">Menunggu perintah...</div>
+        <div class="progress-wrap"><div class="progress-bar" id="progBar"></div></div>
+        <div class="console" id="logBox">Siap digunakan di semua HP Android (Termux Localhost Engine).</div>
+      </div>
+
+      <div class="card" id="resultCard" style="display:none;">
+        <h2>✅ Hasil AI Kit Siap Copy</h2>
+        <div id="resultSummary" class="file-meta" style="margin-bottom:8px;"></div>
+        <div class="kit-box" id="kitPreview"></div>
+        <button class="btn-sm" style="margin-top:10px;" onclick="copyKit()">📋 Copy Semua Teks AI</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: AUTO-CLIPPER STUDIO -->
+    <section id="tab-clip" class="tab">
+      <div class="card">
+        <h2>✂️ Auto-Clipper Studio (Shorts / Reels / Part)</h2>
+        <label>Link Video Sumber</label>
+        <input id="clipUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+
+        <label>Mode Clipping</label>
+        <select id="clipMode" onchange="toggleClipFields()">
+          <option value="single">Manual Clip (Potong Timestamp + Crop 9:16 / Original)</option>
+          <option value="split">Auto-Split Multi-Part (Pecah Otomatis Part 1, 2, 3...)</option>
+          <option value="gif">Animated GIF Maker HD (Potong Video Jadi GIF Bergerak)</option>
+        </select>
+
+        <div id="singleFields">
+          <div class="row">
+            <div>
+              <label>Mulai (HH:MM:SS)</label>
+              <input id="startTime" value="00:00:10" />
+            </div>
+            <div>
+              <label>Durasi Klip (detik)</label>
+              <input id="durationSec" type="number" value="30" min="5" max="180" />
+            </div>
+          </div>
+          <label>Rasio Video</label>
+          <select id="aspectRatio">
+            <option value="original">Original (Stream-Copy Super Cepat)</option>
+            <option value="9:16">9:16 Vertikal (Shorts / TikTok / Reels)</option>
+          </select>
+        </div>
+
+        <div id="splitFields" style="display:none;">
+          <label>Durasi Per Part (detik)</label>
+          <input id="segmentSec" type="number" value="45" min="15" max="180" />
+        </div>
+
+        <button class="btn" id="btnStartClip" onclick="startJob('clip')">✂️ Jalankan Auto-Clipper + ZIP</button>
+      </div>
+
+      <div class="card">
+        <h2>📋 Mode Batch (Banyak Link Sekaligus)</h2>
+        <label>Tempel daftar URL (1 link per baris, otomatis tersimpan ke config/links.txt)</label>
+        <textarea id="batchUrls" rows="4" placeholder="https://youtu.be/link1&#10;https://youtu.be/link2"></textarea>
+        <button class="btn" id="btnStartBatch" onclick="startBatch()">⚡ Jalankan Batch Queue + ZIP</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: HASIL ZIP -->
+    <section id="tab-files" class="tab">
+      <div class="card">
+        <h2>📦 File ZIP Hasil Download</h2>
+        <div class="file-meta" id="outDirLabel" style="margin-bottom:10px;"></div>
+        <div id="filesList">Memuat daftar file...</div>
+        <button class="btn-sm" style="margin-top:10px;" onclick="loadFiles()">🔄 Refresh Daftar</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: CONFIG & API KEYS -->
+    <section id="tab-config" class="tab">
+      <div class="card">
+        <h2>🔑 Pengaturan Terpadu (Folder config/)</h2>
+        <label>Google Gemini API Keys (pisahkan dengan koma untuk failover otomatis)</label>
+        <textarea id="cfgGemini" rows="2" placeholder="AIzaSy...,AIzaSy..."></textarea>
+
+        <label>Groq API Key Gratis (Cadangan Failover Opsional)</label>
+        <input id="cfgGroq" type="password" placeholder="gsk_..." />
+
+        <label>OpenRouter API Key Gratis (Cadangan Failover Opsional)</label>
+        <input id="cfgOr" type="password" placeholder="sk-or-..." />
+
+        <label>Tempel Isi cookies.txt (dari Get cookies.txt LOCALLY)</label>
+        <textarea id="cfgCookies" rows="4" placeholder="# Netscape HTTP Cookie File..."></textarea>
+
+        <button class="btn" onclick="saveConfig()">💾 Simpan ke Folder config/</button>
+        <div id="cfgStatus" class="file-meta" style="margin-top:8px;"></div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <h2 style="justify-content:center;">☕ Project Ini 100% FREE — Dukung via QRIS</h2>
+        <div class="file-meta" style="margin-bottom:8px;">Project ini <b>100% gratis</b> dan akan terus mendapatkan <b>update rutin</b> fitur baru. Jika terbantu, kamu bisa traktir kopi via QRIS di bawah (sukarela):</div>
+        <img src="/qris-donate.png" alt="QRIS Donasi CV HANSALRL DIGITAL CLOUD" class="qris-img" />
+      </div>
+    </section>
+
+    <div class="watermark-footer">
+      Script Buatan <b>Hansalrl2</b><br/>
+      GitHub: github.com/Hansalrl2 • SnackVideo: @xihanzalid • IG: @yoyocnkg
+    </div>
+  </main>
+
+  <nav class="bottom">
+    <button class="active" onclick="switchTab('home', this)"><span>🎬</span>Downloader</button>
+    <button onclick="switchTab('clip', this)"><span>✂️</span>Clipper</button>
+    <button onclick="switchTab('files', this); loadFiles();"><span>📦</span>Hasil ZIP</button>
+    <button onclick="switchTab('config', this)"><span>🔑</span>Config</button>
+  </nav>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      document.querySelectorAll('nav.bottom button').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggleClipFields() {
+      const m = document.getElementById('clipMode').value;
+      document.getElementById('singleFields').style.display = (m === 'single' || m === 'gif') ? 'block' : 'none';
+      document.getElementById('splitFields').style.display = m === 'split' ? 'block' : 'none';
+    }
+
+    async function refreshHealth() {
+      const res = await fetch('/api/health');
+      const data = await res.json();
+      const pills = document.getElementById('statusPills');
+      pills.innerHTML =
+        `<span class="pill ${data.hasCookies ? 'ok' : 'warn'}">Cookies: ${data.hasCookies ? 'Aktif' : 'Belum ada'}</span>` +
+        `<span class="pill ok">Storage: Ready</span>`;
+      document.getElementById('outDirLabel').textContent = 'Folder: ' + data.outputDir;
+    }
+
+    function renderStatus(job) {
+      document.getElementById('stepLabel').textContent = job.step || 'Siap';
+      document.getElementById('progBar').style.width = (job.progress || 0) + '%';
+      if (job.logs && job.logs.length) {
+        const box = document.getElementById('logBox');
+        box.textContent = job.logs.join('\n');
+        box.scrollTop = box.scrollHeight;
+      }
+      document.getElementById('btnStartDl').disabled = job.running;
+      document.getElementById('btnStartClip').disabled = job.running;
+
+      if (job.lastResult && job.lastResult.kit) {
+        const r = job.lastResult;
+        document.getElementById('resultCard').style.display = 'block';
+        document.getElementById('resultSummary').textContent =
+          `${r.title} | ZIP: ${r.zipFile || '-'} (${r.zipSizeMB || 0} MB) | Klip: ${r.clipsCount}`;
+        const k = r.kit;
+        document.getElementById('kitPreview').textContent =
+          `HOOK:\n${(k.hooks || []).map((h, i) => (i+1)+'. '+h).join('\n')}\n\nCAPTION:\n${k.caption}\n\nDESKRIPSI:\n${k.deskripsi}\n\nHASHTAG:\n${(k.hashtags || []).join(' ')}`;
+      }
+    }
+
+    async function startJob(source) {
+      const payload = source === 'clip'
+        ? {
+            url: document.getElementById('clipUrl').value.trim(),
+            mode: 'full',
+            clipMode: document.getElementById('clipMode').value,
+            startTime: document.getElementById('startTime').value.trim(),
+            durationSec: Number(document.getElementById('durationSec').value || 30),
+            aspect: document.getElementById('aspectRatio').value,
+            segmentSec: Number(document.getElementById('segmentSec').value || 45)
+          }
+        : {
+            url: document.getElementById('dlUrl').value.trim(),
+            mode: document.getElementById('dlMode').value,
+            clipMode: 'none'
+          };
+
+      if (!payload.url) return alert('Tempel URL video terlebih dahulu!');
+      switchTab('home', document.querySelector('nav.bottom button'));
+
+      const res = await fetch('/api/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) alert(data.error || 'Gagal memulai proses');
+    }
+
+
+    async function startBatch() {
+      const urlsText = document.getElementById('batchUrls').value.trim();
+      if (!urlsText) return alert('Isi minimal 1 URL di kotak Batch!');
+      switchTab('home', document.querySelector('nav.bottom button'));
+      const res = await fetch('/api/batch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ urlsText })
+      });
+      const data = await res.json();
+      if (!res.ok) alert(data.error || 'Gagal menjalankan batch');
+    }
+
+    async function loadFiles() {
+      const res = await fetch('/api/files');
+      const data = await res.json();
+      const el = document.getElementById('filesList');
+      if (!data.files.length) {
+        el.innerHTML = '<div class="file-meta">Belum ada file ZIP hasil download.</div>';
+        return;
+      }
+      el.innerHTML = data.files.map((f) => `
+        <div class="file-item">
+          <div>
+            <div class="file-name">${f.name}</div>
+            <div class="file-meta">${f.sizeMB} MB</div>
+          </div>
+          <a class="btn-sm" href="/api/download/${encodeURIComponent(f.name)}">Unduh</a>
+        </div>
+      `).join('');
+    }
+
+    async function saveConfig() {
+      const body = {
+        geminiKeys: document.getElementById('cfgGemini').value,
+        groqKey: document.getElementById('cfgGroq').value,
+        openRouterKey: document.getElementById('cfgOr').value,
+        cookiesText: document.getElementById('cfgCookies').value
+      };
+      const res = await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      document.getElementById('cfgStatus').textContent = res.ok
+        ? 'Berhasil disimpan ke config/api-keys.env & config/cookies.txt!'
+        : 'Gagal menyimpan konfigurasi.';
+      refreshHealth();
+    }
+
+
+
+    let currentLang = 'id';
+    const I18N = {
+      id: {
+        startDl: '🚀 Mulai Download & Proses',
+        startClip: '✂️ Jalankan Auto-Clipper + ZIP',
+        startBatch: '⚡ Jalankan Batch Queue + ZIP',
+        saveCfg: '💾 Simpan ke Folder config/'
+      },
+      en: {
+        startDl: '🚀 Start 4K Download & Process',
+        startClip: '✂️ Run Auto-Clipper + ZIP',
+        startBatch: '⚡ Run Batch Queue + ZIP',
+        saveCfg: '💾 Save to config/ Folder'
+      }
+    };
+    function toggleLang() {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      const t = I18N[currentLang];
+      document.getElementById('btnStartDl').textContent = t.startDl;
+      document.getElementById('btnStartClip').textContent = t.startClip;
+      document.getElementById('btnStartBatch').textContent = t.startBatch;
+      document.getElementById('langBtn').textContent = currentLang === 'id' ? '🌐 ID' : '🌐 EN';
+    }
+
+    async function toggleBgm() {
+      const audio = document.getElementById('bgmPlayer');
+      const btn = document.getElementById('bgmBtn');
+      if (audio.paused) {
+        try {
+          await audio.play();
+          btn.textContent = '⏸️ Pause BGM';
+        } catch {
+          alert('Taruh lagu MP3 favoritmu di config/bgm.mp3 terlebih dahulu (misal Lo-Fi / Synthwave NCS) lalu klik Play lagi!');
+        }
+      } else {
+        audio.pause();
+        btn.textContent = '🎵 Play Studio BGM';
+      }
+    }
+
+    function copyKit() {
+      navigator.clipboard.writeText(document.getElementById('kitPreview').textContent);
+      alert('Teks AI Kit disalin ke clipboard!');
+    }
+
+    const es = new EventSource('/api/events');
+    es.addEventListener('status', (e) => renderStatus(JSON.parse(e.data)));
+    refreshHealth();
+  </script>
+
+<!-- 🎧 CLIPFORGE ENDLESS 10-TRACK NCS PHONK AUTOPLAY DECK -->
+<div id="cfPhonkDock" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:rgba(10,15,28,0.94);backdrop-filter:blur(14px);border:1px solid rgba(0,240,255,0.38);border-radius:16px;padding:10px 14px;box-shadow:0 12px 36px rgba(0,0,0,0.65);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;min-width:210px;flex:1;">
+    <div id="cfEq" style="display:flex;align-items:flex-end;gap:2px;height:20px;">
+      <span style="width:3px;height:8px;background:#00f0ff;border-radius:2px;animation:cfEq 0.7s infinite alternate;"></span>
+      <span style="width:3px;height:16px;background:#7c3aed;border-radius:2px;animation:cfEq 0.55s infinite alternate-reverse;"></span>
+      <span style="width:3px;height:12px;background:#00f0ff;border-radius:2px;animation:cfEq 0.85s infinite alternate;"></span>
+      <span style="width:3px;height:18px;background:#ec4899;border-radius:2px;animation:cfEq 0.6s infinite alternate-reverse;"></span>
+    </div>
+    <div style="overflow:hidden;">
+      <div style="font-size:10px;letter-spacing:0.8px;color:#00f0ff;font-weight:700;text-transform:uppercase;">🎧 NCS Phonk Radio • Endless Auto-Loop (10 Tracks)</div>
+      <div id="cfTrackTitle" style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px;">Loading 10 NCS Phonk tracks...</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+    <button onclick="cfPrev()" title="Previous" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px;">⏮</button>
+    <button id="cfPlayBtn" onclick="cfToggle()" title="Play/Pause" style="background:linear-gradient(135deg,#00f0ff,#7c3aed);color:#04101c;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;font-weight:800;font-size:12px;">▶ Play</button>
+    <button onclick="cfNext()" title="Next" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px;">⏭</button>
+    <button id="cfShuffleBtn" onclick="cfToggleShuffle()" title="Shuffle" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px;">🔀</button>
+    <select id="cfTrackSelect" onchange="cfJump(this.value)" style="background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:5px 8px;font-size:11px;max-width:165px;"></select>
+    <input id="cfVol" type="range" min="0" max="1" step="0.05" value="0.65" oninput="cfSetVol(this.value)" style="width:64px;accent-color:#00f0ff;" title="Volume">
+  </div>
+  <audio id="cfAudio" preload="auto"></audio>
+</div>
+<style>
+  body { padding-bottom: 86px !important; }
+  @keyframes cfEq { from { height: 5px; } to { height: 20px; } }
+</style>
+<script>
+(function(){
+  let tracks = [];
+  let idx = 0;
+  let shuffle = false;
+  const audio = document.getElementById('cfAudio');
+  const titleEl = document.getElementById('cfTrackTitle');
+  const playBtn = document.getElementById('cfPlayBtn');
+  const sel = document.getElementById('cfTrackSelect');
+  const shufBtn = document.getElementById('cfShuffleBtn');
+  audio.volume = 0.65;
+
+  function renderSelect(){
+    sel.innerHTML = tracks.map((t, i) => `<option value="${i}">${i+1}. ${t.title.replace(' [NCS Phonk]','')}</option>`).join('');
+  }
+  function loadTrack(i, autoStart){
+    if(!tracks.length) return;
+    idx = ((i % tracks.length) + tracks.length) % tracks.length;
+    audio.src = tracks[idx].url;
+    titleEl.textContent = `[${idx+1}/${tracks.length}] ${tracks[idx].title}`;
+    sel.value = String(idx);
+    if(autoStart){
+      audio.play().then(()=>{ playBtn.textContent = '⏸ Pause'; }).catch(()=>{ playBtn.textContent = '▶ Tap to Play'; });
+    }
+  }
+  window.cfToggle = () => {
+    if(audio.paused){
+      audio.play().then(()=>{ playBtn.textContent = '⏸ Pause'; }).catch(()=>{});
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶ Play';
+    }
+  };
+  window.cfNext = () => {
+    const nextIdx = shuffle ? Math.floor(Math.random() * tracks.length) : (idx + 1) % tracks.length;
+    loadTrack(nextIdx, true);
+  };
+  window.cfPrev = () => loadTrack(idx - 1, true);
+  window.cfJump = (v) => loadTrack(parseInt(v, 10) || 0, true);
+  window.cfSetVol = (v) => { audio.volume = parseFloat(v); };
+  window.cfToggleShuffle = () => {
+    shuffle = !shuffle;
+    shufBtn.style.color = shuffle ? '#00f0ff' : '#94a3b8';
+    shufBtn.style.borderColor = shuffle ? '#00f0ff' : '#334155';
+  };
+  // Infinite endless auto-cycling to next track when current track ends
+  audio.addEventListener('ended', () => window.cfNext());
+  // Seamless autoplay resume on first user interaction if browser blocks initial autoplay
+  const unlock = () => {
+    if(audio.paused && tracks.length){
+      audio.play().then(()=>{ playBtn.textContent = '⏸ Pause'; }).catch(()=>{});
+    }
+    window.removeEventListener('pointerdown', unlock);
+    window.removeEventListener('keydown', unlock);
+  };
+  window.addEventListener('pointerdown', unlock, { once: true });
+  window.addEventListener('keydown', unlock, { once: true });
+
+  fetch('/api/playlist').then(r => r.json()).then(data => {
+    tracks = data.tracks || [];
+    if(tracks.length){
+      renderSelect();
+      loadTrack(0, true);
+    }
+  }).catch(()=>{ titleEl.textContent = 'Playlist ready on localhost server'; });
+})();
+</script>
+</body>
+</html>
