@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v6.3.0 — Sanitized Error Logger & GitHub Bug Reporter
+ *  CLIPFORGE STUDIO v7.0.0 — Sanitized Error Logger & GitHub Bug Reporter
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  License : AGPL-3.0-only | Copyright (C) 2026 Hansalrl2
@@ -29,7 +29,7 @@ export function buildErrorReport(context, err) {
   const stack = redactSensitive(err?.stack || 'No stack trace');
   const report = [
     '### ClipForge Studio Error Log (Auto-Sanitized)',
-    `- **Version:** v6.3.0`,
+    `- **Version:** v7.0.0`,
     `- **Platform:** ${dev.platform} (${dev.arch})`,
     `- **Node.js:** ${process.version}`,
     `- **Device RAM:** ${dev.freeRamMB} MB free / ${dev.totalRamMB} MB total (${dev.tier})`,

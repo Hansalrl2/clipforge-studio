@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v6.3.0 — On-Device Resource, Permission & Local AI Engine
+ *  CLIPFORGE STUDIO v7.0.0 — On-Device Resource, Permission & Local AI Engine
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Privacy : 100% Zero Data Collection — All Processing & AI History Stay Local

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO (v6.3.0)
+ *  CLIPFORGE STUDIO (v7.0.0)
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -31,6 +31,17 @@ export function createResultZip(sourceDir, zipFilePath) {
 
     archive.pipe(output);
     archive.directory(sourceDir, path.basename(sourceDir));
+    
+    archive.append(
+      `============================================================\n` +
+      `  CLIPFORGE STUDIO v7.0.0 — OFFICIAL EXPORT PACKAGE\n` +
+      `  Copyright (C) 2026 Hansalrl2 (@xihanzalidclip)\n` +
+      `  GitHub  : https://github.com/Hansalrl2/clipforge-studio\n` +
+      `  Web Hub : https://hansalrl2.github.io/clipforge-studio/\n` +
+      `  License : GNU AGPLv3 | 100% Free & Zero Data Collection\n` +
+      `============================================================\n`,
+      { name: 'README_CLIPFORGE_WATERMARK.txt' }
+    );
     archive.finalize();
   });
 }
