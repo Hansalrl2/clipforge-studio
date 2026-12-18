@@ -1,0 +1,52 @@
+name: Auto-Build Serverless ClipForge App (ClipForge Native)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      build_target:
+        description: 'Build target (all, pwa-serverless, termux-portable)'
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write
+
+jobs:
+  build-serverless-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Public Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Safety Guard — Strip Any Private Closed-Source Pro Files
+        run: |
+          rm -f src/devMode.js src/licenseEngine.js src/mailerEngine.js scripts/issue-license.js
+          rm -rf config/dev-license.json config/dev-orders.json config/dev_plugins
+
+      - name: Install Dependencies & Syntax Verify
+        run: |
+          npm install --no-audit --no-fund
+          node --check server.js
+          node --check index.js
+
+      - name: Package Serverless On-Device App Bundle (ClipForge Native)
+        run: |
+          mkdir -p dist-release
+          zip -r dist-release/clipforge-serverless-app.zip . \
+            -x "node_modules/*" ".git/*" "dist-release/*" "local-data/*" "output/*"
+          ls -lh dist-release/clipforge-serverless-app.zip
+
+      - name: Upload Serverless App Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: clipforge-serverless-app
+          path: dist-release/clipforge-serverless-app.zip
+          retention-days: 30

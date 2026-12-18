@@ -1,0 +1,44 @@
+name: CodeQL Security, Secret Scan & Anti-Recode CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  codeql-and-integrity:
+    name: CodeQL + SHA-256 Anti-Recode Integrity Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify Attribution & 27-File SHA-256 Anti-Recode Lock
+        run: npm run check
+
+      - name: Run npm security audit (high/critical)
+        run: npm audit --audit-level=high || true
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3

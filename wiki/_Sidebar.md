@@ -1,4 +1,4 @@
-### ⚡ ClipForge Studio v8.1.0
+### ⚡ ClipForge Studio v12.0.0
 **Official Documentation Portal**
 
 - [🏠 Wiki Home & Metadata](Home)

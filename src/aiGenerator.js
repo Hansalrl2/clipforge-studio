@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO (v8.1.0)
+ *  CLIPFORGE STUDIO (v15.0.0)
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -88,8 +88,70 @@ async function callOpenAICompatible(endpoint, apiKey, model, prompt, extraHeader
   return data.choices?.[0]?.message?.content || '';
 }
 
+
+async function callFreeKeylessAI(prompt) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch('https://text.pollinations.ai/openai', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'openai',
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.7
+      })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return data.choices?.[0]?.message?.content || '';
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function buildSmartOfflineKit(metadata, subtitleInfo) {
+  const title = (metadata.title || 'Video Viral').trim();
+  const rawText = `${title} ${metadata.description || ''} ${subtitleInfo.plainText || ''}`;
+  const stopWords = new Set(['yang', 'dan', 'di', 'ke', 'dari', 'ini', 'itu', 'untuk', 'dengan', 'the', 'and', 'for', 'with', 'this', 'that', 'video', 'official', 'shorts']);
+  const words = (rawText.toLowerCase().match(/[a-z0-9]{4,}/g) || []).filter((w) => !stopWords.has(w));
+  const freq = {};
+  for (const w of words) freq[w] = (freq[w] || 0) + 1;
+  const topWords = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([w]) => w);
+  const dynamicTags = topWords.map((w) => '#' + w.charAt(0).toUpperCase() + w.slice(1));
+  const hashtags = [...new Set([...dynamicTags, '#FYP', '#Shorts', '#Reels', '#ClipForgeStudio'])].slice(0, 5);
+  const summaryLines = (subtitleInfo.plainText || metadata.description || '').split(/[.!?\n]+/).map((s) => s.trim()).filter((s) => s.length > 15).slice(0, 3);
+  return {
+    hooks: [
+      `Wajib tonton sampai habis: ${title}`,
+      `Ternyata begini poin utama di balik ${title}!`,
+      `Jangan skip! Bagian paling penting dari ${title}`
+    ],
+    subtitle_id: subtitleInfo.plainText || summaryLines.join('. ') || '(Tidak ada subtitle bawaan pada video ini)',
+    caption: `${title} — ${summaryLines[0] ? summaryLines[0].slice(0, 110) + '...' : 'tonton sampai selesai dan tulis pendapatmu di komentar!'}`,
+    deskripsi: `${title}\n\nCreator: ${metadata.uploader || '-'} (${metadata.extractor || 'Web'})\n${summaryLines.length ? 'Ringkasan: ' + summaryLines.join('. ') + '.' : (metadata.description || '').slice(0, 400)}\n\nSimpan dan bagikan jika bermanfaat!`,
+    hashtags,
+    provider: 'Zero-Token Smart Offline Analyzer (No API Key Needed)'
+  };
+}
+
 export async function generateContentKit(metadata, subtitleInfo) {
   const prompt = buildPrompt(metadata, subtitleInfo);
+
+  // Tier 0: User's Custom API Key & Endpoint (Saved Permanently on Device)
+  const customKey = (process.env.CUSTOM_AI_KEY || '').trim();
+  const customUrl = (process.env.CUSTOM_AI_URL || '').trim();
+  if (customKey && customUrl && !customKey.startsWith('ISI_')) {
+    const customModel = (process.env.CUSTOM_AI_MODEL || 'gpt-4o-mini').trim();
+    try {
+      const text = await callOpenAICompatible(customUrl, customKey, customModel, prompt);
+      const parsed = extractJsonObject(text);
+      return normalizeKit(parsed, metadata, subtitleInfo, `Custom API (${customModel})`);
+    } catch {
+      // Fall through to Gemini / Groq / OpenRouter / Zero-Token
+    }
+  }
 
   const geminiKeys = [
     ...parseList(process.env.GEMINI_API_KEYS),
@@ -154,18 +216,19 @@ export async function generateContentKit(metadata, subtitleInfo) {
     }
   }
 
-  return {
-    hooks: [
-      `Wajib nonton sampai habis: ${metadata.title}`,
-      `Ternyata begini detail di balik ${metadata.title}!`,
-      `Jangan skip! Bagian paling penting dari ${metadata.title}`
-    ],
-    subtitle_id: subtitleInfo.plainText || '(Tidak ada subtitle bawaan pada video ini)',
-    caption: `${metadata.title} — tonton sampai selesai dan tulis pendapatmu di komentar!`,
-    deskripsi: `${metadata.title}\n\nSumber: ${metadata.uploader} (${metadata.extractor})\n${metadata.description ? metadata.description.slice(0, 500) : ''}`,
-    hashtags: ['#VideoViral', '#KontenIndonesia', '#FYP', '#Reels', '#Shorts'],
-    provider: 'Offline Deterministic Fallback'
-  };
+  // Tier 2: 100% Free Keyless Cloud AI (Zero Token Required)
+  if (process.env.DISABLE_FREE_CLOUD_AI !== '1') {
+    try {
+      const text = await callFreeKeylessAI(prompt);
+      const parsed = extractJsonObject(text);
+      return normalizeKit(parsed, metadata, subtitleInfo, 'Free Keyless AI (Zero-Token)');
+    } catch {
+      // Proceed to smart offline analyzer
+    }
+  }
+
+  // Tier 3: 100% Offline Smart NLP Viral Analyzer (Zero Token, Zero Internet)
+  return buildSmartOfflineKit(metadata, subtitleInfo);
 }
 
 export function formatContentTxt(metadata, kit) {
