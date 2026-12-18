@@ -1,6 +1,7 @@
+import { getDeviceProfile } from './deviceEngine.js';
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO (v8.1.0)
+ *  CLIPFORGE STUDIO (v15.0.0)
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -54,12 +55,16 @@ export async function fetchMetadata(url, cookiesPath) {
   };
 }
 
-export async function downloadVideo4K(url, workDir, cookiesPath) {
-  const outputTemplate = path.join(workDir, 'video_4k.%(ext)s');
+export async function downloadVideo4K(url, workDir, cookiesPath, opts = {}) {
+  const rec = getDeviceProfile().recommendedMedia;
+  const maxH = Number(opts.maxHeight) || rec.maxHeight || 1080;
+  const maxFps = Number(opts.maxFps) || rec.maxFps || 60;
+  const baseName = `video_${maxH}p`;
+  const outputTemplate = path.join(workDir, `${baseName}.%(ext)s`);
   const formatSelector =
-    'bestvideo[height<=2160][ext=mp4]+bestaudio[ext=m4a]/' +
-    'bestvideo[height<=2160]+bestaudio/' +
-    'best[height<=2160][ext=mp4]/best';
+    `bestvideo[height<=${maxH}][fps<=${maxFps}][ext=mp4]+bestaudio[ext=m4a]/` +
+    `bestvideo[height<=${maxH}][fps<=${maxFps}]+bestaudio/` +
+    `best[height<=${maxH}][ext=mp4]/best[height<=${maxH}]/best`;
 
   const args = [
     ...buildBaseArgs(cookiesPath),
@@ -72,38 +77,43 @@ export async function downloadVideo4K(url, workDir, cookiesPath) {
 
   await execFileAsync('yt-dlp', args, { maxBuffer: 50 * 1024 * 1024 });
 
-  const mp4Path = path.join(workDir, 'video_4k.mp4');
+  const mp4Path = path.join(workDir, `${baseName}.mp4`);
   if (fs.existsSync(mp4Path)) return mp4Path;
 
-  const fallback = fs.readdirSync(workDir).find((f) => f.startsWith('video_4k.'));
+  const fallback = fs.readdirSync(workDir).find((f) => f.startsWith(baseName + '.'));
   return fallback ? path.join(workDir, fallback) : null;
 }
 
-export async function downloadAudioOnlyMP3(url, workDir, cookiesPath) {
-  const outputTemplate = path.join(workDir, 'audio_320kbps.%(ext)s');
+export async function downloadAudioOnlyMP3(url, workDir, cookiesPath, opts = {}) {
+  const rec = getDeviceProfile().recommendedMedia;
+  const br = Number(opts.mp3Bitrate) || rec.mp3Bitrate || 192;
+  const baseName = `audio_${br}kbps`;
+  const outputTemplate = path.join(workDir, `${baseName}.%(ext)s`);
   const args = [
     ...buildBaseArgs(cookiesPath),
     '-x',
     '--audio-format', 'mp3',
-    '--audio-quality', '0',
+    '--audio-quality', `${br}K`,
     '-o', outputTemplate,
     url
   ];
 
   await execFileAsync('yt-dlp', args, { maxBuffer: 30 * 1024 * 1024 });
-  const mp3Path = path.join(workDir, 'audio_320kbps.mp3');
+  const mp3Path = path.join(workDir, `${baseName}.mp3`);
   return fs.existsSync(mp3Path) ? mp3Path : null;
 }
 
-export async function extractAudioMP3(videoPath, workDir) {
-  const mp3Path = path.join(workDir, 'audio_320kbps.mp3');
+export async function extractAudioMP3(videoPath, workDir, opts = {}) {
+  const rec = getDeviceProfile().recommendedMedia;
+  const br = Number(opts.mp3Bitrate) || rec.mp3Bitrate || 192;
+  const mp3Path = path.join(workDir, `audio_${br}kbps.mp3`);
   const args = [
     '-y',
     '-i', videoPath,
     '-vn',
     '-acodec', 'libmp3lame',
     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
-    '-b:a', '320k',
+    '-b:a', `${br}k`,
     '-ar', '44100',
     mp3Path
   ];
@@ -170,4 +180,130 @@ export async function downloadThumbnail(url, workDir, cookiesPath) {
   }
   const found = fs.readdirSync(workDir).find((f) => f.startsWith('thumbnail_4k') && (f.endsWith('.jpg') || f.endsWith('.png')));
   return found ? path.join(workDir, found) : null;
+}
+
+
+// === v15.0.0 PURE-JS NPM DOWNLOADER, SEARCH & METADATA PLUGINS ===
+export async function searchYoutube(query, limit = 8) {
+  const yts = (await import('yt-search')).default;
+  const res = await yts(String(query || '').trim());
+  return (res.videos || []).slice(0, limit).map((v) => ({
+    videoId: v.videoId,
+    title: v.title,
+    url: v.url,
+    timestamp: v.timestamp,
+    seconds: v.seconds,
+    views: v.views,
+    author: v.author?.name || 'Unknown',
+    thumbnail: v.thumbnail
+  }));
+}
+
+export async function downloadWithYtdlCore(url, workDir, mode = 'mp4') {
+  const ytdl = (await import('@distube/ytdl-core')).default;
+  const outName = mode === 'mp3' ? 'audio_ytdl.webm' : 'video_ytdl.mp4';
+  const outPath = path.join(workDir, outName);
+  const filter = mode === 'mp3' ? 'audioonly' : 'audioandvideo';
+  await new Promise((resolve, reject) => {
+    const stream = ytdl(url, { filter, quality: mode === 'mp3' ? 'highestaudio' : 'highest' });
+    const ws = fs.createWriteStream(outPath);
+    stream.on('error', reject);
+    ws.on('error', reject);
+    ws.on('finish', resolve);
+    stream.pipe(ws);
+  });
+  return outPath;
+}
+
+export async function inspectMediaMetadata(filePath) {
+  const { parseFile } = await import('music-metadata');
+  const meta = await parseFile(filePath);
+  return {
+    container: meta.format.container || null,
+    codec: meta.format.codec || null,
+    bitrate: meta.format.bitrate || null,
+    durationSec: meta.format.duration || null,
+    sampleRate: meta.format.sampleRate || null,
+    title: meta.common.title || null,
+    artist: meta.common.artist || null
+  };
+}
+
+export async function scrapeUrlMeta(url) {
+  const axios = (await import('axios')).default;
+  const cheerio = await import('cheerio');
+  const { data } = await axios.get(url, {
+    timeout: 8000,
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ClipForgeStudio/8.2)' }
+  });
+  const $ = cheerio.load(data);
+  return {
+    title: $('meta[property="og:title"]').attr('content') || $('title').text().trim() || 'Untitled',
+    description: $('meta[property="og:description"]').attr('content') || $('meta[name="description"]').attr('content') || '',
+    image: $('meta[property="og:image"]').attr('content') || ''
+  };
+}
+
+export async function searchAllPlatforms(query, platform = 'all', limit = 10) {
+  const q = String(query || '').trim();
+  const p = String(platform || 'all').toLowerCase();
+  const results = [];
+
+  if (p === 'all' || p === 'youtube') {
+    try {
+      const ytItems = await searchYoutube(q, p === 'youtube' ? limit : Math.min(5, limit));
+      for (const v of ytItems) {
+        results.push({ ...v, platform: 'YouTube' });
+      }
+    } catch {}
+  }
+
+  const siteMap = {
+    tiktok: { label: 'TikTok', filter: 'site:tiktok.com' },
+    instagram: { label: 'Instagram', filter: 'site:instagram.com/reel OR site:instagram.com/p' },
+    facebook: { label: 'Facebook', filter: 'site:facebook.com/watch OR site:facebook.com/reel' },
+    soundcloud: { label: 'SoundCloud', filter: 'site:soundcloud.com' }
+  };
+
+  const targets = p === 'all' ? ['tiktok', 'instagram', 'facebook', 'soundcloud'] : (siteMap[p] ? [p] : []);
+  if (targets.length) {
+    try {
+      const axios = (await import('axios')).default;
+      const cheerio = await import('cheerio');
+      for (const key of targets) {
+        const cfg = siteMap[key];
+        try {
+          const { data } = await axios.get('https://html.duckduckgo.com/html/', {
+            params: { q: `${q} ${cfg.filter}` },
+            timeout: 7000,
+            headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36' }
+          });
+          const $ = cheerio.load(data);
+          let added = 0;
+          $('a.result__a').each((_, el) => {
+            if (added >= (p === 'all' ? 2 : limit)) return false;
+            const title = $(el).text().trim();
+            let href = $(el).attr('href') || '';
+            const m = href.match(/uddg=([^&]+)/);
+            if (m) href = decodeURIComponent(m[1]);
+            if (href && /^https?:\/\//i.test(href)) {
+              results.push({
+                videoId: `${key}_${added}`,
+                title: title || `${cfg.label} Result`,
+                url: href,
+                timestamp: 'Social',
+                seconds: 0,
+                views: 50000,
+                author: cfg.label,
+                platform: cfg.label
+              });
+              added++;
+            }
+          });
+        } catch {}
+      }
+    } catch {}
+  }
+
+  return results.slice(0, limit);
 }

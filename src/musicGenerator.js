@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v8.1.0 — Free AI Music & Procedural Beat Generator
+ *  CLIPFORGE STUDIO v15.0.0 — Free AI Music & Procedural Beat Generator
  *  Author  : Hansalrl2 (@xihanzalidclip)
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  License : AGPL-3.0-only | Copyright (C) 2026 Hansalrl2
@@ -75,7 +75,7 @@ export async function generateFreeAiMusic({ prompt = 'dark phonk beat', preset =
         NodeID3.write({
           title: prompt || 'ClipForge AI Music',
           artist: 'ClipForge Studio AI (Hansalrl2)',
-          album: 'ClipForge Studio v8.1.0 — GNU AGPLv3',
+          album: 'ClipForge Studio v15.0.0 — GNU AGPLv3',
           comment: { language: 'eng', text: 'Generated free via HuggingFace MusicGen in ClipForge Studio' }
         }, outMp3);
         return { engine: 'HuggingFace MusicGen (Free API)', file: outMp3, durationSec: dur };
@@ -100,7 +100,7 @@ export async function generateFreeAiMusic({ prompt = 'dark phonk beat', preset =
   NodeID3.write({
     title: `${prompt || chosen.label}`,
     artist: 'ClipForge Studio Synth (Hansalrl2)',
-    album: 'ClipForge Studio v8.1.0 — GNU AGPLv3',
+    album: 'ClipForge Studio v15.0.0 — GNU AGPLv3',
     comment: { language: 'eng', text: '100% Free Offline Procedural Music — github.com/Hansalrl2/clipforge-studio' }
   }, outMp3);
 
