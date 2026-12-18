@@ -37,7 +37,7 @@
     "url": "git+https://github.com/Hansalrl2/clipforge-studio.git"
   },
   "dependencies": {
-    "@distube/ytdl-core": "^4.16.12",
+    "@distube/ytdl-core": "^5.2.3",
     "@google/genai": "^1.0.0",
     "archiver": "^7.0.1",
     "axios": "^1.7.9",
