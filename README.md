@@ -174,6 +174,8 @@ tail -f logs/clipforge-24h.log   # Pantau log live mode 24/7
 - **v6.2.0:** Universal OS & Linux Distro support (**Kali Linux**, Parrot, Ubuntu, Arch, Fedora, WSL2, Chromebook, Android Termux, macOS, Windows PC/RDP, VPS, Docker), GNU AGPLv3 lock, SEO GitHub Pages Web Hub, and on-device RAM/CPU adaptive engine.
 
 **Recent Git Commits (Auto-Synced):**
+- **2026-12-18** () — security(ci): bump actions/configure-pages from 5 to 6 (#7)
+- **2026-12-18** () — chore: auto-update changelog [skip ci]
 - **2026-12-18** () — security(deps): bump @distube/ytdl-core from 4.16.12 to 5.2.3 (#9)
 - **2026-12-18** () — chore: auto-update changelog [skip ci]
 - **2026-12-18** () — security(ci): bump actions/deploy-pages from 4 to 5 (#8)
@@ -187,8 +189,6 @@ tail -f logs/clipforge-24h.log   # Pantau log live mode 24/7
 - **2026-12-18** () — security(deps): bump dotenv from 16.6.1 to 18.0.10 (#12)
 - **2026-12-18** () — chore: auto-update changelog [skip ci]
 - **2026-12-18** () — security(deps): bump zod from 3.25.76 to 4.6.7 (#13)
-- **2026-12-18** () — chore: auto-update changelog [skip ci]
-- **2026-12-18** () — security(deps): bump nanoid from 5.1.16 to 6.0.2 (#14)
 <!-- AUTO-CHANGELOG:END -->
 
 ---
