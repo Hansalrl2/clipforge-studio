@@ -4,7 +4,7 @@ export HOST="${HOST:-0.0.0.0}"
 export PORT="${PORT:-3000}"
 mkdir -p logs
 
-echo "=== ClipForge Studio v8.1.0 — 24/7 Background Runner ==="
+echo "=== ClipForge Studio v21.0.0 — 24/7 Background Runner ==="
 
 # Android Termux Wake-Lock agar tetap jalan 24 jam walau layar HP dimatikan
 if command -v termux-wake-lock >/dev/null 2>&1; then

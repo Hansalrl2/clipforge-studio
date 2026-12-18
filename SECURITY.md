@@ -1,21 +1,24 @@
-# Security Policy
+# Security Policy & Anti-Recode Notice — ClipForge Studio
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+| Version | Supported | Security & Anti-Recode Status |
+| ------- | --------- | ----------------------------- |
+| 21.x    | Yes       | Active (27-File SHA-256 Lock + CodeQL + Dependabot) |
+| < 21.0  | No        | Upgrade to latest release |
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Official Copyright & Anti-Recode Protection
+- **Official Author**: `Hansalrl2`
+- **Official Repository**: `https://github.com/Hansalrl2/clipforge-studio`
+- **License**: GNU Affero General Public License v3.0 (`AGPL-3.0-only`)
 
-## Reporting a Vulnerability
+This repository is protected by:
+1. **27-File SHA-256 Runtime Integrity Verification (`src/integrity.js`)** — tampering with core modules, `LICENSE`, `SECURITY.md`, `.github/CODEOWNERS`, or removing `Hansalrl2` attribution halts execution immediately.
+2. **GNU AGPLv3 Legal Copyleft Enforcement** — rebranding, removing author credit, closing source code, or reselling recoded copies without full AGPLv3 compliance violates copyright law and is subject to **GitHub DMCA Takedown**.
+3. **Automated Security Scanning** — protected continuously by GitHub Dependabot (`npm` & `github-actions`), GitHub CodeQL Static Analysis, and `CODEOWNERS` review lock.
 
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Reporting a Vulnerability or Unauthorized Recode / Piracy
+Please report security vulnerabilities or unauthorized recoded clones directly to:
+- **Email**: `hansalrldigitalcloud.id@gmail.com`
+- **GitHub Security Advisories**: `https://github.com/Hansalrl2/clipforge-studio/security/advisories/new`
+- **Telegram**: `https://t.me/Hansalrl2`

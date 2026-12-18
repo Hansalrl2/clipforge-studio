@@ -1,113 +1,121 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070b14,50:00f0ff,100:7c3aed&height=140&section=header&text=CLIPFORGE%20STUDIO&fontSize=54&fontColor=ffffff&animation=fadeIn&fontAlignY=40&desc=100%25%20FREE%20Universal%204K%20Downloader%20%E2%80%A2%20Auto-Clipper%20%E2%80%A2%20AI%20Music%20%26%20Content%20Studio&descAlignY=68" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:070b14,50:f97316,100:7c3aed&height=140&section=header&text=CLIPFORGE%20STUDIO&fontSize=54&fontColor=ffffff&animation=fadeIn&fontAlignY=40&desc=100%25%20FREE%20Universal%20Downloader%20%E2%80%A2%20Auto-Clipper%20%E2%80%A2%20Live%20Dracin%20%26%20AI%20Studio&descAlignY=68" width="100%" />
 
 <p align="center">
   <img src="assets/hero-animated.gif" alt="ClipForge Studio Animated Hero" width="100%" />
 </p>
 
 <a href="https://github.com/Hansalrl2/clipforge-studio">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=00F0FF&center=true&vCenter=true&width=820&lines=100%25+FREE+%26+Zero+Data+Collection+Creator+Studio+(v8.1.0);Android+Termux+%E2%80%A2+Kali+Linux+%E2%80%A2+Windows+PC%2FRDP+%E2%80%A2+macOS+%E2%80%A2+VPS+%E2%80%A2+Docker;4K+Downloader+%E2%80%A2+9%3A16+Auto-Clipper+%E2%80%A2+Free+AI+Music+%E2%80%A2+24%2F7+Runner;Protected+by+GNU+AGPLv3+%26+SHA-256+Anti-Recode+Guard" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=F97316&center=true&vCenter=true&width=840&lines=ClipForge+Studio+v22.0.0+%E2%80%94+100%25+Free+%26+Open-Source;Live+Video+Preview+%E2%80%A2+Tab+6+Hiburan+%26+Dracin+Player;Full-Set+10GB%2B+Offline+AI+Clipper+%E2%80%A2+28+NPM+Modules;27-File+SHA-256+Anti-Recode+Lock+%E2%80%A2+CodeQL+%E2%80%A2+Dependabot" alt="Typing SVG" />
 </a>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VERSION-v8.1.0-00f0ff?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/VERSION-v22.0.0-f97316?style=for-the-badge" />
   <img src="https://img.shields.io/badge/PRICE-100%25_FREE-22c55e?style=for-the-badge" />
   <img src="https://img.shields.io/badge/LICENSE-GNU_AGPLv3-dc2626?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/SECURITY-27_SHA--256_%2B_CODEQL-0ea5e9?style=for-the-badge" />
   <img src="https://img.shields.io/badge/PRIVACY-ZERO_DATA_COLLECTION-10b981?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/MODE-24%2F7_AUTO_RESTART-f59e0b?style=for-the-badge" />
 </p>
 
 <p align="center">
   <a href="https://hansalrl2.github.io/clipforge-studio/">
-    <img src="https://img.shields.io/badge/🌐_OFFICIAL_WEB_HUB-00f0ff?style=for-the-badge" height="36" />
+    <img src="https://img.shields.io/badge/WEB_HUB_RESMI-f97316?style=for-the-badge" height="36" />
+  </a>
+  <a href="https://f-droid.org/repo/com.termux_1002.apk">
+    <img src="https://img.shields.io/badge/DOWNLOAD_TERMUX_APK-22c55e?style=for-the-badge" height="36" />
   </a>
   <a href="https://github.com/Hansalrl2/clipforge-studio/wiki">
-    <img src="https://img.shields.io/badge/📚_10--PAGE_DOCS_WIKI-7c3aed?style=for-the-badge" height="36" />
-  </a>
-  <a href="https://github.com/Hansalrl2/clipforge-studio/discussions">
-    <img src="https://img.shields.io/badge/💬_DISCUSSIONS-10b981?style=for-the-badge" height="36" />
+    <img src="https://img.shields.io/badge/WIKI_%26_PANDUAN-7c3aed?style=for-the-badge" height="36" />
   </a>
   <a href="https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml">
-    <img src="https://img.shields.io/badge/🐛_REPORT_BUG-ef4444?style=for-the-badge" height="36" />
-  </a>
-  <a href="#-voluntary-support-100-free-forever">
-    <img src="https://img.shields.io/badge/☕_DONATE_QRIS-ec4899?style=for-the-badge" height="36" />
+    <img src="https://img.shields.io/badge/LAPOR_BUG-ef4444?style=for-the-badge" height="36" />
   </a>
 </p>
-
-> 🇮🇩 **Prefer Bahasa Indonesia?** 👉 **[Click here to switch to the complete Bahasa Indonesia guide](#-bahasa-indonesia-guide)**
-
-<sub>🌐 **Language:** **🇬🇧 English (Default)** • [🇮🇩 Switch to Bahasa Indonesia](#-bahasa-indonesia-guide) • [🇪🇸 Español](https://translate.google.com/translate?sl=en&tl=es&u=https://github.com/Hansalrl2/clipforge-studio) • [🇧🇷 Português](https://translate.google.com/translate?sl=en&tl=pt&u=https://github.com/Hansalrl2/clipforge-studio) • [🇯🇵 日本語](https://translate.google.com/translate?sl=en&tl=ja&u=https://github.com/Hansalrl2/clipforge-studio) • [🇰🇷 한국어](https://translate.google.com/translate?sl=en&tl=ko&u=https://github.com/Hansalrl2/clipforge-studio) • [🇨🇳 中文](https://translate.google.com/translate?sl=en&tl=zh-CN&u=https://github.com/Hansalrl2/clipforge-studio) • [🇮🇳 हिन्दी](https://translate.google.com/translate?sl=en&tl=hi&u=https://github.com/Hansalrl2/clipforge-studio) • [🇸🇦 العربية](https://translate.google.com/translate?sl=en&tl=ar&u=https://github.com/Hansalrl2/clipforge-studio) • [🇷🇺 Русский](https://translate.google.com/translate?sl=en&tl=ru&u=https://github.com/Hansalrl2/clipforge-studio) • [🇫🇷 Français](https://translate.google.com/translate?sl=en&tl=fr&u=https://github.com/Hansalrl2/clipforge-studio) • [🇩🇪 Deutsch](https://translate.google.com/translate?sl=en&tl=de&u=https://github.com/Hansalrl2/clipforge-studio)</sub>
-
-<br /><br />
-<img src="assets/skills-marquee.gif" alt="ClipForge Studio Stack Marquee" width="100%" />
 
 </div>
 
-## Overview
+---
 
-**ClipForge Studio v8.1.0** is a **100% Free, Open-Source (GNU AGPLv3), Zero-Data-Collection** all-in-one creator workstation built to run smoothly on every device — **Android Phones & Tablets (including low-RAM devices via Termux), Kali Linux, Parrot OS, Ubuntu, Debian, Arch, Fedora, WSL2, Chromebook, macOS, Windows 10/11 PC & RDP, Linux VPS (24/7 via PM2), and Docker**.
+## Ringkasan Lengkap (v22.0.0)
 
-- **Pro NPM & CLI Clipper Plugins:** Powered by `yt-dlp`, `ffmpeg`, `ffprobe`, `aria2c`, `fluent-ffmpeg`, `node-id3`, `srt-parser-2`, `qrcode`, and `@google/genai`.
-- **Free AI Music Generator (`src/musicGenerator.js`):** Generate copyright-free 320kbps MP3 beats via **HuggingFace MusicGen Free API** (`HF_API_KEY`) or the built-in **100% Offline FFmpeg Procedural Synth** (Phonk, Lo-Fi, 808 Trap, Cinematic Drone — zero API key required!).
-- **Multi-AI Failover + On-Device RAM/CPU Engine:** Supports official multi-key **Google Gemini**, **Groq**, **OpenRouter**, **HuggingFace**, **Local Ollama AI**, and an offline fallback — running directly on your device's RAM/CPU with zero cloud data collection.
-- **24/7 Background Mode & 1-Command Auto-Update:** Keep the studio running 24/7 (`bash start-24h.sh` with Termux Wake-Lock / PM2) and update anytime without re-cloning (`bash update.sh`).
+**ClipForge Studio v22.0.0** adalah studio kreator **100% gratis, open-source (GNU AGPLv3), serverless on-device, dan zero data collection** buatan **Hansalrl2** yang berjalan langsung di perangkatmu (**Android Termux, Windows 10/11 & RDP, Linux/Kali/Ubuntu/Arch/Fedora, macOS, VPS 24/7, dan Docker**).
 
-<p align="center">
-  <img src="assets/terminal-demo.gif" alt="ClipForge Studio Terminal Demo" width="90%" />
-</p>
+### Fitur Utama di 6 Tab Navbar
 
-<details>
-<summary><h3 id="-bahasa-indonesia-guide">🇮🇩 Bahasa Indonesia — Klik di Sini untuk Membaca Panduan Lengkap Bahasa Indonesia</h3></summary>
+| Tab | Nama Menu | Fitur Lengkap |
+| :--- | :--- | :--- |
+| **1** | **Input & Proses** | **Live Video Preview Player** (auto-embed 16:9 YouTube/Shorts/Dailymotion/Vimeo & HTML5 `<video>` untuk `.mp4`/`.webm` sebelum download/klip), tombol **Preview Video**, pintas cepat ke Tab 6, dan **kualitas otomatis mengikuti rekomendasi hardware perangkat** (tanpa dropdown manual). |
+| **2** | **Heatmap & Klip** | Visualisasi Virality Heatmap Timeline, visual clip trimmer, impor/ekspor proyek JSON, dan ekspor subtitle `.SRT` 1-klik. |
+| **3** | **Creator Studio** | Pencarian kata kunci lintas platform, AI Music Generator gratis (HuggingFace MusicGen + synth offline FFmpeg), Offline AI Agent, **28 modul NPM pure-JS**, **6-Engine Auto-Update Unlimited Scraper**, dan **Full-Set 10GB+ Offline AI Clipper Suite** (katalog 17,41 GB, 7 model Hugging Face) lengkap dengan rekomendasi RAM otomatis, unduh manual 1-klik `aria2c`, serta animasi progress terminal live. |
+| **4** | **Output & Folder** | Scanner folder lokal, ekspor langsung ke galeri (`termux-media-scan` otomatis di Android), unduh ZIP, dan QR Code akses cepat LAN/VPS. |
+| **5** | **AI, Cookies & Dev Pro** | Vault cookies 8 platform (`Get cookies.txt LOCALLY`), **On-Device Serverless Auto-Mailer** (SMTP lokal + outbox offline + auto-retry `node-cron`), **Web Power Control** (Timer Sleep/Auto-Wake `15m–12h`, Anti-Heat Force Kill Localhost + hapus log terminal), dan profil hardware permanen 1x deteksi. |
+| **6** | **Hiburan & Dracin** | Tab terpisah khusus hiburan (navbar desktop & bottom bar mobile 6 kolom): **Built-In Live Dracin Video Player**, input link **Tonton Langsung**, kategori cepat **Button Lainnya** (*CEO Rahasia, Kaisar & Pendekar, Romantis Viral, Balas Dendam, Short Dracin 1 Menit, Anime AMV Viral*), tombol **Tonton** & **Proses** di setiap hasil, **Novel Ringan Reader**, **Chat AI Interaktif**, **Mini Game Neon Catcher**, dan **Viral WA Sticker Audio (`.wastickers`) Builder**. |
 
-**ClipForge Studio v8.1.0** adalah studio kreator **100% GRATIS, Open-Source (GNU AGPLv3), dan Zero Data Collection** yang jalan mulus di **HP & Tablet Android (Termux), Kali Linux, Ubuntu, Arch, Fedora, WSL2, Chromebook, macOS, Windows PC/RDP, Linux VPS 24 jam, dan Docker**.
+> **Fitur Tambahan:** Forced Desktop Mode gate untuk layar sempit, Guided Tour interaktif 5 langkah (header **Panduan**), modal **Bantuan & Info Aplikasi** gaya WhatsApp, radio **10 Track NCS Phonk**, dan **Zero-Blur UI** yang ringan di perangkat RAM kecil.
 
-- **Plugin Clipper NPM Lengkap:** dilengkapi `fluent-ffmpeg`, `node-id3` (tagger MP3 otomatis), `srt-parser-2` (parser subtitle), `qrcode` (QR akses cepat LAN/VPS), `yt-dlp`, `ffmpeg`, `aria2`, dan `@google/genai`.
-- **Generator Musik AI Gratis (`src/musicGenerator.js`):** bisa bikin musik bebas hak cipta 320kbps MP3 gratis lewat **HuggingFace MusicGen Free API** maupun **Offline FFmpeg Procedural Synth** (Phonk 140 BPM, Lo-Fi, Trap 808, Cinematic — jalan 100% offline tanpa API key!).
-- **Mode Jalan 24 Jam & Update Langsung:** gunakan `bash start-24h.sh` (otomatis mengaktifkan `termux-wake-lock` di Android atau PM2 di VPS/PC) dan `bash update.sh` untuk update langsung dari GitHub tanpa perlu clone ulang manual.
-- **Musik Radio Autoplay:** 10 lagu Phonk NCS berputar bergantian otomatis tanpa batas di **[Web Hub Resmi](https://hansalrl2.github.io/clipforge-studio/)** dan di dalam **Web App lokal (`http://localhost:3000`)**.
+---
 
-</details>
+## Download Terminal & Tools Wajib (Semua Perangkat)
 
-## 🚀 Complete Beginner Copy-Paste Command Center (From Zero to Running!)
+> **Penting untuk pengguna Android:** Jangan pakai Termux versi Play Store karena sudah lama tidak diperbarui dan sering error saat `pkg update`. Gunakan versi resmi **F-Droid** atau **GitHub Releases** di bawah ini.
 
-Copy **just 1 line** matching your device, paste it into your terminal, and press **Enter** — even if you do not have `git` installed yet!
+| Perangkat / OS | Aplikasi / Tool | Link Download Resmi | Catatan |
+| :--- | :--- | :--- | :--- |
+| **Android (Rekomendasi Utama)** | **Termux APK v0.118.x (Direct F-Droid)** | [**Download `com.termux_1002.apk`**](https://f-droid.org/repo/com.termux_1002.apk) | Unduh langsung APK resmi F-Droid, aktifkan *Install unknown apps*, lalu pasang. |
+| **Android (Halaman Resmi)** | **Termux di F-Droid** | [f-droid.org/id/packages/com.termux](https://f-droid.org/id/packages/com.termux/) | Halaman resmi paket Termux + riwayat versi. |
+| **Android (Alternatif)** | **Termux GitHub Releases** | [github.com/termux/termux-app/releases](https://github.com/termux/termux-app/releases) | Pilih build `universal` atau `arm64-v8a` jika APK F-Droid bermasalah. |
+| **Android (Auto-Start Opsional)** | **Termux:Boot (F-Droid)** | [f-droid.org/packages/com.termux.boot](https://f-droid.org/packages/com.termux.boot/) | Untuk auto-jalan otomatis saat HP baru menyala. |
+| **Android (File Manager Opsional)** | **F-Droid App Store** | [f-droid.org](https://f-droid.org/) | Toko aplikasi open-source agar Termux mudah di-update. |
+| **Windows 10 / 11 PC & RDP** | **Git for Windows (Git Bash)** | [git-scm.com/download/win](https://git-scm.com/download/win) | Sudah termasuk Bash terminal untuk menjalankan skrip `.sh` & `git`. |
+| **Windows 10 / 11 PC & RDP** | **Windows Terminal** | [aka.ms/terminal](https://aka.ms/terminal) | Terminal modern resmi Microsoft untuk PowerShell, CMD, dan WSL. |
+| **Windows 10 / 11 PC & RDP** | **Node.js LTS** | [nodejs.org/en/download](https://nodejs.org/en/download) | Runtime JavaScript wajib untuk menjalankan server ClipForge Studio. |
+| **Windows 10 / 11 PC & RDP** | **FFmpeg Builds** | [gyan.dev/ffmpeg/builds](https://www.gyan.dev/ffmpeg/builds/) | Untuk pemotongan video, audio, dan konversi media. |
+| **macOS (Apple Silicon & Intel)** | **Homebrew** | [brew.sh](https://brew.sh/) | Package manager untuk instal `git`, `node`, `ffmpeg`, `aria2`, `yt-dlp`. |
+| **macOS (Terminal Alternatif)** | **iTerm2** | [iterm2.com](https://iterm2.com/) | Terminal macOS ringan dan cepat (alternatif Terminal bawaan). |
+| **Linux (Ubuntu / Debian / Kali / Arch / Fedora)** | **Terminal Bawaan / Kitty / Alacritty** | Tersedia di package manager distro | Gunakan `apt`, `pacman`, atau `dnf` sesuai perintah di bawah. |
+| **iOS / iPadOS (Opsional / Terbatas)** | **iSH Shell / a-Shell** | [ish.app](https://ish.app/) • [holzschu.github.io/a-Shell_iOS](https://holzschu.github.io/a-Shell_iOS/) | Terbatas untuk skrip ringan; pemrosesan video penuh tetap direkomendasikan di Android Termux / PC / VPS. |
 
-### 1. Android Phone & Tablet (Termux — From Zero)
+---
+
+## Panduan Instalasi Lengkap (Dari Nol sampai Jalan)
+
+Salin **1 baris perintah** sesuai perangkatmu, tempel di terminal, lalu tekan **Enter**.
+
+### 1. Android (Termux — Dari Nol)
 ```bash
-pkg update -y && pkg upgrade -y && pkg install -y git && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-termux.sh && ./start.sh
+pkg update -y && pkg upgrade -y && pkg install -y git nodejs-lts ffmpeg aria2 python unzip && termux-setup-storage && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-termux.sh && ./start.sh
 ```
-*(Tap **Allow** when Android asks for Storage/Gallery permission, then open `http://localhost:3000` in Chrome.)*
+*(Tekan **Izinkan / Allow** saat Android meminta izin akses penyimpanan, lalu buka `http://localhost:3000` di Chrome.)*
 
-### 2. Kali Linux / Parrot OS / Ubuntu / Debian / WSL2 / Chromebook (From Zero)
+### 2. Kali Linux / Ubuntu / Debian / WSL2 / Chromebook
 ```bash
-sudo apt-get update -y && sudo apt-get install -y git && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-linux.sh && ./start.sh
+sudo apt-get update -y && sudo apt-get upgrade -y && sudo apt-get install -y git nodejs npm ffmpeg aria2 python3 unzip && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-linux.sh && ./start.sh
 ```
 
-### 3. Arch Linux / Manjaro (From Zero)
+### 3. Arch Linux / Manjaro
 ```bash
-sudo pacman -Sy --noconfirm git && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-linux.sh && ./start.sh
+sudo pacman -Syu --noconfirm git nodejs npm ffmpeg aria2 python unzip && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-linux.sh && ./start.sh
 ```
 
-### 4. Fedora / RHEL / Rocky Linux (From Zero)
+### 4. Fedora / RHEL / Rocky Linux
 ```bash
-sudo dnf install -y git && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-linux.sh && ./start.sh
+sudo dnf upgrade -y && sudo dnf install -y git nodejs npm ffmpeg aria2 python3 unzip && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-linux.sh && ./start.sh
 ```
 
-### 5. Windows 10/11 PC & Windows RDP (PowerShell — From Zero)
+### 5. Windows 10/11 PC & RDP (PowerShell)
 ```powershell
-winget install -e --id Git.Git --accept-source-agreements --accept-package-agreements; git clone https://github.com/Hansalrl2/clipforge-studio.git; cd clipforge-studio; .\setup-windows.bat; .\start-windows.bat
+winget install -e --id Git.Git --accept-source-agreements --accept-package-agreements; winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements; git clone https://github.com/Hansalrl2/clipforge-studio.git; cd clipforge-studio; .\setup-windows.bat; .\start-windows.bat
 ```
 
-### 6. macOS (Apple Silicon M1–M4 & Intel — From Zero)
+### 6. macOS (Terminal / iTerm2)
 ```bash
-git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-macos.sh && ./start.sh
+brew update && brew install git node ffmpeg aria2 yt-dlp && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-macos.sh && ./start.sh
 ```
 
-### 7. Linux VPS (Ubuntu / Debian — 24/7 Production + Firewall Port 3000)
+### 7. Linux VPS (24/7 Production + Port 3000)
 ```bash
-sudo apt-get update -y && sudo apt-get install -y git && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-vps.sh && sudo ufw allow 3000/tcp
+sudo apt-get update -y && sudo apt-get upgrade -y && sudo apt-get install -y git && git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && bash setup-vps.sh && sudo ufw allow 3000/tcp
 ```
 
 ### 8. Docker / Cloud
@@ -115,79 +123,91 @@ sudo apt-get update -y && sudo apt-get install -y git && git clone https://githu
 git clone https://github.com/Hansalrl2/clipforge-studio.git && cd clipforge-studio && docker compose up -d
 ```
 
-### 9. Essential Daily Commands (24/7 Mode, Auto-Update & Troubleshooting)
+---
+
+## Cara Update, Upgrade & Perintah Harian
+
+### Update & Upgrade di Termux (Dari Repo GitHub)
 ```bash
-./start.sh              # Start ClipForge Studio normally (http://localhost:3000)
-bash start-24h.sh       # Run 24/7 in background (Termux Wake-Lock / PM2 / Auto-Restart)
-bash stop-24h.sh        # Stop 24/7 background runner safely
-bash update.sh          # Update directly from GitHub without re-cloning (config/ stays safe!)
-npm run cli             # Open CLI Batch Queue Mode
-npm run verify          # Verify SHA-256 Anti-Recode & GNU AGPLv3 integrity
-tail -f logs/clipforge-24h.log   # Watch live 24/7 background logs
+pkg update -y && pkg upgrade -y && cd ~/clipforge-studio && bash update.sh && npm install --no-audit --no-fund && npm run check && npm start
 ```
-*(On Windows PC/RDP, double-click `start-24h-windows.bat` for 24/7 auto-restart mode.)*
 
-> Need full tutorials, REST API docs, AI & Cookies setup, or troubleshooting? Open the **[10-Page ClipForge Studio Wiki](https://github.com/Hansalrl2/clipforge-studio/wiki)**.
+### Update dari File ZIP Manual (`clipforge-studio.zip` di folder `Download`)
+```bash
+cd ~ && unzip -o /sdcard/Download/clipforge-studio.zip -d ~ && cd ~/clipforge-studio && npm install --no-audit --no-fund && npm run check && npm start
+```
 
-## 📜 Automatic Changelog (Auto-Updated on Every Push)
+### Perintah Operasional Penting
+```bash
+./start.sh                       # Jalankan server lokal (http://localhost:3000)
+bash start-24h.sh                # Jalankan 24/7 di background (Wake-Lock / PM2)
+bash stop-24h.sh                 # Hentikan runner 24/7 dengan aman
+bash check-update.sh             # Cek versi terbaru di GitHub lewat terminal
+bash update.sh                   # Update otomatis (folder config/ tetap aman)
+npm run check                    # Cek syntax seluruh modul + 27-File SHA-256 Lock
+npm run verify                   # Verifikasi integritas anti-recode (INTEGRITY OK)
+npm run cli                      # Jalankan mode CLI Batch Queue
+bash push-github.sh              # Push source code lengkap ke GitHub (secrets tetap di .gitignore)
+bash upload-5gb-release.sh       # Auto-split (>1,8 GB) & upload paket AI ke GitHub Releases
+tail -f logs/clipforge-24h.log   # Pantau log live mode 24/7
+```
 
-<details open>
-<summary><b>✨ Click to View Latest Updates (v8.1.0 Ultimate Plugin & AI Music Edition)</b></summary>
+---
+
+## Keamanan & Anti-Recode Suite
+
+- **27-File SHA-256 Runtime Integrity Lock (`src/integrity.js`)**: Memverifikasi 24 file inti + `LICENSE` + `SECURITY.md` + `.github/CODEOWNERS` saat startup (`npm run check` → `INTEGRITY OK`). Perubahan tanpa izin atau penghapusan kredit otomatis menghentikan eksekusi.
+- **GitHub Dependabot (`.github/dependabot.yml`)**: Pembaruan keamanan mingguan otomatis untuk dependensi `npm` dan `github-actions`.
+- **CodeQL Security CI (`.github/workflows/codeql-security.yml`)**: Analisis statis otomatis, `npm audit`, dan gate `npm run check` di setiap push/PR.
+- **CODEOWNERS (`.github/CODEOWNERS`) & `SECURITY.md`**: Proteksi kepemilikan repo (`* @Hansalrl2`) dan panduan pelaporan celah keamanan.
+- **Perlindungan Data Rahasia (`.gitignore`)**: Source code penuh dipublikasikan ke GitHub, sedangkan file rahasia lokal (`config/api-keys.env`, `config/cookies.txt`, `config/dev-license.json`, `config/dev-orders.json`, `config/dev_plugins/`, `.env`, `.clipforge-studio-data/`) selalu dikecualikan agar tidak pernah ikut ter-upload.
+
+---
+
+## Changelog Terbaru
 
 <!-- AUTO-CHANGELOG:START -->
-### 🚀 Latest Automatic Updates (Updated: 2026-12-17 — v8.1.0)
-
-- **v8.1.0 (Final Complete Edition):** Auto-Changelog generator (`scripts/generate-changelog.mjs` + GitHub Actions), multi-layer official Copyright/Attribution Watermarks across Web App, CLI, Exports & Wiki, expanded QRIS Voluntary Support cards (`CV HANSALRL DIGITAL CLOUD`), and 10-page Wiki Knowledge Base.
-- **v6.3.0:** Fixed `.gitignore` whitelist (`!public/music/*.mp3`, `!assets/**`, `!docs/**`) & `push-github.sh` verification so all GIFs, QRIS, Web Hub, and 10 NCS Phonk tracks always push cleanly.
-- **v6.2.0:** Universal OS & Linux Distro support (**Kali Linux**, Parrot, Ubuntu, Arch, Fedora, WSL2, Chromebook, Android Termux, macOS, Windows PC/RDP, VPS, Docker), GNU AGPLv3 lock, SEO GitHub Pages Web Hub, and on-device RAM/CPU adaptive engine.
-
-**Recent Git Commits (Auto-Synced):**
-- **2026-12-17** () — Add files via upload
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Y
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Add files via upload
-- **2026-12-17** () — y
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — y
-- **2026-12-17** () — y
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — y
-- **2026-12-17** () — y
-- **2026-12-17** () — y
-- **2026-12-17** () — y
-- **2026-12-17** () — y
+- **v22.0.0 (Terbaru)**: Menambahkan **Live Video Preview Player** di Tab 1 (`1. Input & Proses`), **Navbar Khusus Tab 6 (`6. Hiburan & Dracin`)** di desktop & bottom bar mobile (6 kolom), **Built-In Live Dracin Video Player** + kategori cepat **Button Lainnya**, tombol **Tonton** & **Proses** di setiap hasil Dracin, pembaruan `README.md` lengkap dengan link Termux F-Droid APK & terminal lintas OS, penyamaan versi menyeluruh, serta pembersihan total nama brand pihak ketiga (100% murni **ClipForge Studio**).
+- **v21.0.0**: Publikasi full-version GitHub dengan **27-File SHA-256 Anti-Recode Lock** (`src/integrity.js`), GitHub Dependabot, CodeQL Security CI, `CODEOWNERS` (`* @Hansalrl2`), dan `SECURITY.md` sambil menjaga file rahasia lokal tetap aman di `.gitignore`.
+- **v20.0.0–v20.1.0**: Upgrade **Full-Set 10GB+ Offline AI Clipper Suite** (katalog 17,41 GB, 7 model open-source Hugging Face) dengan rekomendasi RAM otomatis + unduh manual 1-klik `aria2c` di localhost, serta **Live Termux Terminal Download Animation** & penghapusan log terminal otomatis saat **Kill All**.
+- **v19.0.0–v19.1.0**: **Guided Tour Interaktif 5 Langkah** (`Panduan`), **Web Power Control** (Timer Sleep/Auto-Wake `15m–12h`, Anti-Heat Force Kill Localhost, dan Dev Wipe), serta skrip `upload-5gb-release.sh` dengan auto-split `<1,8 GB` untuk GitHub Releases.
+- **v18.0.0**: **6-Engine Free Unlimited Scraper & Auto-Update 12 Jam** (`src/scraperDownloader.js` — `yt-dlp`, `@distube/ytdl-core`, TikWM No-Watermark, Universal HTML/OG, `aria2c`, FFmpeg) + proteksi anti-crash global di `server.js`.
+- **v17.0.0–v17.1.0**: Deteksi hardware permanen 1x (`src/deviceEngine.js`), penghapusan total dropdown kualitas manual & label statis agar selalu mengikuti rekomendasi perangkat, modal **Bantuan & Info Aplikasi** gaya WhatsApp, Entertainment Hub (Chat AI Interaktif, Mini Game Neon Catcher, Novel Ringan & Dracin Unlimited), serta **Viral WA Sticker Audio (`.wastickers`) Builder** (`src/waStickerEngine.js`).
+- **v16.0.0–v16.1.0**: Ekspansi **28 modul NPM pure-JS**, **On-Device Offline AI Agent** (`src/offlineAgent.js`), workflow GitHub Auto-Build Serverless App, dan **100% On-Device Serverless Auto-Mailer** (`src/mailerEngine.js` — SMTP lokal + outbox offline + auto-retry `node-cron`).
+- **v15.0.0**: Perombakan **Adaptive Device Resolution/FPS/MP3 Engine**, pencarian kata kunci lintas platform (YouTube, TikTok, IG, FB, SoundCloud), dan RAM Guard popups.
+- **v12.0.0–v14.0.0**: Penyempurnaan **Crisp Zero-Blur UI** (menghapus `backdrop-filter: blur`), Forced Desktop Mode gate untuk layar sempit, vault cookies 8 platform, dan mode Developer Pro terisolasi.
+- **v11.0.0**: Progress bar sinkron `0%–100%` di Terminal & Web App (`/api/job-status`), penyimpanan permanen lokal (`~/.clipforge-studio-data/`) untuk API Key & Cookies, SEO JSON-LD/OpenGraph Web Hub, dan modal dukungan QRIS otomatis.
+- **v10.0.0–v10.3.0**: Perombakan **Pro NLE Studio UI**, **Virality Heatmap Timeline**, Visual Clip Trimmer, ekspor `.SRT` 1-klik, impor/ekspor proyek JSON, Scanner Folder Lokal + ekspor galeri (`termux-media-scan`), Interactive Terminal Check-Update (`./check-update.sh`), dan **Anti-`EADDRINUSE` Smart Port Auto-Fallback**.
+- **v9.0.0**: **Installable Creator PWA Edition** (`manifest.json` + `sw.js`), mobile bottom dock, YouTube Research, Mode Manual Clipping, Loop Studio, Gaming 9:16 Split Engine, dan auto-start boot (`install-autostart.sh`).
+- **v8.0.0–v8.2.0**: **Real-Time Live Clock & Timezone Engine**, **Free AI Music Generator** (`src/musicGenerator.js` — HuggingFace MusicGen + Offline FFmpeg Synth), Zero-Token AI Analysis, 16 plugin NPM awal, runner 24/7 (`start-24h.sh`), dan 1-command auto-updater (`update.sh`).
+- **v6.0.0–v7.0.0**: Rebranding resmi menjadi **ClipForge Studio** oleh **Hansalrl2**, penambahan **GNU AGPLv3**, pelindung **SHA-256 Anti-Recode Guard** tahap awal, GitHub Pages Web Hub, radio **10 Track NCS Phonk**, dan dokumentasi Wiki 10 halaman.
+- **v3.0.0–v5.0.0**: Penambahan antarmuka Web UI lokal (`server.js` + `public/index.html`), modul pemotong video vertikal 9:16 (`src/clipper.js`), pengemas arsip ZIP otomatis (`src/zipper.js`), dukungan multi-OS (Termux, Linux, Windows, macOS, Docker), dan integrasi AI Content Kit.
+- **v1.0.0–v2.0.0**: Rilis CLI stabil berbasis Node.js (`index.js`), antrean unduhan batch (`yt-dlp` + `ffmpeg` + `aria2c`), dukungan cookies Netscape, serta pemisahan audio MP3 otomatis.
+- **v0.1.0–v0.9.0 (Prototipe Awal)**: Skrip eksperimental pengunduh & pemotong klip video berbasis terminal Termux yang menjadi fondasi arsitektur **ClipForge Studio**.
 <!-- AUTO-CHANGELOG:END -->
 
-</details>
+---
 
-## 💬 Community, 🐛 Bug Reports & 🤝 Volunteers
+## Komunitas, Lapor Bug & Dukungan Sukarela
 
-- **💬 Community Discussions:** [https://github.com/Hansalrl2/clipforge-studio/discussions](https://github.com/Hansalrl2/clipforge-studio/discussions)
-- **🐛 Report a Bug (Auto-Sanitized Log):** [https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml](https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml) — Click **Copy Error Log & Report Bug** inside the Web App (or copy `logs/last-error-report.txt`) and paste it there.
-- **🤝 Volunteers Wanted:** Open for volunteer developers, UI designers, translators, and testers to grow this 100% free, zero-data-collection tool via Pull Requests & Discussions.
-
-## ⚖️ License & Copyright (GNU AGPLv3)
-
-**Copyright © 2026 Hansalrl2 (`@xihanzalidclip`) — Licensed under [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE).**  
-Free to use; any modification, redistribution, or server/VPS hosting must preserve attribution (`Hansalrl2`), retain **GNU AGPLv3**, and disclose full source code. Core modules and `LICENSE` are protected by the SHA-256 Integrity Guard (`src/integrity.js`).
-
-## ☕ Voluntary Support (100% Free Forever)
+- **Web Hub Resmi:** [https://hansalrl2.github.io/clipforge-studio/](https://hansalrl2.github.io/clipforge-studio/)
+- **Diskusi Komunitas:** [https://github.com/Hansalrl2/clipforge-studio/discussions](https://github.com/Hansalrl2/clipforge-studio/discussions)
+- **Laporkan Bug:** [https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml](https://github.com/Hansalrl2/clipforge-studio/issues/new?template=bug_report.yml)
+- **Kontak Developer:** [WhatsApp](https://wa.me/628974152000) • [Telegram](https://t.me/Hansalrl2) • `hansalrldigitalcloud.id@gmail.com`
 
 <div align="center">
-  <img src="assets/qris-donate.png" alt="QRIS CV HANSALRL DIGITAL CLOUD" width="250" />
+  <img src="assets/qris-donate.png" alt="QRIS CV HANSALRL DIGITAL CLOUD" width="240" />
   <br />
   <sub><b>CV HANSALRL DIGITAL CLOUD</b> — GoPay / DANA / OVO / ShopeePay / BCA / Mandiri / BNI / BRI</sub>
 </div>
 
-<div align="center">
-  <blockquote>
-    🛡️ <b>OFFICIAL COPYRIGHT WATERMARK:</b> <b>ClipForge Studio v8.1.0</b> • Copyright © 2026 <b>Hansalrl2</b> (<code>@xihanzalidclip</code>) • Licensed under <b>GNU AGPLv3</b> • 100% Free &amp; Zero Data Collection • Protected by SHA-256 Anti-Recode Guard.
-  </blockquote>
-</div>
+## Lisensi & Kredit
 
-## Author & Official Socials
+**Copyright © 2026 [Hansalrl2](https://github.com/Hansalrl2) — Dilindungi lisensi [GNU AGPLv3](LICENSE).**  
+Gratis digunakan selamanya. Setiap modifikasi, distribusi ulang, atau hosting wajib mempertahankan atribusi **Hansalrl2**, lisensi **GNU AGPLv3**, dan membuka kode sumber penuh.
 
-**Developer:** [Hansalrl2](https://github.com/Hansalrl2) • **YouTube & TikTok:** `@xihanzalidclip` • **SnackVideo:** `@xihanzalid` • **Instagram:** `@yoyocnkg`
+- **YouTube & TikTok:** `@xihanzalidclip`
+- **SnackVideo:** `@xihanzalid`
+- **Instagram:** `@yoyocnkg`
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:00f0ff,100:070b14&height=90&section=footer" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:f97316,100:070b14&height=90&section=footer" width="100%" />

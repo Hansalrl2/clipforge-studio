@@ -1,37 +1,83 @@
 #!/usr/bin/env bash
+# ============================================================================
+#  ClipForge Studio v15.0.0 — Interactive Terminal Check-Update & Auto-Updater
+#  Tanpa buka browser/Google! Cek versi GitHub -> ketik y / ya -> langsung update.
+#  Aman: config/api-keys.env, config/cookies.txt & local-data/ tetap terjaga.
+# ============================================================================
 set -e
-REPO_URL="https://github.com/Hansalrl2/clipforge-studio.git"
-echo "=== ClipForge Studio — Auto-Update Langsung (Tanpa Clone Manual) ==="
+APP_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$APP_DIR"
 
-WAS_RUNNING=0
-if [ -f logs/clipforge.pid ] && kill -0 "$(cat logs/clipforge.pid)" 2>/dev/null; then
-  WAS_RUNNING=1
-  bash stop-24h.sh || true
-elif command -v pm2 >/dev/null 2>&1 && pm2 list | grep -q "clipforge-studio"; then
-  WAS_RUNNING=1
+REPO="Hansalrl2/clipforge-studio"
+RAW_PKG="https://raw.githubusercontent.com/${REPO}/main/package.json"
+TAR_URL="https://github.com/${REPO}/archive/refs/heads/main.tar.gz"
+
+LOCAL_VER=$(node -p "require('./package.json').version" 2>/dev/null || echo "0.0.0")
+echo ""
+echo "=================================================="
+echo "  ClipForge Studio — Check Update (Terminal)"
+echo "=================================================="
+echo "  Versi Terpasang : v${LOCAL_VER}"
+echo -n "  Mengecek GitHub : "
+
+REMOTE_VER=$(curl -fsSL --max-time 10 "$RAW_PKG" 2>/dev/null | node -e "const d=require('fs').readFileSync(0,'utf8');try{console.log(JSON.parse(d).version||'unknown')}catch{console.log('unknown')}" 2>/dev/null || echo "offline")
+
+if [ "$REMOTE_VER" = "offline" ] || [ "$REMOTE_VER" = "unknown" ]; then
+  echo "Gagal terhubung ke GitHub (cek koneksi internet)."
+  exit 1
 fi
 
-if [ ! -d ".git" ]; then
-  echo "[1/4] Inisialisasi sinkronisasi Git otomatis (folder config/ & local-data/ tetap aman)..."
-  git init
-  git branch -M main
-  git remote add origin "$REPO_URL"
+echo "v${REMOTE_VER}"
+echo "--------------------------------------------------"
+
+if [ "$LOCAL_VER" = "$REMOTE_VER" ]; then
+  echo "  [OK] Tools sudah di versi terbaru (v${LOCAL_VER})."
+  read -r -p "  Tetap paksa sinkronisasi ulang dari GitHub? [y/n]: " ANS
+else
+  echo "  [NEW] Update baru tersedia: v${LOCAL_VER} -> v${REMOTE_VER}!"
+  read -r -p "  Update sekarang langsung dari terminal? [y/ya / n]: " ANS
 fi
 
-echo "[2/4] Mengambil pembaruan terbaru dari GitHub ($REPO_URL)..."
-git fetch origin main
-git reset --hard origin/main
+ANS_LOWER=$(echo "$ANS" | tr '[:upper:]' '[:lower:]' | xargs)
+if [ "$ANS_LOWER" != "y" ] && [ "$ANS_LOWER" != "ya" ] && [ "$ANS_LOWER" != "yes" ]; then
+  echo "  [BATAL] Update dibatalkan."
+  exit 0
+fi
 
-echo "[3/4] Memperbarui paket Node.js & memastikan skrip siap jalan..."
-npm install --omit=dev --no-audit --no-fund
+echo ""
+echo "[1/4] Mem-backup config/ & local-data/..."
+TMP_BAK="/tmp/clipforge_bak_$$"
+mkdir -p "$TMP_BAK"
+[ -d config ] && cp -r config "$TMP_BAK/config"
+[ -d local-data ] && cp -r local-data "$TMP_BAK/local-data"
+
+echo "[2/4] Mengunduh pembaruan terbaru dari GitHub (${REPO})..."
+if [ -d .git ] && command -v git >/dev/null 2>&1; then
+  git fetch origin main --depth=1
+  git reset --hard origin/main
+else
+  TMP_DL="/tmp/clipforge_dl_$$"
+  mkdir -p "$TMP_DL"
+  curl -fsSL "$TAR_URL" -o "$TMP_DL/main.tar.gz"
+  tar -xzf "$TMP_DL/main.tar.gz" -C "$TMP_DL"
+  cp -rf "$TMP_DL"/clipforge-studio-main/* "$APP_DIR/"
+  cp -rf "$TMP_DL"/clipforge-studio-main/.github "$APP_DIR/" 2>/dev/null || true
+  rm -rf "$TMP_DL"
+fi
+
+echo "[3/4] Mengembalikan config/api-keys.env, cookies.txt & local-data/..."
+[ -f "$TMP_BAK/config/api-keys.env" ] && cp -f "$TMP_BAK/config/api-keys.env" config/api-keys.env
+[ -f "$TMP_BAK/config/cookies.txt" ] && cp -f "$TMP_BAK/config/cookies.txt" config/cookies.txt
+[ -f "$TMP_BAK/config/links.txt" ] && cp -f "$TMP_BAK/config/links.txt" config/links.txt
+[ -d "$TMP_BAK/local-data" ] && cp -rf "$TMP_BAK/local-data" .
+rm -rf "$TMP_BAK"
 chmod +x *.sh 2>/dev/null || true
 
-echo "[4/4] Verifikasi integritas GNU AGPLv3 & SHA-256..."
-npm run verify
+echo "[4/4] Memasang modul NPM & memverifikasi integritas..."
+npm install --omit=dev --no-audit --no-fund
+npm run check
 
-if [ "$WAS_RUNNING" -eq 1 ]; then
-  echo "[AUTO-RESTART] Menyalakan kembali mode 24/7..."
-  bash start-24h.sh
-else
-  echo "[DONE] Update selesai! Jalankan ./start.sh atau mode 24 jam: bash start-24h.sh"
-fi
+NEW_VER=$(node -p "require('./package.json').version" 2>/dev/null || echo "$REMOTE_VER")
+echo ""
+echo "[DONE] Berhasil di-update ke ClipForge Studio v${NEW_VER}!"
+echo "       Jalankan ./start.sh atau ./start-24h.sh"

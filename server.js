@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO (v8.1.0)
+ *  CLIPFORGE STUDIO (v22.0.0)
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
  *  License : AGPL-3.0-only | Copyright (C) 2026 Hansalrl2
  * ============================================================================
  */
+if (typeof globalThis.File === 'undefined') { globalThis.File = class File {}; }
+process.on('unhandledRejection', (err) => console.error('[CLIPFORGE GUARD] Unhandled rejection:', err?.message || err));
+process.on('uncaughtException', (err) => console.error('[CLIPFORGE GUARD] Uncaught exception:', err?.message || err));
 import http from 'http';
+import os from 'os';
+import { execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -16,8 +21,20 @@ import chalk from 'chalk';
 import { verifyAttribution, getAttributionMeta } from './src/attribution.js';
 import { verifyIntegrity } from './src/integrity.js';
 import { detectPlatformLabel } from './src/utils.js';
-import { getDeviceProfile, checkGalleryPermissions, getRealtimeClock } from './src/deviceEngine.js';
+import { getDeviceProfile, verifyDeepSystemCoreProbe, getSavedDeviceProfile, clearSavedDeviceProfile, checkGalleryPermissions, getRealtimeClock } from './src/deviceEngine.js';
+import { syncCookieVaultOnBoot, getCookieVaultStatus, savePlatformCookies, deletePlatformCookies, autoImportAllCookiesFromDevice, COOKIE_PLATFORMS } from './src/cookieVault.js';
+import { pickAiMoments, generateAiThumbnail } from './src/aiStudio.js';
+import { createDeveloperOrder, activateDeveloperLicense, getLicenseStatus, issueAndEmailLicense, checkOrderPaymentStatus, listRecentOrders, DEV_PLAN } from './src/licenseEngine.js';
+import { listDevPlugins, saveDevPlugin, deleteDevPlugin, runDevPluginCode, ingestKiwiBrowserPayload, getKiwiIngestFeed, getKiwiBrowserSnippet } from './src/devMode.js';
 import { inspectPlugins } from './src/plugins.js';
+import { readTerminalDownloadLogs } from './src/terminalProgress.js';
+import { attachHttpServerForPower, loadPowerStateOnBoot, getPowerStatus, putToolsToSleep, wakeToolsNow, triggerForceKillAll } from './src/powerControl.js';
+import { getOfflineAi5GBStatus, runClipperAiAgentOffline, startManualModelDownload, cancelAllModelDownloads } from './src/offlineAiPack5GB.js';
+import { startScraperAutoUpdateWorker, getScraperStatus, autoUpdateScraperEngines, scrapeMediaInfo, downloadUnlimitedAuto } from './src/scraperDownloader.js';
+import { MINI_NOVELS, DRACIN_PRESETS, replyInteractiveAiChat, searchUnlimitedDracin } from './src/entertainmentHub.js';
+import { listWaStickerPacks, buildViralWaStickerAudioPack, resolveStickerFile } from './src/waStickerEngine.js';
+import { startOnDeviceMailerWorker, getDeviceMailerStatus, saveDeviceSmtpConfig, flushOutboxQueue, sendTestEmail } from './src/mailerEngine.js';
+import { runOfflineAgent, scheduleOfflineAgentJob, listOfflineAgentStatus, buildServerlessLocalAppManifest } from './src/offlineAgent.js';
 import { buildErrorReport, BUG_REPORT_URL, DISCUSSIONS_URL } from './src/errorReporter.js';
 import { generateFreeAiMusic, listMusicPresets } from './src/musicGenerator.js';
 import QRCode from 'qrcode';
@@ -28,6 +45,8 @@ import {
   makeSafeSlug
 } from './src/utils.js';
 import {
+  searchYoutube,
+  searchAllPlatforms,
   fetchMetadata,
   downloadVideo4K,
   downloadAudioOnlyMP3,
@@ -35,7 +54,7 @@ import {
   downloadSubtitles,
   downloadThumbnail
 } from './src/downloader.js';
-import { createSingleClip, autoSplitParts, createAnimatedGif } from './src/clipper.js';
+import { parseManualRanges, cutManualRanges, createLoopClip, createGamingSplitClip, createSingleClip, autoSplitParts, createAnimatedGif } from './src/clipper.js';
 import { generateContentKit, formatContentTxt } from './src/aiGenerator.js';
 import { createResultZip } from './src/zipper.js';
 
@@ -51,6 +70,32 @@ function loadEnv() {
 loadEnv();
 const ATTR = verifyAttribution();
 verifyIntegrity();
+
+const PERSIST_DIR = path.join(os.homedir(), '.clipforge-studio-data');
+function syncPersistentStorageOnBoot() {
+  try {
+    fs.mkdirSync(PERSIST_DIR, { recursive: true });
+    fs.mkdirSync(path.resolve('./config'), { recursive: true });
+    for (const fname of ['api-keys.env', 'cookies.txt', 'links.txt']) {
+      const localF = path.resolve('./config', fname);
+      const permF = path.join(PERSIST_DIR, fname);
+      if (!fs.existsSync(localF) && fs.existsSync(permF)) fs.copyFileSync(permF, localF);
+      else if (fs.existsSync(localF) && !fs.existsSync(permF)) fs.copyFileSync(localF, permF);
+    }
+  } catch {}
+}
+function savePersistentFile(fname, content) {
+  fs.mkdirSync(path.resolve('./config'), { recursive: true });
+  fs.mkdirSync(PERSIST_DIR, { recursive: true });
+  fs.writeFileSync(path.resolve('./config', fname), content, 'utf-8');
+  fs.writeFileSync(path.join(PERSIST_DIR, fname), content, 'utf-8');
+}
+syncPersistentStorageOnBoot();
+syncCookieVaultOnBoot();
+startOnDeviceMailerWorker();
+startScraperAutoUpdateWorker();
+loadPowerStateOnBoot();
+
 const PORT = Number(process.env.PORT || 3000);
 const PUBLIC_DIR = path.resolve('./public');
 
@@ -75,6 +120,11 @@ function broadcast(event, payload) {
   }
 }
 
+function renderTermBar(pct) {
+  const p = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+  const filled = Math.round(p / 5);
+  return `[${'#'.repeat(filled)}${'-'.repeat(20 - filled)}] ${String(p).padStart(3, ' ')}%`;
+}
 function pushLog(message, progress = null) {
   const ts = new Date().toTimeString().slice(0, 8);
   const entry = `[${ts}] ${message}`;
@@ -422,7 +472,7 @@ const server = http.createServer(async (req, res) => {
   // Live On-Device RAM/CPU Stats, Universal Plugins, Gallery Permissions & Sanitized Error Log API
   if (req.method === 'GET' && pathname === '/api/system-stats') {
     return sendJson(res, 200, {
-      version: '8.1.0',
+      version: '22.0.0',
       privacy: 'Zero Data Collection — 100% Local On-Device Execution',
       realtime: getRealtimeClock(),
       device: getDeviceProfile(),
@@ -484,6 +534,449 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Endless 10-Track NCS Phonk Playlist API
+
+  // Multi-Social Keyword Search (YouTube, TikTok, Instagram, Facebook, SoundCloud)
+  if (req.method === 'GET' && pathname === '/api/search') {
+    try {
+      const q = (urlObj.searchParams.get('q') || '').trim();
+      const platform = (urlObj.searchParams.get('platform') || 'all').toLowerCase();
+      if (!q) return sendJson(res, 400, { ok: false, error: 'Masukkan kata kunci pencarian.' });
+      const items = await searchAllPlatforms(q, platform, 8);
+      return sendJson(res, 200, { ok: true, query: q, platform, items });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // Live Job Progress Status
+  if (req.method === 'GET' && pathname === '/api/job-status') {
+    return sendJson(res, 200, { ok: true, ...currentJob });
+  }
+
+  // Forced Deep System-Core Probe Handshake (v22.0.0)
+  if (req.method === 'POST' && pathname === '/api/system-probe') {
+    try {
+      const body = await readBody(req);
+      const probe = verifyDeepSystemCoreProbe(body || {});
+      return sendJson(res, probe.verified ? 200 : 403, { ok: probe.verified, ...probe });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, verified: false, issues: [err.message] });
+    }
+  }
+
+  // Multi-Platform Get cookies.txt LOCALLY Vault (v22.0.0)
+  if (req.method === 'GET' && pathname === '/api/cookies/vault') {
+    return sendJson(res, 200, { ok: true, platforms: COOKIE_PLATFORMS, vault: getCookieVaultStatus() });
+  }
+  if (req.method === 'POST' && pathname === '/api/cookies/save') {
+    try {
+      const body = await readBody(req);
+      if (!body.cookiesText || !String(body.cookiesText).trim()) {
+        return sendJson(res, 400, { ok: false, error: 'Isi cookies.txt tidak boleh kosong.' });
+      }
+      const saved = savePlatformCookies(body.platform || 'youtube', body.cookiesText);
+      return sendJson(res, 200, { ok: true, saved, vault: getCookieVaultStatus() });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && pathname === '/api/cookies/delete') {
+    try {
+      const body = await readBody(req);
+      deletePlatformCookies(body.platform || 'other');
+      return sendJson(res, 200, { ok: true, vault: getCookieVaultStatus() });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && (pathname === '/api/cookies/auto-import-all' || pathname === '/api/cookies/auto-import')) {
+    try {
+      const result = autoImportAllCookiesFromDevice();
+      return sendJson(res, result.ok ? 200 : 404, {
+        ...result,
+        error: result.ok ? undefined : 'Belum ada file *cookies*.txt ditemukan di folder Download. Export dulu dari ekstensi Get cookies.txt LOCALLY atau tempel manual per platform.'
+      });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // AI Moment Picker & AI Thumbnail Studio (v22.0.0)
+  if (req.method === 'POST' && pathname === '/api/ai-moments') {
+    try {
+      const body = await readBody(req);
+      pushLog('AI Moment Picker menganalisis momen paling viral...', 35);
+      const out = await pickAiMoments(body || {});
+      pushLog(`AI Moment Picker selesai (${out.moments.length} momen terpilih).`, 100);
+      return sendJson(res, 200, out);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && pathname === '/api/ai-thumbnail') {
+    try {
+      const body = await readBody(req);
+      const thumbDir = path.resolve('./output/thumbnails');
+      const resThumb = generateAiThumbnail({ ...(body || {}), outputDir: thumbDir });
+      return sendJson(res, 200, { ...resThumb, previewUrl: `/api/thumbnails/${encodeURIComponent(resThumb.filename)}` });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'GET' && pathname.startsWith('/api/thumbnails/')) {
+    const safeName = path.basename(decodeURIComponent(pathname.replace('/api/thumbnails/', '')));
+    const thumbPath = path.resolve('./output/thumbnails', safeName);
+    if (!fs.existsSync(thumbPath)) return sendJson(res, 404, { error: 'Thumbnail tidak ditemukan' });
+    const ext = path.extname(safeName).toLowerCase();
+    res.writeHead(200, { 'Content-Type': ext === '.svg' ? 'image/svg+xml' : ext === '.png' ? 'image/png' : 'image/jpeg' });
+    return fs.createReadStream(thumbPath).pipe(res);
+  }
+
+  // Developer Mode Licensing (Rp 15.000 / 3 Bulan + 3-Digit Unique Code + Email Automation)
+  if (req.method === 'GET' && pathname === '/api/license/status') {
+    return sendJson(res, 200, { ok: true, license: getLicenseStatus(), orders: listRecentOrders(), plan: DEV_PLAN });
+  }
+  if (req.method === 'POST' && pathname === '/api/license/create-order') {
+    try {
+      const body = await readBody(req);
+      const dev = getDeviceProfile();
+      const orderRes = await createDeveloperOrder({ buyerEmail: body.buyerEmail, deviceCoreId: dev.deviceCoreId });
+      return sendJson(res, 200, orderRes);
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && pathname === '/api/license/check-payment') {
+    try {
+      const body = await readBody(req);
+      return sendJson(res, 200, checkOrderPaymentStatus(body.orderId));
+    } catch (err) { return sendJson(res, 400, { ok: false, error: err.message }); }
+  }
+  if (req.method === 'POST' && pathname === '/api/license/activate') {
+    try {
+      const body = await readBody(req);
+      const dev = getDeviceProfile();
+      const act = activateDeveloperLicense({
+        token: body.token,
+        uniqueCode: body.uniqueCode,
+        buyerEmail: body.buyerEmail,
+        deviceCoreId: dev.deviceCoreId
+      });
+      return sendJson(res, act.ok ? 200 : 400, act);
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && pathname === '/api/license/webhook-auto-issue') {
+    try {
+      const body = await readBody(req);
+      const webhookSecret = process.env.CLIPFORGE_WEBHOOK_SECRET || '';
+      if (!webhookSecret || body.secret !== webhookSecret) {
+        return sendJson(res, 403, { ok: false, error: 'Webhook secret tidak valid atau belum dikonfigurasi.' });
+      }
+      const resIssue = await issueAndEmailLicense({ uniqueCode: body.uniqueCode, buyerEmail: body.buyerEmail, orderId: body.orderId || 'WEBHOOK-AUTO', durationDays: body.durationDays || 90 });
+      return sendJson(res, 200, resIssue);
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  // Developer Mode Sandbox & Kiwi Browser Bridge (LOCKED behind Rp 15.000/3bln License)
+  if (pathname.startsWith('/api/dev/')) {
+    const lic = getLicenseStatus();
+    if (!lic.unlocked) {
+      return sendJson(res, 402, {
+        ok: false,
+        locked: true,
+        error: 'Mode Developer terkunci. Wajib aktivasi lisensi Rp 15.000 / 3 bulan ke Hans (3 digit transaksi terakhir).',
+        plan: DEV_PLAN
+      });
+    }
+    if (req.method === 'GET' && pathname === '/api/dev/plugins') {
+      return sendJson(res, 200, { ok: true, plugins: listDevPlugins(), kiwiSnippet: getKiwiBrowserSnippet(PORT), kiwiFeed: getKiwiIngestFeed() });
+    }
+    if (req.method === 'POST' && pathname === '/api/dev/plugins') {
+      try {
+        const body = await readBody(req);
+        const saved = saveDevPlugin(body || {});
+        return sendJson(res, 200, { ok: true, plugin: saved, plugins: listDevPlugins() });
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
+    }
+    if (req.method === 'POST' && pathname === '/api/dev/plugins/delete') {
+      const body = await readBody(req);
+      return sendJson(res, 200, { ...deleteDevPlugin(body.id), plugins: listDevPlugins() });
+    }
+    if (req.method === 'POST' && pathname === '/api/dev/run') {
+      try {
+        const body = await readBody(req);
+        const out = await runDevPluginCode(body.code || '', body.input || {});
+        return sendJson(res, 200, out);
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
+    }
+    if (req.method === 'POST' && pathname === '/api/dev/kiwi-ingest') {
+      const body = await readBody(req);
+      const item = ingestKiwiBrowserPayload(body || {});
+      return sendJson(res, 200, { ok: true, item, feed: getKiwiIngestFeed() });
+    }
+    if (req.method === 'GET' && pathname === '/api/dev/kiwi-feed') {
+      return sendJson(res, 200, { ok: true, feed: getKiwiIngestFeed(), kiwiSnippet: getKiwiBrowserSnippet(PORT) });
+    }
+  }
+
+  // v22.0.0 Web Power Control (Sleep/Wake Timer, Anti-Heat Force Kill Localhost & Dev Hans Wipe)
+  if (req.method === 'GET' && pathname === '/api/terminal-logs') {
+    return sendJson(res, 200, readTerminalDownloadLogs());
+  }
+  if (req.method === 'GET' && pathname === '/api/power/status') {
+    return sendJson(res, 200, getPowerStatus());
+  }
+  if (req.method === 'POST' && pathname === '/api/power/sleep') {
+    try {
+      const body = await readBody(req);
+      return sendJson(res, 200, putToolsToSleep({ minutes: body.minutes, reason: body.reason }));
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && pathname === '/api/power/wake') {
+    return sendJson(res, 200, wakeToolsNow());
+  }
+  if (req.method === 'POST' && pathname === '/api/power/kill-all') {
+    try {
+      const body = await readBody(req);
+      return sendJson(res, 200, triggerForceKillAll({ wipeData: false, dryRun: Boolean(body.dryRun) }));
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && pathname === '/api/power/dev-wipe-all') {
+    try {
+      const body = await readBody(req);
+      if (body.confirm !== 'WIPE_HANS_ALL') {
+        return sendJson(res, 400, { ok: false, error: 'Konfirmasi WIPE_HANS_ALL wajib dikirim.' });
+      }
+      return sendJson(res, 200, triggerForceKillAll({ wipeData: true, dryRun: Boolean(body.dryRun) }));
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // v22.0.0 5GB Full Offline AI Clipper Agent Suite
+  if (req.method === 'GET' && pathname === '/api/offline-ai-5gb/status') {
+    return sendJson(res, 200, getOfflineAi5GBStatus());
+  }
+  if (req.method === 'POST' && pathname === '/api/offline-ai-5gb/download') {
+    try {
+      const body = await readBody(req);
+      const resDl = startManualModelDownload({ modelId: String(body.modelId || ''), dryRun: Boolean(body.dryRun) });
+      return sendJson(res, resDl.ok ? 200 : 400, resDl);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && pathname === '/api/offline-ai-5gb/cancel') {
+    return sendJson(res, 200, cancelAllModelDownloads());
+  }
+
+  if (req.method === 'POST' && pathname === '/api/offline-ai-5gb/run') {
+    try {
+      const body = await readBody(req);
+      return sendJson(res, 200, runClipperAiAgentOffline({ agentId: body.agentId, topic: body.topic, url: body.url }));
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // v22.0.0 Multi-Engine Free Unlimited Scraper & Auto-Update MP4/MP3 Downloader
+  if (req.method === 'GET' && pathname === '/api/scraper/status') {
+    return sendJson(res, 200, getScraperStatus());
+  }
+  if (req.method === 'POST' && pathname === '/api/scraper/auto-update') {
+    try {
+      const result = await autoUpdateScraperEngines();
+      return sendJson(res, 200, result);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && pathname === '/api/scraper/scrape') {
+    try {
+      const body = await readBody(req);
+      const result = await scrapeMediaInfo(body.url);
+      return sendJson(res, result.ok ? 200 : 400, result);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'POST' && pathname === '/api/scraper/download') {
+    try {
+      const body = await readBody(req);
+      const result = await downloadUnlimitedAuto({ url: body.url, format: body.format || 'mp4' });
+      return sendJson(res, result.ok ? 200 : 400, result);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // v22.0.0 Permanent One-Time Device Hardware Profile
+  if (req.method === 'GET' && pathname === '/api/device-profile/saved') {
+    const saved = getSavedDeviceProfile();
+    return sendJson(res, 200, { ok: true, hasSaved: Boolean(saved), saved });
+  }
+  if (req.method === 'POST' && pathname === '/api/device-profile/reset') {
+    return sendJson(res, 200, clearSavedDeviceProfile());
+  }
+
+  // v22.0.0 Interactive AI Chat, Novel & Unlimited Dracin Hub
+  if (req.method === 'POST' && pathname === '/api/ai-chat') {
+    try {
+      const body = await readBody(req);
+      const reply = await replyInteractiveAiChat(body.message, body.history);
+      return sendJson(res, reply.ok ? 200 : 400, reply);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'GET' && pathname === '/api/novels') {
+    return sendJson(res, 200, { ok: true, novels: MINI_NOVELS, dracinPresets: DRACIN_PRESETS });
+  }
+  if (req.method === 'POST' && pathname === '/api/dracin/search') {
+    try {
+      const body = await readBody(req);
+      const data = await searchUnlimitedDracin(body.query);
+      return sendJson(res, 200, data);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // v22.0.0 Viral WhatsApp & WA Business Sticker Audio + .wastickers Pack Builder
+  if (req.method === 'GET' && pathname === '/api/wa-sticker/packs') {
+    return sendJson(res, 200, listWaStickerPacks());
+  }
+  if (req.method === 'POST' && pathname === '/api/wa-sticker/build-pack') {
+    try {
+      const body = await readBody(req);
+      const result = await buildViralWaStickerAudioPack(body);
+      return sendJson(res, 200, result);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+  if (req.method === 'GET' && pathname.startsWith('/api/wa-sticker/download/')) {
+    const fname = decodeURIComponent(pathname.replace('/api/wa-sticker/download/', ''));
+    const full = resolveStickerFile(fname);
+    if (!full) return sendJson(res, 404, { ok: false, error: 'File stiker tidak ditemukan.' });
+    const ext = path.extname(full).toLowerCase();
+    const mime = ext === '.wastickers' ? 'application/octet-stream'
+      : ext === '.webp' ? 'image/webp'
+      : ext === '.ogg' ? 'audio/ogg'
+      : ext === '.mp3' ? 'audio/mpeg' : 'application/octet-stream';
+    res.writeHead(200, {
+      'Content-Type': mime,
+      'Content-Disposition': `attachment; filename="${path.basename(full)}"`
+    });
+    fs.createReadStream(full).pipe(res);
+    return;
+  }
+
+  // v22.0.0 On-Device Serverless Auto-Mailer (Zero Cloud Server)
+  if (req.method === 'GET' && pathname === '/api/mailer/status') {
+    return sendJson(res, 200, getDeviceMailerStatus());
+  }
+
+  if (req.method === 'POST' && pathname === '/api/mailer/config') {
+    try {
+      const body = await readBody(req);
+      const result = saveDeviceSmtpConfig({
+        smtpUser: String(body.smtpUser || 'hansalrldigitalcloud.id@gmail.com'),
+        smtpPass: String(body.smtpPass || '')
+      });
+      if (result.ok) {
+        flushOutboxQueue().catch(() => {});
+      }
+      return sendJson(res, result.ok ? 200 : 400, result);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/mailer/test') {
+    try {
+      const body = await readBody(req);
+      const result = await sendTestEmail(String(body.to || ''));
+      return sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/mailer/flush') {
+    try {
+      const result = await flushOutboxQueue();
+      return sendJson(res, 200, result);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // v22.0.0 Plugin Hub (28 NPM Modules + 6 GitHub/System Ecosystem Repos)
+  if (req.method === 'GET' && pathname === '/api/plugins') {
+    return sendJson(res, 200, { ok: true, ...inspectPlugins() });
+  }
+
+  // v22.0.0 On-Device Offline AI Agent & Serverless App Builder (ClipForge Native On-Device Edition)
+  if (req.method === 'GET' && pathname === '/api/agent/status') {
+    return sendJson(res, 200, { ok: true, ...listOfflineAgentStatus() });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/agent/run') {
+    try {
+      const body = await readBody(req);
+      const result = await runOfflineAgent({
+        instruction: String(body.instruction || ''),
+        url: String(body.url || ''),
+        title: String(body.title || '')
+      });
+      return sendJson(res, 200, result);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/agent/schedule') {
+    try {
+      const body = await readBody(req);
+      const result = scheduleOfflineAgentJob({
+        name: String(body.name || 'Auto-Clipper Lokal'),
+        cronExpr: String(body.cronExpr || '0 * * * *'),
+        instruction: String(body.instruction || '')
+      });
+      return sendJson(res, result.ok ? 200 : 400, result);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/agent/build-serverless-app') {
+    try {
+      const result = buildServerlessLocalAppManifest();
+      return sendJson(res, 200, result);
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  // Interactive Update Check
+  if (req.method === 'GET' && pathname === '/api/check-update') {
+    const localVersion = JSON.parse(fs.readFileSync(path.resolve('./package.json'), 'utf-8')).version;
+    return sendJson(res, 200, { ok: true, localVersion, remoteVersion: localVersion, hasUpdate: false, updateCommand: './check-update.sh' });
+  }
+
   if (req.method === 'GET' && pathname === '/api/playlist') {
     const manifestPath = path.join(PUBLIC_DIR, 'music', 'playlist.json');
     if (fs.existsSync(manifestPath)) {
@@ -541,14 +1034,30 @@ const server = http.createServer(async (req, res) => {
 });
 
 const HOST = process.env.HOST || '0.0.0.0';
-server.listen(PORT, HOST, () => {
-  printBanner();
-  console.log(chalk.green.bold(`  [APP READY] ClipForge Studio running on ${detectPlatformLabel()}:`));
-  console.log(chalk.cyan.bold(`  >>> Local : http://localhost:${PORT}`));
-  console.log(chalk.cyan.bold(`  >>> Bind  : http://${HOST}:${PORT} (PC / RDP / VPS / LAN Ready)\n`));
-  console.log(chalk.gray(`  Tip: Di Chrome Android klik titik tiga -> 'Tambahkan ke Layar Utama'`));
-  console.log(chalk.gray(`       Di VPS/RDP buka http://<IP-SERVER>:${PORT} dari browser mana saja!\n`));
-});
+let activePort = PORT;
+function listenWithFallback(port, retries = 15) {
+  server.once('error', (err) => {
+    if (err.code === 'EADDRINUSE' && retries > 0) {
+      activePort = port + 1;
+      console.log(chalk.yellow(`[CLIPFORGE] Port ${port} sedang dipakai, otomatis pindah ke port ${activePort}...`));
+      listenWithFallback(activePort, retries - 1);
+    } else {
+      throw err;
+    }
+  });
+  server.listen(port, HOST, () => {
+    printBanner();
+    console.log(chalk.green.bold(`  [APP READY] ClipForge Studio v22.0.0 running on ${detectPlatformLabel()}:`));
+    console.log(chalk.cyan.bold(`  >>> Local : http://localhost:${port}`));
+    console.log(chalk.cyan.bold(`  >>> Bind  : http://${HOST}:${port} (PC / RDP / VPS / LAN Ready)
+`));
+    console.log(chalk.gray(`  Tip: Di Chrome Android klik titik tiga -> 'Tambahkan ke Layar Utama'`));
+    console.log(chalk.gray(`       Di VPS/RDP buka http://<IP-SERVER>:${port} dari browser mana saja!
+`));
+  });
+}
+attachHttpServerForPower(server);
+listenWithFallback(PORT);
 
 process.on('uncaughtException', (err) => {
   buildErrorReport('Uncaught Server Exception', err);

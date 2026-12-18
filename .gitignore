@@ -1,18 +1,23 @@
-# Secret & user credential files inside config/ (NEVER commit!)
+# Secret & user credential files (NEVER commit passwords, tokens, cookies, or personal license files!)
 config/api-keys.env
 config/cookies.txt
+config/dev-license.json
+config/dev-orders.json
+config/dev_plugins/
+.clipforge-studio-data/
 .env
+.env.*
 cookies.txt
 *.cookies.txt
 
-# Local-only AI history, logs & dependencies (Zero Data Collection)
+# Local-only AI history, logs & dependencies
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 local-data/
 logs/
 
-# Runtime media outputs (exclude user downloads, but ALWAYS keep bundled studio assets & NCS Phonk playlist!)
+# Runtime media outputs (exclude user downloads, keep official studio assets & NCS Phonk playlist)
 output/
 downloads/
 *.mp4
@@ -22,6 +27,10 @@ downloads/
 *.srt
 *.vtt
 *.zip
+*.gguf
+*.onnx
+*.bin
+*.wastickers
 
 # Whitelist official bundled studio assets, GitHub Pages hub, and 10 NCS Phonk tracks
 !public/music/

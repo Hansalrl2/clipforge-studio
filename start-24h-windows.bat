@@ -1,5 +1,5 @@
 @echo off
-title ClipForge Studio v8.1.0 - 24/7 Auto-Restart Mode
+title ClipForge Studio v12.0.0 - 24/7 Auto-Restart Mode
 set HOST=0.0.0.0
 set PORT=3000
 echo Starting ClipForge Studio 24/7 Auto-Restart Mode on http://localhost:%PORT% ...
