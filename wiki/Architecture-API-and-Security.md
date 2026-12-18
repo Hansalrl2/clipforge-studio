@@ -1,6 +1,6 @@
 # ⚙️ System Architecture, REST API & Security Internals
 
-Technical reference for developers, contributors, and power users inspecting or extending **ClipForge Studio v8.1.0**.
+Technical reference for developers, contributors, and power users inspecting or extending **ClipForge Studio v12.0.0**.
 
 ---
 

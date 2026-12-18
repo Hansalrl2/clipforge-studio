@@ -1,6 +1,6 @@
 # 🚀 Complete Multi-OS Installation Guide (EN & ID)
 
-ClipForge Studio v8.1.0 runs natively across phones, tablets, desktops, RDPs, and cloud servers. You can use the **1-Click Auto-Detect Installer** (`bash setup-universal.sh`) on Termux, Linux, and macOS, or follow the dedicated OS guide below.
+ClipForge Studio v12.0.0 runs natively across phones, tablets, desktops, RDPs, and cloud servers. You can use the **1-Click Auto-Detect Installer** (`bash setup-universal.sh`) on Termux, Linux, and macOS, or follow the dedicated OS guide below.
 
 ---
 

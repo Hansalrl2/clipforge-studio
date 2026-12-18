@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO (v8.1.0)
+ *  CLIPFORGE STUDIO (v15.0.0)
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -139,4 +139,62 @@ export async function mixBackgroundMusic(clipPath, bgmPath) {
   } catch {
     return clipPath;
   }
+}
+
+
+// === v15.0.0 CLIPFORGE PRO NATIVE ENGINES (MANUAL RANGES, LOOP STUDIO, GAMING 9:16) ===
+function hmsToSeconds(str) {
+  const parts = String(str || '0').trim().split(':').map(Number);
+  if (parts.some(Number.isNaN)) return 0;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return parts[0] || 0;
+}
+
+export function parseManualRanges(rawText) {
+  const lines = String(rawText || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const ranges = [];
+  for (const line of lines) {
+    const m = line.match(/^(?:(.+?):\s*)?(\d{1,2}:\d{2}(?::\d{2})?)\s*-\s*(\d{1,2}:\d{2}(?::\d{2})?)$/);
+    if (!m) continue;
+    const title = (m[1] || `Clip_${ranges.length + 1}`).trim();
+    const startSec = hmsToSeconds(m[2]);
+    const endSec = hmsToSeconds(m[3]);
+    if (endSec > startSec) {
+      ranges.push({ title, startTime: m[2], durationSec: endSec - startSec });
+    }
+  }
+  return ranges;
+}
+
+export async function cutManualRanges(videoPath, workDir, rawText, aspect = '9:16') {
+  const ranges = parseManualRanges(rawText);
+  const outputs = [];
+  for (let i = 0; i < ranges.length; i++) {
+    const r = ranges[i];
+    const out = await createSingleClip(videoPath, workDir, {
+      startTime: r.startTime,
+      durationSec: r.durationSec,
+      aspect
+    });
+    outputs.push({ title: r.title, file: out, durationSec: r.durationSec });
+  }
+  return outputs;
+}
+
+export async function createLoopClip(videoPath, workDir, { startTime = '00:00:05', clipDurationSec = 4, targetDurationSec = 30, aspect = '9:16' } = {}) {
+  const segPath = path.join(workDir, `loop_seg_${Date.now()}.mp4`);
+  const outPath = path.join(workDir, `loop_${targetDurationSec}s_${Date.now()}.mp4`);
+  const vf = aspect === '9:16' ? 'scale=-2:1080,crop=608:1080' : 'scale=-2:1080';
+  await runCmd('ffmpeg', ['-y', '-ss', String(startTime), '-i', videoPath, '-t', String(Math.max(1, Number(clipDurationSec) || 4)), '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-c:a', 'aac', segPath]);
+  await runCmd('ffmpeg', ['-y', '-stream_loop', '-1', '-i', segPath, '-t', String(Math.min(180, Math.max(5, Number(targetDurationSec) || 30))), '-c', 'copy', outPath]);
+  try { fs.unlinkSync(segPath); } catch {}
+  return outPath;
+}
+
+export async function createGamingSplitClip(videoPath, workDir, { startTime = '00:00:00', durationSec = 45 } = {}) {
+  const outPath = path.join(workDir, `gaming_9x16_${Date.now()}.mp4`);
+  const fc = '[0:v]split=2[top][bot];[top]scale=1080:1240:force_original_aspect_ratio=increase,crop=1080:1240[t];[bot]crop=iw*0.42:ih*0.42:iw*0.58:ih*0.58,scale=1080:680:force_original_aspect_ratio=increase,crop=1080:680[b];[t][b]vstack=inputs=2[v]';
+  await runCmd('ffmpeg', ['-y', '-ss', String(startTime), '-i', videoPath, '-t', String(Number(durationSec) || 45), '-filter_complex', fc, '-map', '[v]', '-map', '0:a?', '-c:v', 'libx264', '-preset', 'veryfast', '-c:a', 'aac', outPath]);
+  return outPath;
 }

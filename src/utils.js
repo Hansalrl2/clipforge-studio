@@ -1,6 +1,7 @@
+import { getCookiePathForUrl } from './cookieVault.js';
 /**
  * ============================================================================
- *  CLIPFORGE STUDIO v8.1.0 — Cross-Platform Creator Studio
+ *  CLIPFORGE STUDIO v21.0.0 — Cross-Platform Creator Studio
  *  Author  : Hansalrl2
  *  Repo    : https://github.com/Hansalrl2/clipforge-studio
  *  Socials : YT/TikTok @xihanzalidclip | SnackVideo @xihanzalid | IG @yoyocnkg
@@ -67,17 +68,13 @@ export function resolveOutputRoot() {
   return localFallback;
 }
 
-export function resolveCookiesPath() {
-  const candidates = [
-    path.resolve('./config/cookies.txt'),
-    path.resolve('./cookies.txt'),
-    '/storage/emulated/0/Download/cookies.txt',
-    path.join(os.homedir(), 'Downloads', 'cookies.txt')
-  ];
-  for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  return null;
+export function resolveCookiesPath(targetUrl = '') {
+  try {
+    const vaultPath = getCookiePathForUrl(targetUrl);
+    if (vaultPath && fs.existsSync(vaultPath)) return vaultPath;
+  } catch {}
+  const p = path.resolve('./config/cookies.txt');
+  return fs.existsSync(p) ? p : null;
 }
 
 export function readBatchLinks() {

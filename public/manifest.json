@@ -1,9 +1,38 @@
 {
-  "name": "ClipForge Studio",
+  "name": "ClipForge Studio \u2014 Creator App",
   "short_name": "ClipForge",
+  "description": "100% Free ClipForge Studio Universal Downloader, Auto-Clipper, Gaming 9:16, Loop Studio, YouTube Research, Zero-Token AI & Offline AI Music",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#00f0ff",
-  "description": "100% Free Cross-Platform 4K Downloader, Auto-Clipper & AI Content Studio by Hansalrl2"
+  "orientation": "portrait-primary",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "categories": [
+    "video",
+    "multimedia",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/qris-donate.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "YouTube Research",
+      "url": "/#cfStudioSuite"
+    },
+    {
+      "name": "Zero-Token AI Kit",
+      "url": "/#cfStudioSuite"
+    },
+    {
+      "name": "Config & Cookies",
+      "url": "/#configSection"
+    }
+  ]
 }

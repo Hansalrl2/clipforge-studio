@@ -14,7 +14,7 @@ Quick fixes for the most common setup and runtime issues across Android, Kali Li
 | **Port 3000 tidak bisa dibuka dari luar VPS / RDP** | Firewall memblokir port `3000` | Di Ubuntu/Debian VPS jalankan `sudo ufw allow 3000/tcp`. Di Windows RDP buka *Windows Defender Firewall → Inbound Rules → Allow TCP 3000*. |
 | **HP RAM kecil terasa berat saat potong video** | Terlalu banyak aplikasi latar belakang | ClipForge otomatis membatasi thread FFmpeg (`1–2` thread di tier `low-ram`). Tutup aplikasi berat lain saat proses clipping 9:16. |
 | **`[ANTI-RECODE ERROR] Integrity check failed`** | File inti JS atau `LICENSE` berubah/rusak | Jangan edit file di luar `config/`. Pulihkan file asli dengan `git checkout -- .` atau clone ulang dari `https://github.com/Hansalrl2/clipforge-studio`. |
-| **Foto QRIS / GIF di README GitHub tidak muncul** | Folder `assets/` belum ikut ter-push ke branch `main` | Jalankan `bash push-github.sh` (v8.1.0+ otomatis memaksa staging `assets/`, `docs/`, dan `public/music/`). |
+| **Foto QRIS / GIF di README GitHub tidak muncul** | Folder `assets/` belum ikut ter-push ke branch `main` | Jalankan `bash push-github.sh` (v12.0.0+ otomatis memaksa staging `assets/`, `docs/`, dan `public/music/`). |
 | **Website `hansalrl2.github.io/clipforge-studio/` tampil 404** | GitHub Pages belum diaktifkan di Settings repo | Buka *Repo Settings → Pages → Source* lalu pilih **GitHub Actions** (atau branch `main` folder `/docs`), tunggu 1–2 menit. |
 
 ---
