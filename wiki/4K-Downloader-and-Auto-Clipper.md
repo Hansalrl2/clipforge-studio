@@ -1,6 +1,6 @@
 # 🎬 4K Downloader & Auto-Clipper Studio Manual
 
-Master every media processing pipeline built into **ClipForge Studio v8.1.0**.
+Master every media processing pipeline built into **ClipForge Studio v12.0.0**.
 
 ---
 

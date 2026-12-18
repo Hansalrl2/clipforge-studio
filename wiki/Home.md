@@ -14,7 +14,7 @@ Welcome to the official **ClipForge Studio Knowledge Base** (English & Bahasa In
 | Attribute | Value |
 | :--- | :--- |
 | **Software Name** | ClipForge Studio |
-| **Release Version** | `v8.1.0` (Actively Maintained) |
+| **Release Version** | `v12.0.0` (Actively Maintained) |
 | **Primary Category** | Cross-Platform 4K Media Downloader, 9:16 Auto-Clipper & On-Device AI Creator Studio |
 | **Repository URL** | `https://github.com/Hansalrl2/clipforge-studio` |
 | **Official Web Hub** | `https://hansalrl2.github.io/clipforge-studio/` *(includes endless 10-track NCS Phonk autoplay radio)* |
