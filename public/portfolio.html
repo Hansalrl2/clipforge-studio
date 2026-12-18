@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hansalrl2 — Self-Taught Developer Portfolio &amp; Jasa Coding</title>
+  <meta name="description" content="Portofolio resmi Hansalrl2 — Programmer Otodidak (JavaScript, Node.js, Python, PHP, Shell, Rust, HTML/CSS). Jasa coding bot WhatsApp/Telegram, web scraper, REST API, dan automation." />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111318;
+      --border: #262a36;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --amber: #f97316;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 16px 72px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 700;
+    }
+    .hero {
+      background: linear-gradient(145deg, #111318 0%, #1a1412 100%);
+      border: 1px solid var(--amber); border-radius: 18px; padding: 26px; margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block; background: rgba(249,115,22,0.16); color: #fbbf24;
+      border: 1px solid rgba(249,115,22,0.45); padding: 4px 11px; border-radius: 99px;
+      font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+    }
+    h1 { margin: 12px 0 8px; font-size: clamp(26px, 5vw, 38px); line-height: 1.15; }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 680px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px;
+      border-radius: 10px; font-weight: 800; font-size: 13px; text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-wa { background: #10b981; color: #052e16; }
+    .btn-tg { background: #38bdf8; color: #082f49; }
+    .btn-gh { background: #1f232e; color: #f4f4f5; border: 1px solid #3f3f46; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .stat-num { font-size: 28px; font-weight: 900; color: #fbbf24; line-height: 1.1; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 18px; color: #fff; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-pill {
+      background: #09090b; border: 1px solid var(--border); color: #e4e4e7;
+      padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    }
+    .skill-pill strong { color: var(--amber); }
+    .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .repo {
+      background: #09090b; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      text-decoration: none; color: inherit; display: block; transition: border-color .2s;
+    }
+    .repo:hover { border-color: var(--amber); }
+    .repo-title { font-weight: 800; color: #fbbf24; font-size: 14px; margin-bottom: 4px; }
+    .repo-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .repo-meta { font-size: 11px; color: #6ee7b7; font-weight: 700; }
+    .hire-box {
+      background: linear-gradient(135deg, #052e16 0%, #09090b 65%);
+      border: 1px solid var(--emerald); border-radius: 16px; padding: 22px;
+    }
+    footer { text-align: center; margin-top: 32px; font-size: 12px; color: var(--muted); }
+    footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-btn" href="./index.html">&larr; Kembali ke ClipForge Studio</a>
+      <span style="font-size:12px;color:#a1a1aa;">GitHub: <a href="https://github.com/Hansalrl2" target="_blank" rel="noopener" style="color:#fbbf24;text-decoration:none;font-weight:800;">@Hansalrl2</a></span>
+    </div>
+
+    <section class="hero">
+      <span class="badge">Programmer Otodidak &bull; Full-Stack &amp; Automation Builder</span>
+      <h1>Hansalrl2</h1>
+      <p class="sub">
+        Developer otodidak yang membangun tools kreator lintas platform, bot WhatsApp &amp; Telegram, web scraper, REST API, media engineering FFmpeg/yt-dlp, dan sistem automation langsung dari Android Termux hingga VPS Linux &amp; Docker.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="https://wa.me/628974152000?text=Halo%20Hansalrl2%2C%20saya%20mau%20konsultasi%20jasa%20coding%20%2F%20pembuatan%20bot%20%2F%20web%20tools." target="_blank" rel="noopener">Chat Jasa Coding via WhatsApp</a>
+        <a class="btn btn-tg" href="https://t.me/Hansalrl2" target="_blank" rel="noopener">Chat via Telegram</a>
+        <a class="btn btn-gh" href="https://github.com/Hansalrl2" target="_blank" rel="noopener">Lihat GitHub @Hansalrl2</a>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="statRepos">51+</div>
+        <div class="stat-lbl">Total Repositori Publik</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statLangs">6+</div>
+        <div class="stat-lbl">Bahasa Pemrograman Aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statStars">8+</div>
+        <div class="stat-lbl">GitHub Stars</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-lbl">Belajar Otodidak (Self-Taught)</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Skill Pemrograman Otodidak</h2>
+      <div class="skills">
+        <span class="skill-pill"><strong>JavaScript / Node.js</strong> &bull; Backend, CLI &amp; REST API</span>
+        <span class="skill-pill"><strong>Python</strong> &bull; Automation, H2H &amp; Scripting</span>
+        <span class="skill-pill"><strong>HTML5 &amp; CSS3</strong> &bull; Responsive UI &amp; PWA</span>
+        <span class="skill-pill"><strong>PHP</strong> &bull; Web Backend</span>
+        <span class="skill-pill"><strong>Shell / Bash</strong> &bull; Termux, Linux VPS &amp; Docker</span>
+        <span class="skill-pill"><strong>Rust</strong> &bull; Systems &amp; CLI</span>
+        <span class="skill-pill"><strong>FFmpeg &amp; yt-dlp</strong> &bull; Video/Audio Pipeline</span>
+        <span class="skill-pill"><strong>Bot Engineering</strong> &bull; WhatsApp &amp; Telegram Bot</span>
+        <span class="skill-pill"><strong>Web Scraping</strong> &bull; Cheerio, Axios &amp; Browser Bridge</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Proyek Unggulan (@Hansalrl2)</h2>
+      <div class="repo-grid">
+        <a class="repo" href="https://github.com/Hansalrl2/clipforge-studio" target="_blank" rel="noopener">
+          <div class="repo-title">clipforge-studio</div>
+          <div class="repo-desc">Cross-Platform Creator Studio — Adaptive Downloader, Auto-Clipper, AI Moment &amp; Thumbnail Studio, Multi-Platform Cookie Vault, Developer Mode Pro.</div>
+          <div class="repo-meta">JavaScript &bull; GNU AGPLv3</div>
+        </a>
+        <a class="repo" href="https://github.com/Hansalrl2/cheat-clip-pro" target="_blank" rel="noopener">
+          <div class="repo-title">cheat-clip-pro</div>
+          <div class="repo-desc">Advanced YouTube &amp; Video Clipper / Downloader dengan peta momen viral.</div>
+          <div class="repo-meta">Media Automation</div>
+        </a>
+        <a class="repo" href="https://github.com/Hansalrl2/BETABOTZ-MD2" target="_blank" rel="noopener">
+          <div class="repo-title">BETABOTZ-MD2</div>
+          <div class="repo-desc">WhatsApp Bot Automation &amp; REST API integration.</div>
+          <div class="repo-meta">Node.js &bull; Bot</div>
+        </a>
+        <a class="repo" href="https://github.com/Hansalrl2/railway-ubuntu-ssh-claude-inihanaal" target="_blank" rel="noopener">
+          <div class="repo-title">railway-ubuntu-ssh-claude-inihanaal</div>
+          <div class="repo-desc">Cloud Ubuntu 24.04 SSH workstation &amp; deployment automation.</div>
+          <div class="repo-meta">Shell &bull; DevOps</div>
+        </a>
+        <a class="repo" href="https://github.com/Hansalrl2/prabayarh2h-serpul-test" target="_blank" rel="noopener">
+          <div class="repo-title">prabayarh2h-serpul-test</div>
+          <div class="repo-desc">Integrasi API prabayar H2H berbasis Python.</div>
+          <div class="repo-meta">Python &bull; API</div>
+        </a>
+        <a class="repo" href="https://github.com/Hansalrl2/chat-server" target="_blank" rel="noopener">
+          <div class="repo-title">chat-server</div>
+          <div class="repo-desc">Simple realtime client-admin chat server.</div>
+          <div class="repo-meta">Web &bull; Server</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="hire-box">
+      <h2 style="margin:0 0 8px;color:#6ee7b7;">Butuh Jasa Coding / Custom Tools?</h2>
+      <p style="margin:0 0 14px;font-size:13px;color:#d4d4d8;">
+        Terima jasa pembuatan <strong>Bot WhatsApp / Telegram</strong>, <strong>Web Scraper / Kiwi Bridge</strong>, <strong>Website &amp; Landing Page</strong>, <strong>Auto-Clipper / Media Tools</strong>, dan <strong>Setup VPS / Termux / Docker</strong>. Langsung chat sekarang untuk diskusi kebutuhan &amp; estimasi harga:
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="https://wa.me/628974152000?text=Halo%20Hansalrl2%2C%20saya%20mau%20order%20jasa%20coding." target="_blank" rel="noopener">Chat WhatsApp (+62 897-4152-000)</a>
+        <a class="btn btn-tg" href="https://t.me/Hansalrl2" target="_blank" rel="noopener">Chat Telegram (@Hansalrl2)</a>
+        <a class="btn btn-gh" href="mailto:hansalrldigitalcloud.id@gmail.com">Email: hansalrldigitalcloud.id@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      <a href="./portfolio.html">Copyright &copy; 2026 by Hansalrl2</a> &bull; Official Socials: YT/TikTok @xihanzalidclip &bull; SnackVideo @xihanzalid &bull; IG @yoyocnkg
+    </footer>
+  </div>
+</body>
+</html>
