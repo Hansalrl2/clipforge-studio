@@ -167,23 +167,28 @@ tail -f logs/clipforge-24h.log   # Pantau log live mode 24/7
 ## Changelog Terbaru
 
 <!-- AUTO-CHANGELOG:START -->
-- **v22.0.0 (Terbaru)**: Menambahkan **Live Video Preview Player** di Tab 1 (`1. Input & Proses`), **Navbar Khusus Tab 6 (`6. Hiburan & Dracin`)** di desktop & bottom bar mobile (6 kolom), **Built-In Live Dracin Video Player** + kategori cepat **Button Lainnya**, tombol **Tonton** & **Proses** di setiap hasil Dracin, pembaruan `README.md` lengkap dengan link Termux F-Droid APK & terminal lintas OS, penyamaan versi menyeluruh, serta pembersihan total nama brand pihak ketiga (100% murni **ClipForge Studio**).
-- **v21.0.0**: Publikasi full-version GitHub dengan **27-File SHA-256 Anti-Recode Lock** (`src/integrity.js`), GitHub Dependabot, CodeQL Security CI, `CODEOWNERS` (`* @Hansalrl2`), dan `SECURITY.md` sambil menjaga file rahasia lokal tetap aman di `.gitignore`.
-- **v20.0.0–v20.1.0**: Upgrade **Full-Set 10GB+ Offline AI Clipper Suite** (katalog 17,41 GB, 7 model open-source Hugging Face) dengan rekomendasi RAM otomatis + unduh manual 1-klik `aria2c` di localhost, serta **Live Termux Terminal Download Animation** & penghapusan log terminal otomatis saat **Kill All**.
-- **v19.0.0–v19.1.0**: **Guided Tour Interaktif 5 Langkah** (`Panduan`), **Web Power Control** (Timer Sleep/Auto-Wake `15m–12h`, Anti-Heat Force Kill Localhost, dan Dev Wipe), serta skrip `upload-5gb-release.sh` dengan auto-split `<1,8 GB` untuk GitHub Releases.
-- **v18.0.0**: **6-Engine Free Unlimited Scraper & Auto-Update 12 Jam** (`src/scraperDownloader.js` — `yt-dlp`, `@distube/ytdl-core`, TikWM No-Watermark, Universal HTML/OG, `aria2c`, FFmpeg) + proteksi anti-crash global di `server.js`.
-- **v17.0.0–v17.1.0**: Deteksi hardware permanen 1x (`src/deviceEngine.js`), penghapusan total dropdown kualitas manual & label statis agar selalu mengikuti rekomendasi perangkat, modal **Bantuan & Info Aplikasi** gaya WhatsApp, Entertainment Hub (Chat AI Interaktif, Mini Game Neon Catcher, Novel Ringan & Dracin Unlimited), serta **Viral WA Sticker Audio (`.wastickers`) Builder** (`src/waStickerEngine.js`).
-- **v16.0.0–v16.1.0**: Ekspansi **28 modul NPM pure-JS**, **On-Device Offline AI Agent** (`src/offlineAgent.js`), workflow GitHub Auto-Build Serverless App, dan **100% On-Device Serverless Auto-Mailer** (`src/mailerEngine.js` — SMTP lokal + outbox offline + auto-retry `node-cron`).
-- **v15.0.0**: Perombakan **Adaptive Device Resolution/FPS/MP3 Engine**, pencarian kata kunci lintas platform (YouTube, TikTok, IG, FB, SoundCloud), dan RAM Guard popups.
-- **v12.0.0–v14.0.0**: Penyempurnaan **Crisp Zero-Blur UI** (menghapus `backdrop-filter: blur`), Forced Desktop Mode gate untuk layar sempit, vault cookies 8 platform, dan mode Developer Pro terisolasi.
-- **v11.0.0**: Progress bar sinkron `0%–100%` di Terminal & Web App (`/api/job-status`), penyimpanan permanen lokal (`~/.clipforge-studio-data/`) untuk API Key & Cookies, SEO JSON-LD/OpenGraph Web Hub, dan modal dukungan QRIS otomatis.
-- **v10.0.0–v10.3.0**: Perombakan **Pro NLE Studio UI**, **Virality Heatmap Timeline**, Visual Clip Trimmer, ekspor `.SRT` 1-klik, impor/ekspor proyek JSON, Scanner Folder Lokal + ekspor galeri (`termux-media-scan`), Interactive Terminal Check-Update (`./check-update.sh`), dan **Anti-`EADDRINUSE` Smart Port Auto-Fallback**.
-- **v9.0.0**: **Installable Creator PWA Edition** (`manifest.json` + `sw.js`), mobile bottom dock, YouTube Research, Mode Manual Clipping, Loop Studio, Gaming 9:16 Split Engine, dan auto-start boot (`install-autostart.sh`).
-- **v8.0.0–v8.2.0**: **Real-Time Live Clock & Timezone Engine**, **Free AI Music Generator** (`src/musicGenerator.js` — HuggingFace MusicGen + Offline FFmpeg Synth), Zero-Token AI Analysis, 16 plugin NPM awal, runner 24/7 (`start-24h.sh`), dan 1-command auto-updater (`update.sh`).
-- **v6.0.0–v7.0.0**: Rebranding resmi menjadi **ClipForge Studio** oleh **Hansalrl2**, penambahan **GNU AGPLv3**, pelindung **SHA-256 Anti-Recode Guard** tahap awal, GitHub Pages Web Hub, radio **10 Track NCS Phonk**, dan dokumentasi Wiki 10 halaman.
-- **v3.0.0–v5.0.0**: Penambahan antarmuka Web UI lokal (`server.js` + `public/index.html`), modul pemotong video vertikal 9:16 (`src/clipper.js`), pengemas arsip ZIP otomatis (`src/zipper.js`), dukungan multi-OS (Termux, Linux, Windows, macOS, Docker), dan integrasi AI Content Kit.
-- **v1.0.0–v2.0.0**: Rilis CLI stabil berbasis Node.js (`index.js`), antrean unduhan batch (`yt-dlp` + `ffmpeg` + `aria2c`), dukungan cookies Netscape, serta pemisahan audio MP3 otomatis.
-- **v0.1.0–v0.9.0 (Prototipe Awal)**: Skrip eksperimental pengunduh & pemotong klip video berbasis terminal Termux yang menjadi fondasi arsitektur **ClipForge Studio**.
+### 🚀 Latest Automatic Updates (Updated: 2026-12-18 — v8.1.0)
+
+- **v8.1.0 (Final Complete Edition):** Auto-Changelog generator (`scripts/generate-changelog.mjs` + GitHub Actions), multi-layer official Copyright/Attribution Watermarks across Web App, CLI, Exports & Wiki, expanded QRIS Voluntary Support cards (`CV HANSALRL DIGITAL CLOUD`), and 10-page Wiki Knowledge Base.
+- **v6.3.0:** Fixed `.gitignore` whitelist (`!public/music/*.mp3`, `!assets/**`, `!docs/**`) & `push-github.sh` verification so all GIFs, QRIS, Web Hub, and 10 NCS Phonk tracks always push cleanly.
+- **v6.2.0:** Universal OS & Linux Distro support (**Kali Linux**, Parrot, Ubuntu, Arch, Fedora, WSL2, Chromebook, Android Termux, macOS, Windows PC/RDP, VPS, Docker), GNU AGPLv3 lock, SEO GitHub Pages Web Hub, and on-device RAM/CPU adaptive engine.
+
+**Recent Git Commits (Auto-Synced):**
+- **2026-12-18** () — update v22
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — Add files via upload
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — Y
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — Add files via upload
+- **2026-12-17** () — y
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — y
+- **2026-12-17** () — y
+- **2026-12-17** () — chore: auto-update changelog [skip ci]
+- **2026-12-17** () — y
+- **2026-12-17** () — y
+- **2026-12-17** () — y
 <!-- AUTO-CHANGELOG:END -->
 
 ---
