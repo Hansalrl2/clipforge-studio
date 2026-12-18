@@ -174,6 +174,9 @@ tail -f logs/clipforge-24h.log   # Pantau log live mode 24/7
 - **v6.2.0:** Universal OS & Linux Distro support (**Kali Linux**, Parrot, Ubuntu, Arch, Fedora, WSL2, Chromebook, Android Termux, macOS, Windows PC/RDP, VPS, Docker), GNU AGPLv3 lock, SEO GitHub Pages Web Hub, and on-device RAM/CPU adaptive engine.
 
 **Recent Git Commits (Auto-Synced):**
+- **2026-12-18** () — update v22
+- **2026-12-18** () — update v22
+- **2026-12-18** () — chore: auto-update changelog [skip ci]
 - **2026-12-18** () — update v22 security path
 - **2026-12-18** () — chore: auto-update changelog [skip ci]
 - **2026-12-18** () — update v22
@@ -183,9 +186,6 @@ tail -f logs/clipforge-24h.log   # Pantau log live mode 24/7
 - **2026-12-17** () — Y
 - **2026-12-17** () — chore: auto-update changelog [skip ci]
 - **2026-12-17** () — Add files via upload
-- **2026-12-17** () — y
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — y
 - **2026-12-17** () — y
 - **2026-12-17** () — chore: auto-update changelog [skip ci]
 - **2026-12-17** () — y
