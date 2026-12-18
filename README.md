@@ -175,6 +175,9 @@ tail -f logs/clipforge-24h.log   # Pantau log live mode 24/7
 
 **Recent Git Commits (Auto-Synced):**
 - **2026-12-18** () — update v22
+- **2026-12-18** () — update v22
+- **2026-12-18** () — chore: auto-update changelog [skip ci]
+- **2026-12-18** () — update v22
 - **2026-12-18** () — chore: auto-update changelog [skip ci]
 - **2026-12-18** () — update v22
 - **2026-12-18** () — update v22
@@ -186,9 +189,6 @@ tail -f logs/clipforge-24h.log   # Pantau log live mode 24/7
 - **2026-12-18** () — chore: auto-update changelog [skip ci]
 - **2026-12-18** () — update v22
 - **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Add files via upload
-- **2026-12-17** () — chore: auto-update changelog [skip ci]
-- **2026-12-17** () — Y
 <!-- AUTO-CHANGELOG:END -->
 
 ---
