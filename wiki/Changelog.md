@@ -10,6 +10,8 @@
 - **v6.2.0:** Universal OS & Linux Distro support (**Kali Linux**, Parrot, Ubuntu, Arch, Fedora, WSL2, Chromebook, Android Termux, macOS, Windows PC/RDP, VPS, Docker), GNU AGPLv3 lock, SEO GitHub Pages Web Hub, and on-device RAM/CPU adaptive engine.
 
 **Recent Git Commits (Auto-Synced):**
+- **2026-12-18** () — security(ci): bump actions/upload-pages-artifact from 3 to 4 (#4)
+- **2026-12-18** () — chore: auto-update changelog [skip ci]
 - **2026-12-18** () — security(deps): bump dotenv from 16.6.1 to 18.0.10 (#12)
 - **2026-12-18** () — chore: auto-update changelog [skip ci]
 - **2026-12-18** () — security(deps): bump zod from 3.25.76 to 4.6.7 (#13)
@@ -23,6 +25,4 @@
 - **2026-12-18** () — security(deps): bump nanoid from 5.1.16 to 6.0.2
 - **2026-12-18** () — security(deps): bump mime-types from 2.1.35 to 3.0.2
 - **2026-12-18** () — security(deps): bump marked from 15.0.12 to 18.4.2 (#17)
-- **2026-12-18** () — Merge branch 'main' into dependabot/npm_and_yarn/marked-18.4.2
-- **2026-12-18** () — chore: auto-update changelog [skip ci]
 <!-- AUTO-CHANGELOG:END -->
