@@ -52,7 +52,7 @@
     "linkedom": "^0.18.5",
     "marked": "^18.4.2",
     "mime-types": "^3.0.2",
-    "music-metadata": "^10.6.3",
+    "music-metadata": "^13.6.1",
     "nanoid": "^6.0.2",
     "node-cron": "^3.0.3",
     "node-id3": "^0.2.8",
