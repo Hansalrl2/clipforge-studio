@@ -54,7 +54,7 @@
     "mime-types": "^3.0.2",
     "music-metadata": "^10.6.3",
     "nanoid": "^6.0.2",
-    "node-cron": "^3.0.3",
+    "node-cron": "^4.6.0",
     "node-id3": "^0.2.8",
     "nodemailer": "^10.6.7",
     "ora": "^8.1.1",
